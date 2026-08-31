@@ -247,3 +247,13 @@ def test_python_modules_stay_below_hard_size_limit() -> None:
         if len(path.read_text(encoding="utf-8").splitlines()) > 450
     }
     assert oversized == {}
+
+
+def test_comparator_uses_reviewed_robin1984_toolchains() -> None:
+    script = (template_root() / "public" / "scripts" / "verify-comparator.sh").read_text(
+        encoding="utf-8"
+    )
+    assert "lean4export_commit=15f6055e299ad5b89345e533cc2192f4cc00f659" in script
+    assert '"$lean4export_toolchain" != "leanprover/lean4:v4.33.0"' in script
+    assert '"$project_toolchain" != "leanprover/lean4:v4.33.1"' in script
+    assert 'ELAN_TOOLCHAIN="$project_toolchain" lake build lean4export' in script

@@ -73,6 +73,14 @@ recurs, add a mechanical regression check. General rules belong here or in
 `.research/docs/MISTAKE_PREVENTION.md`; project-specific rules belong in the
 child’s ignored `CURRENT_WORK.json`.
 
+A Lean toolchain upgrade or Comparator failure triggers a direct diff against
+the current known-good Robin1984 Palomar verifier before any new compatibility
+design. It is prohibited to invent a replacement policy while that reference
+exists. Port its reviewed pins and exact source/project toolchain assertions;
+when upstream has no exact patch-release exporter commit, build the reviewed
+same-minor source unchanged with the project's exact `ELAN_TOOLCHAIN`, run the
+pinned local Comparator/NanoDa path, and hard-stop before push on any mismatch.
+
 For TOML values containing regexes or backslashes, parse the changed TOML before
 running any consumer. Never place regex escapes such as `\.` in a double-quoted
 TOML string without TOML-level escaping; use a literal single-quoted string or

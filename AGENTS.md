@@ -149,3 +149,11 @@ file and scan for every obsolete declaration name before building or staging.
 A partial body replacement that leaves an old theorem header is a hard stop;
 replace the entire declaration block and require the new declaration exactly
 once.
+
+Every exported shell script must enter a generated child's Git index as mode
+`100755`. The trigger is any added or copied public `*.sh` file. Before the
+child's first commit, enumerate `git ls-files --stage -- '*.sh'` and reject any
+other mode. It is prohibited to rely on NTFS permissions, the parent index, or
+an explicit Bash invocation as the mode-preservation mechanism. The generator
+must stage the audited export, apply `git update-index --chmod=+x` to every
+exported shell script, and keep a regression test against the generated index.

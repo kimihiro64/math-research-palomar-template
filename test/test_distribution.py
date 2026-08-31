@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 from collections.abc import Iterator
 from pathlib import Path
@@ -201,8 +202,10 @@ def test_generated_child_has_fresh_public_index(tmp_path: Path) -> None:
         concrete_project(),
         commit=False,
     )
+    git = shutil.which("git")
+    assert git is not None
     result = subprocess.run(
-        ["git", "-C", str(child), "ls-files"],
+        [git, "-C", str(child), "ls-files"],
         check=True,
         capture_output=True,
         text=True,
@@ -219,6 +222,19 @@ def test_generated_child_has_fresh_public_index(tmp_path: Path) -> None:
     assert (child / "AGENTS.md").is_file()
     assert (child / ".agents" / "skills").is_dir()
     assert (child / ".research" / "PROJECT.json").is_file()
+    mode_result = subprocess.run(
+        [git, "-C", str(child), "ls-files", "--stage", "--", "*.sh"],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    shell_modes = {
+        fields[3]: fields[0]
+        for line in mode_result.stdout.splitlines()
+        if len(fields := line.split(maxsplit=3)) == 4
+    }
+    assert shell_modes
+    assert set(shell_modes.values()) == {"100755"}
 
 
 def test_python_modules_stay_below_hard_size_limit() -> None:

@@ -188,7 +188,8 @@ def build_child(
     try:
         public_source = root / str(distribution["public_source"])
         excludes = cast(list[str], distribution["public_export_exclude"])
-        for relative in public_files(public_source, excludes):
+        exported_paths = public_files(public_source, excludes)
+        for relative in exported_paths:
             source = public_source / relative
             destination = temporary / relative
             destination.parent.mkdir(parents=True, exist_ok=True)
@@ -201,6 +202,13 @@ def build_child(
         environment = git_environment(git)
         run((git, "init", "--initial-branch=main"), cwd=temporary, environment=environment)
         run((git, "add", "."), cwd=temporary, environment=environment)
+        for relative in exported_paths:
+            if relative.endswith(".sh"):
+                run(
+                    (git, "update-index", "--chmod=+x", "--", relative),
+                    cwd=temporary,
+                    environment=environment,
+                )
         audit_child(root, temporary)
         audit_initial_surface(temporary)
         run(

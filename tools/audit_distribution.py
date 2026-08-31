@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import fnmatch
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -45,18 +46,34 @@ def load_config(root: Path) -> dict[str, Any]:
 
 def public_files(public_root: Path, exclude_patterns: Sequence[str] = ()) -> list[str]:
     """Return all regular public skeleton files as normalized relative paths."""
-    return sorted(
-        path.relative_to(public_root).as_posix()
-        for path in public_root.rglob("*")
-        if path.is_file()
-        and ".git" not in path.relative_to(public_root).parts
-        and not matches_allowlist(path.relative_to(public_root).as_posix(), exclude_patterns)
-    )
+    result: list[str] = []
+    for current, directories, filenames in os.walk(public_root, topdown=True):
+        current_path = Path(current)
+        parent = current_path.relative_to(public_root).as_posix()
+        prefix = "" if parent == "." else f"{parent}/"
+
+        directories[:] = sorted(
+            directory
+            for directory in directories
+            if directory != ".git"
+            and not matches_export_exclude(f"{prefix}{directory}/__probe__", exclude_patterns)
+        )
+        for filename in sorted(filenames):
+            path = current_path / filename
+            normalized = f"{prefix}{filename}"
+            if path.is_file() and not matches_export_exclude(normalized, exclude_patterns):
+                result.append(normalized)
+    return sorted(result)
 
 
 def matches_allowlist(path: str, patterns: Sequence[str]) -> bool:
     """Return whether a normalized path matches an allowlist pattern."""
     return any(fnmatch.fnmatchcase(path, pattern) for pattern in patterns)
+
+
+def matches_export_exclude(path: str, patterns: Sequence[str]) -> bool:
+    """Return whether a path matches an export exclusion at any depth."""
+    return matches_allowlist(path, patterns) or matches_allowlist(f"**/{path}", patterns)
 
 
 def is_denied(path: str, denied: Sequence[str]) -> bool:

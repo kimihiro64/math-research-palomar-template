@@ -1,14 +1,14 @@
-import Mathlib.Data.Nat.Basic
+import PalomarTemplate.Definitions.ResearchMode
 
 /-!
-# Advertised statement
+# Research-mode Challenge placeholder
 
-This is the small, trusted surface a mathematical reader should audit. Prefer
-ordinary Mathlib definitions, document every new definition precisely, and
-state every headline claim here without hiding hypotheses or weakening the
-informal result.
+This declaration is explicitly temporary and project-specific. It keeps the
+Challenge/Solution/Comparator wiring executable while making no unrelated
+mathematical claim. Replace it with the exact audited headline theorem before
+release.
 -/
 
-/-- Replace this toy statement and docstring with the result being submitted. -/
-theorem PalomarTemplate.main_result (n : ℕ) : n + n = 2 * n := by
+/-- Research placeholder for __PROBLEM_TITLE__; not an advertised result. -/
+theorem PalomarTemplate.research_placeholder : PalomarTemplate.FormalizationTargetPending := by
   sorry

@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
@@ -14,7 +16,14 @@ from tools.audit_distribution import (
     public_files,
     template_root,
 )
-from tools.create_child import ProjectFailure, build_child, load_project, tex_escape
+from tools.create_child import (
+    ProjectFailure,
+    audit_initial_surface,
+    build_child,
+    load_project,
+    tex_escape,
+    validate_persistent_target,
+)
 
 
 def concrete_project() -> dict[str, Any]:
@@ -119,10 +128,32 @@ def test_generated_artifacts_are_excluded(tmp_path: Path) -> None:
     public = tmp_path / "public"
     (public / ".ruff_cache").mkdir(parents=True)
     (public / ".ruff_cache" / "cache-entry").write_text("cache", encoding="utf-8")
+    (public / "research_project_tools.egg-info").mkdir()
+    (public / "research_project_tools.egg-info" / "PKG-INFO").write_text(
+        "generated\n", encoding="utf-8"
+    )
     (public / "scripts").mkdir()
     (public / "scripts" / "check.py").write_text("pass\n", encoding="utf-8")
-    exported = public_files(public, [".ruff_cache/**"])
+    exported = public_files(public, [".ruff_cache/**", "*.egg-info/**"])
     assert exported == ["scripts/check.py"]
+
+
+def test_excluded_directories_are_pruned_before_descent(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    public = tmp_path / "public"
+    (public / "scripts").mkdir(parents=True)
+    (public / "scripts" / "check.py").write_text("pass\n", encoding="utf-8")
+
+    def fake_walk(_root: object, *, topdown: bool) -> Iterator[tuple[str, list[str], list[str]]]:
+        assert topdown
+        directories = [".lake", "scripts"]
+        yield os.fspath(public), directories, []
+        assert directories == ["scripts"]
+        yield os.fspath(public / "scripts"), [], ["check.py"]
+
+    monkeypatch.setattr(os, "walk", fake_walk)
+    assert public_files(public, [".lake/**"]) == ["scripts/check.py"]
 
 
 def test_template_project_is_rejected(tmp_path: Path) -> None:
@@ -145,6 +176,24 @@ def test_tex_escape() -> None:
     assert tex_escape("A & B_1") == r"A \& B\_1"
 
 
+def test_persistent_target_must_be_direct_child(tmp_path: Path) -> None:
+    repository_root = tmp_path / "Code"
+    repository_root.mkdir()
+    validate_persistent_target(repository_root / "valid-child", repository_root)
+    with pytest.raises(ProjectFailure, match="child target must be directly under"):
+        validate_persistent_target(tmp_path / "outputs" / "invalid-child", repository_root)
+
+
+def test_initial_surface_rejects_generic_arithmetic_fixture(tmp_path: Path) -> None:
+    (tmp_path / "Challenge.lean").write_text(
+        "theorem Example.main_result (n : Nat) : n + n = 2 * n := by sorry\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "Solution.lean").write_text("import Challenge\n", encoding="utf-8")
+    with pytest.raises(ProjectFailure, match="replace the generic arithmetic fixture"):
+        audit_initial_surface(tmp_path)
+
+
 def test_generated_child_has_fresh_public_index(tmp_path: Path) -> None:
     child = build_child(
         template_root(),
@@ -160,10 +209,10 @@ def test_generated_child_has_fresh_public_index(tmp_path: Path) -> None:
     )
     tracked = set(result.stdout.splitlines())
     assert "ExampleTheorem.lean" in tracked
-    assert "ExampleTheorem/Definitions/Basic.lean" in tracked
-    assert "ExampleTheorem/Helpers/Arithmetic.lean" in tracked
-    assert "ExampleTheorem/Proof/Main.lean" in tracked
-    assert "ExampleTheorem/Assembly/Main.lean" in tracked
+    assert "ExampleTheorem/Definitions/ResearchMode.lean" in tracked
+    assert "ExampleTheorem/Helpers/ResearchMode.lean" in tracked
+    assert "ExampleTheorem/Proof/ResearchMode.lean" in tracked
+    assert "ExampleTheorem/Assembly/ResearchMode.lean" in tracked
     assert "AGENTS.md" not in tracked
     assert not any(path.startswith(".agents/") for path in tracked)
     assert not any(path.startswith(".research/") for path in tracked)

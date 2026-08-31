@@ -35,7 +35,14 @@ from tools.project_config import (
     tex_escape,
 )
 
-__all__ = ["ProjectFailure", "build_child", "load_project", "main", "tex_escape"]
+__all__ = [
+    "ProjectFailure",
+    "audit_initial_surface",
+    "build_child",
+    "load_project",
+    "main",
+    "tex_escape",
+]
 
 TEXT_SUFFIXES: Final[set[str]] = {
     ".cff",
@@ -54,6 +61,51 @@ TEXT_SUFFIXES: Final[set[str]] = {
     ".yml",
 }
 TEXT_NAMES: Final[set[str]] = {"Gemfile", "lean-toolchain", ".gitignore", ".gitattributes"}
+FORBIDDEN_BOOTSTRAP_MARKERS: Final[tuple[str, ...]] = (
+    "n + n = 2 * n",
+    "def twice",
+    "add_self_eq_two_mul",
+    "main_result_proof",
+    "assembled_main_result",
+    "toy doubling",
+)
+
+
+def persistent_repository_root() -> Path | None:
+    """Return the required persistent repository root for this host."""
+    if os.name == "nt":
+        return Path("C:/Code").resolve()
+    configured = os.environ.get("MATH_RESEARCH_ROOT")
+    return Path(configured).resolve() if configured else None
+
+
+def validate_persistent_target(target: Path, repository_root: Path | None) -> None:
+    """Require persistent children to be direct descendants of the approved root."""
+    if repository_root is None:
+        return
+    resolved_target = target.resolve()
+    resolved_root = repository_root.resolve()
+    if resolved_target.parent != resolved_root:
+        raise ProjectFailure(
+            f"child target must be directly under {resolved_root}: {resolved_target}"
+        )
+
+
+def audit_initial_surface(child: Path) -> None:
+    """Reject the template's generic arithmetic fixture before initial history."""
+    checked = [child / "Challenge.lean", child / "Solution.lean"]
+    checked.extend(sorted(path for path in child.glob("*/**/*.lean") if path.is_file()))
+    failures = [
+        f"{path.relative_to(child).as_posix()}: {marker}"
+        for path in checked
+        for marker in FORBIDDEN_BOOTSTRAP_MARKERS
+        if marker in path.read_text(encoding="utf-8")
+    ]
+    if failures:
+        raise ProjectFailure(
+            "replace the generic arithmetic fixture before the first commit:\n"
+            + "\n".join(failures)
+        )
 
 
 def copy_private_seed(root: Path, child: Path, config: Mapping[str, Any]) -> None:
@@ -123,7 +175,7 @@ def build_child(
     target: Path,
     project_data: Mapping[str, Any],
     *,
-    commit: bool = True,
+    commit: bool = False,
 ) -> Path:
     """Build and audit one child repository."""
     audit_parent(root)
@@ -150,6 +202,7 @@ def build_child(
         run((git, "init", "--initial-branch=main"), cwd=temporary, environment=environment)
         run((git, "add", "."), cwd=temporary, environment=environment)
         audit_child(root, temporary)
+        audit_initial_surface(temporary)
         run(
             (sys.executable, "scripts/check.py", "--profile", "fast"),
             cwd=temporary,
@@ -202,7 +255,11 @@ def parse_arguments(arguments: Sequence[str] | None = None) -> argparse.Namespac
     parser.add_argument("--config", type=Path)
     parser.add_argument("--target", type=Path, required=True)
     parser.add_argument("--publish", metavar="OWNER/REPOSITORY")
-    parser.add_argument("--no-commit", action="store_true")
+    parser.add_argument(
+        "--commit",
+        action="store_true",
+        help="create the first commit after relevance, boundary, and fast checks pass",
+    )
     parser.add_argument("--allow-template", action="store_true", help=argparse.SUPPRESS)
     return parser.parse_args(arguments)
 
@@ -213,17 +270,21 @@ def main(arguments: Sequence[str] | None = None) -> int:
     root = template_root()
     config_path = options.config or root / ".research" / "PROJECT.json"
     try:
+        target = options.target.resolve()
+        validate_persistent_target(target, persistent_repository_root())
         project_data = load_project(config_path.resolve(), allow_template=options.allow_template)
         project = require_mapping(project_data["project"], "project")
+        if options.publish is not None and not options.commit:
+            raise ProjectFailure("--publish requires --commit")
         if options.publish is not None:
             expected = repository_slug(require_string(project, "repository_url", "project"))
             if options.publish != expected:
                 raise ProjectFailure(f"--publish must match project.repository_url: {expected}")
         child = build_child(
             root,
-            options.target.resolve(),
+            target,
             project_data,
-            commit=not options.no_commit,
+            commit=options.commit,
         )
         if options.publish is not None:
             publish_child(child, options.publish)
@@ -238,6 +299,8 @@ def main(arguments: Sequence[str] | None = None) -> int:
         return 1
     print(f"child created: {child}")
     print("private research files are present locally and absent from the Git index")
+    if not options.commit:
+        print("no commit created; replace or confirm the project-specific research surface first")
     return 0
 
 

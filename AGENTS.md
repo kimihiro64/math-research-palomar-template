@@ -85,7 +85,62 @@ out of the child.
 All public size and content audits must use the audited export set or actual Git
 index, never every file in the ambient working tree. Keep a regression with a
 large ignored artifact so this boundary cannot silently widen again.
+This applies equally to source-policy, dependency-architecture, lint, paper,
+and release gates: ambient recursive traversal is prohibited. Keep a regression
+with an ignored private Lean file containing a deliberate policy violation and
+prove that public verification neither reads nor reports it.
+For pre-commit checks, that candidate set is tracked plus nonignored untracked
+paths, intersected with existing regular files. Tracked deletions, directories,
+and ignored private paths are not source inputs; regressions must cover both an
+ignored violating source and a tracked deleted source.
+Run each documented environment/setup command against the public skeleton and
+classify every artifact it creates. Python `*.egg-info` and comparable setup
+metadata must be ignored and excluded explicitly from the audited export set;
+they may never be copied or staged, and each artifact class needs a regression.
+Distribution walks must prune excluded cache/build directories before descent.
+Recursively enumerating `.lake`, caches, build outputs, or packaging metadata and
+discarding their files afterward is prohibited; keep a large excluded-tree
+regression that proves its contents are not visited.
 
 Multi-gate verification must be fail-fast. Use `python tools/check_template.py`
 or inspect each exit code before launching the next command; never let a later
 success mask an earlier lint, type, test, build, or audit failure.
+After recurrence, every shell invocation with more than one external verifier
+must check `$LASTEXITCODE` immediately after each verifier and exit on nonzero;
+otherwise use one tool call per verifier. A later command's success is never
+evidence that an earlier check passed.
+
+Lean toolchain selection is a hard preflight. Before generating, upgrading,
+building, linting, or validating the template or a child, read every governed
+`lean-toolchain`, verify the latest stable release from the official Lean
+releases, and compare the pins with the governing Robin repositories. Do not
+invoke Lake or Lean on a stale or mismatched pin unless the user has recorded
+an explicit exception. Update the template, generated dependency revision, and
+active children together, then restart verification from dependency resolution.
+
+Python development setup must be executable, not merely documented. When
+`pyproject.toml` or its development extras change, create a fresh local virtual
+environment and run the exact documented editable install. Do not rely on
+implicit flat-layout discovery in a repository containing Lean, paper, data,
+or documentation directories; declare the build backend and package set
+explicitly, then require lint, typing, and tests to run from that environment.
+
+Persistent repository location is a hard boundary. Before creating or moving a
+template or child, resolve the path and require its parent to be `C:\Code` on
+Windows. Do not create long-lived repositories in Codex `outputs`, `work`, or
+temporary directories. The child generator must reject an out-of-root target,
+and relocation succeeds only after source disappearance plus matching Git
+HEAD, remotes, and status at the destination have been verified.
+
+The first child commit must be mathematically relevant. Generate without a
+commit by default, inspect the staged Challenge/Solution and Comparator surface,
+and reject the generic arithmetic fixture mechanically. The first history entry
+may contain the exact theorem statement or a clearly project-specific research
+placeholder, but never the template's `n + n = 2 * n` example or its helper
+identifiers.
+
+When replacing a complete bootstrap declaration, inspect the whole changed
+file and scan for every obsolete declaration name before building or staging.
+A partial body replacement that leaves an old theorem header is a hard stop;
+replace the entire declaration block and require the new declaration exactly
+once.

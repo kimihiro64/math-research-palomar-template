@@ -16,19 +16,47 @@ allowlist and then injects the private working layer as ignored local files.
 3. Run:
 
    ```text
-   python tools/create_child.py --target <new-directory>
+   python tools/create_child.py --target C:\Code\<repository-name>
    ```
 
+   On Windows, the generator rejects persistent child targets outside
+   `C:\Code`. On other hosts, set `MATH_RESEARCH_ROOT` to enforce an equivalent
+   direct-child repository root.
+
+   Generation is intentionally uncommitted. Replace the project-specific
+   research placeholder with the exact theorem statement when it is available,
+   review the staged public surface, and create the first commit only after the
+   relevance and privacy audits pass. For a deliberate placeholder-first child,
+   add `--commit`; publishing additionally requires
+   `--publish owner/repository`.
+
 4. Review the staged-file audit printed by the tool.
-5. To create and push a public GitHub repository immediately, add:
+5. To deliberately commit and push the project-specific placeholder
+   immediately, add:
 
    ```text
-   --publish owner/repository
+   --commit --publish owner/repository
    ```
 
 Publishing is opt-in because it creates an external public repository. The
 tool requires GitHub CLI authentication and refuses to publish if any private
 path is tracked.
+
+## Template development
+
+Create a repository-local virtual environment, install the pinned development
+tools, and run the fail-fast parent verifier:
+
+```text
+python -m venv .venv
+.venv\Scripts\python -m pip install -e ".[dev]"
+.venv\Scripts\python tools\check_template.py
+```
+
+On Linux or macOS, use `.venv/bin/python` for the final two commands. The
+editable install is configured with an explicit empty package set so Lean,
+paper, data, and documentation directories are never treated as Python
+packages.
 
 The child’s first public commit contains only the Palomar/Lean project, paper,
 reproducible scripts, standard repository metadata, and optional relevant
@@ -58,9 +86,10 @@ before making the first commit.
 
 ## Lifecycle
 
-The public child starts with working GitHub CI and a clearly marked toy
-Challenge/Solution sentinel. Research happens against the ignored live-state
-records. When the headline theorems are proved, the local Palomar release skill
+The public child starts with working GitHub CI and a clearly marked,
+project-specific Challenge/Solution research placeholder. Research happens
+against the ignored live-state records. When the headline theorems are proved,
+the local Palomar release skill
 updates the public Challenge/Solution, metadata, Comparator configuration,
 paper, and citation surface, then runs the release gates.
 

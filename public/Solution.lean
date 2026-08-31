@@ -8,5 +8,5 @@ declaration below has exactly the same statement as its counterpart in
 `Challenge.lean` and uses only the permitted axioms.
 -/
 
-theorem PalomarTemplate.main_result (n : ℕ) : n + n = 2 * n := by
-  exact assembled_main_result n
+theorem PalomarTemplate.research_placeholder : PalomarTemplate.FormalizationTargetPending := by
+  exact PalomarTemplate.assembledResearchPlaceholder

@@ -13,11 +13,11 @@ __INFORMAL_STATEMENT__
 ## Current status
 
 This repository begins in research mode. `Challenge.lean` and `Solution.lean`
-initially contain a clearly marked wiring theorem so that Lean, documentation,
-and Comparator CI run from the first public commit. They are not the project's
-advertised mathematical result. Replace them with the exact headline
-declarations only after those statements have been audited and the proved
-Solution declarations exist.
+initially contain a clearly marked, project-specific research placeholder so
+that Lean, documentation, and Comparator CI run from the first public commit.
+It is not the project's advertised mathematical result. Replace it with the
+exact headline declarations only after those statements have been audited and
+the proved Solution declarations exist.
 
 The release state is visible mechanically:
 

@@ -1,0 +1,1 @@
+{"schema_version":1,"record_kind":"template_feedback","feedback_id":"FB-SEED-001","status":"seed","trigger":"Replace after observed workflow experience.","preflight":"Name the evidence checked before generalizing.","lesson":"Record only repository-agnostic and public-safe workflow guidance.","validation":"Name a regression or forward test.","sensitivity":"public-safe"}

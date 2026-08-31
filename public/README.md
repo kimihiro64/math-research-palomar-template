@@ -1,0 +1,91 @@
+# __PROJECT_NAME__
+
+[![CI](https://github.com/__REPOSITORY_SLUG__/actions/workflows/ci.yml/badge.svg)](https://github.com/__REPOSITORY_SLUG__/actions/workflows/ci.yml)
+
+__PROJECT_DESCRIPTION__
+
+## Problem
+
+**__PROBLEM_TITLE__**
+
+__INFORMAL_STATEMENT__
+
+## Current status
+
+This repository begins in research mode. `Challenge.lean` and `Solution.lean`
+initially contain a clearly marked wiring theorem so that Lean, documentation,
+and Comparator CI run from the first public commit. They are not the project's
+advertised mathematical result. Replace them with the exact headline
+declarations only after those statements have been audited and the proved
+Solution declarations exist.
+
+The release state is visible mechanically:
+
+- while `formalization.yaml` contains the canonical `TEMPLATE:` sentinels, CI
+  validates the starter surface but the repository is not submission-ready;
+- after the real metadata and Challenge/Solution surface replace every
+  sentinel, CI enforces the ordinary Palomar metadata contract.
+
+## Repository map
+
+- `Challenge.lean` — small human-auditable statement surface.
+- `Solution.lean` — corresponding proved declarations.
+- `__LEAN_NAMESPACE__/` — proof development.
+- `comparator.json` — exact Challenge/Solution declarations and axiom boundary.
+- `formalization.yaml` — Palomar/community metadata, sources, fidelity, and
+  review disclosure.
+- `paper/` — public research paper source.
+- `scripts/` — reproducible build, lint, experiment, certificate, and Palomar
+  verification tools.
+- `data/` — only reasonably sized data that is relevant and reproducible.
+
+Local research context and AI working files are intentionally ignored and never
+part of the public repository history.
+
+## Build and checks
+
+Install Git, Python 3.11+, Ruby, and `elan`, then run:
+
+```text
+python scripts/check.py --profile research
+```
+
+That checks the public-file boundary, Lean source policy, Python formatting,
+lint, strict typing, tests, Palomar metadata mode, and the Lean build.
+
+Before release, run:
+
+```text
+python scripts/check.py --profile release
+./scripts/verify-comparator.sh
+```
+
+The Comparator command requires a supported Linux host with Git, Go, Ruby,
+Rust/Cargo, Python, and Landrun. GitHub CI runs the pinned verifier stack.
+
+## Paper
+
+The paper should state the exact mathematical result, its significance, source
+relationship, proof architecture, formalization trust boundary, computation or
+certificate coverage, limitations, automation disclosure, and actual review
+status. Every theorem presented as proved must map to a kernel-checked Lean
+declaration.
+
+## Palomar
+
+Development may begin in this public repository so GitHub CI is available from
+the outset. Submit only after the full release profile passes at a clean commit,
+that exact 40-character SHA is pushed, and the current
+[Palomar submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
+has been reviewed. Use the
+[Palomar submission form](https://submit.palomar-registry.org/) only for the
+verified commit.
+
+A successful Lean build, Comparator check, NanoDa replay, or automated review
+does not by itself establish novelty, source fidelity, mathematical
+significance, or independent expert review.
+
+## Licence
+
+This repository uses Apache-2.0. Cited mathematical sources, dependencies, and
+supplied literature retain their own copyrights and licences.

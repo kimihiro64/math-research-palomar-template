@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_kind": "live_obligation",
+  "obligation_id": "OBL-__PROJECT_SLUG__-001",
+  "status": "live",
+  "goal_id": "GOAL-__PROJECT_SLUG__-001",
+  "title": "Establish the first exact reduction toward __PROBLEM_TITLE__",
+  "lean_name": "not-yet-formalized",
+  "owner": "planned",
+  "quantifier_signature": {
+    "full": "__INFORMAL_STATEMENT__",
+    "fixed_parameter_allowed": false,
+    "finite_domain_proved": false
+  },
+  "authoritative_statement": "__INFORMAL_STATEMENT__",
+  "compiled_consumer": {
+    "lean_name": "__HEADLINE_THEOREM__",
+    "owner": "Solution.lean",
+    "direction_needed": "forward"
+  },
+  "open_mathematics": "Identify and prove the first nontrivial source lemma or reduction needed by the headline theorem.",
+  "forbidden_action_classes": ["fixed-example-certificate", "assumption-wrapper", "unconnected-helper"],
+  "allowed_action_classes": ["source-study", "counterexample-search", "prove-source-lemma", "discharge-hypothesis", "compile-consumer-edge"]
+}

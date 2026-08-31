@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "record_kind": "permanent_goal",
+  "goal_id": "GOAL-__PROJECT_SLUG__-001",
+  "title": "__PROBLEM_TITLE__",
+  "immutable": true,
+  "formalization_boundary": {
+    "lean_names": ["__HEADLINE_THEOREM__"],
+    "owners": ["Challenge.lean", "Solution.lean"],
+    "claim_limit": "__EXPLICIT_EXCLUSION__"
+  },
+  "completion_requirements": [
+    {
+      "id": "CR-MAIN",
+      "statement": "Prove the exact headline theorem without hidden hypotheses or project-local axioms.",
+      "required_status": "proved"
+    },
+    {
+      "id": "CR-ALIGNMENT",
+      "statement": "Audit the formal statement against the informal claim and cited source.",
+      "required_status": "verified"
+    },
+    {
+      "id": "CR-PALOMAR",
+      "statement": "Build, Comparator, NanoDa, metadata, paper, and public-commit release gates pass.",
+      "required_status": "verified"
+    }
+  ],
+  "completion_test": "The exact headline declaration is kernel-checked, source-aligned, documented, independently replayed, and packaged at one clean public commit.",
+  "forbidden_goal_substitutions": [
+    "a weaker theorem without explicit approval",
+    "a fixed numerical instance for a universal parameter",
+    "a conditional result presented as unconditional",
+    "a wrapper, restatement, or exact identity presented as proof progress"
+  ]
+}

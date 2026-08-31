@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "record_kind": "proof_graph",
+  "goal_id": "GOAL-__PROJECT_SLUG__-001",
+  "nodes": [
+    {
+      "id": "NODE-MAIN",
+      "kind": "target",
+      "label": "__PROBLEM_TITLE__",
+      "status": "open",
+      "lean_name": "__HEADLINE_THEOREM__",
+      "owner": "Solution.lean",
+      "verification": null
+    },
+    {
+      "id": "NODE-LIVE",
+      "kind": "obligation",
+      "label": "First exact source reduction",
+      "status": "open",
+      "lean_name": "not-yet-formalized",
+      "owner": "planned",
+      "verification": null
+    }
+  ],
+  "edges": [
+    {
+      "from": "NODE-LIVE",
+      "to": "NODE-MAIN",
+      "kind": "required-by",
+      "status": "planned",
+      "evidence": "To be established from source study."
+    }
+  ]
+}

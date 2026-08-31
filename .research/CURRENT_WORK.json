@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "record_kind": "current_work",
+  "work_id": "WORK-__PROJECT_SLUG__-001",
+  "status": "active",
+  "mode": "research-intake",
+  "goal_id": "GOAL-__PROJECT_SLUG__-001",
+  "obligation_id": "OBL-__PROJECT_SLUG__-001",
+  "action_class": "source-study",
+  "single_action": "Read the stated source material, verify the exact theorem and hypotheses, and record the first proof-graph decomposition.",
+  "expected_delta": "A source-faithful theorem statement and one named hard obligation.",
+  "allowed_paths": [
+    ".research/**",
+    "README.md",
+    "paper/**"
+  ],
+  "protected_paths": [
+    "Challenge.lean",
+    "Solution.lean",
+    "comparator.json",
+    "lean-toolchain",
+    "lake-manifest.json"
+  ],
+  "verification_commands": [
+    "python .research/tools/research_state.py snapshot",
+    "python scripts/check.py --profile research"
+  ]
+}

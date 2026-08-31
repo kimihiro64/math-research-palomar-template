@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Paper"
+  short_description: "Write a source-faithful research paper"
+  default_prompt: "Use $research-paper to update the paper from the proved theorem graph and literature ledger."

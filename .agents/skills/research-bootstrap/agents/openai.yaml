@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Bootstrap"
+  short_description: "Initialize a rigorous mathematical project"
+  default_prompt: "Use $research-bootstrap to create a clean public child from .research/PROJECT.json."

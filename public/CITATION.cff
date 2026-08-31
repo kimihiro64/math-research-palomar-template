@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this formalization, cite the repository and its mathematical sources."
+type: software
+title: "__PROJECT_NAME__"
+authors:
+  - family-names: "__AUTHOR_FAMILY_NAMES__"
+    given-names: "__AUTHOR_GIVEN_NAMES__"
+abstract: >-
+  __PROJECT_DESCRIPTION__
+license: Apache-2.0
+repository-code: "__REPOSITORY_URL__"
+url: "__REPOSITORY_URL__"
+keywords:
+  - "Lean 4"
+  - "formalized mathematics"

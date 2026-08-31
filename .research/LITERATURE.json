@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "record_kind": "literature",
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "citation": "__SOURCE_CITATION__",
+      "stable_id": "__SOURCE_ID__",
+      "relationship": "__SOURCE_RELATIONSHIP__",
+      "access_status": "needed",
+      "claims": []
+    }
+  ]
+}

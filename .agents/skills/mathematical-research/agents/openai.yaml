@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mathematical Research"
+  short_description: "Research, test, and refine proof routes"
+  default_prompt: "Use $mathematical-research to investigate the live obligation and record evidence honestly."

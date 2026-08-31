@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "record_kind": "project",
+  "project": {
+    "name": "TEMPLATE: project name",
+    "slug": "TEMPLATE: lowercase-hyphenated-repository-name",
+    "namespace": "TEMPLATE: LeanNamespace",
+    "description": "TEMPLATE: concise public description of the mathematical content",
+    "repository_url": "TEMPLATE: https://github.com/owner/repository",
+    "authors": [
+      {
+        "name": "TEMPLATE: full name",
+        "given_names": "TEMPLATE: given names",
+        "family_names": "TEMPLATE: family names"
+      }
+    ],
+    "responsible_maintainers": ["TEMPLATE: responsible maintainer"]
+  },
+  "problem": {
+    "kind": "TEMPLATE: formalization, original-research, or hybrid",
+    "title": "TEMPLATE: mathematical problem title",
+    "informal_statement": "TEMPLATE: exact statement with all quantifiers and hypotheses",
+    "significance": "TEMPLATE: why this could warrant a paper or serious research note",
+    "research_audience": "TEMPLATE: credible research area and audience",
+    "source_alignment": "TEMPLATE: source theorem/section or original-result status",
+    "explicit_exclusions": ["TEMPLATE: strongest claim the project does not make"]
+  },
+  "lean": {
+    "theorem_names": ["TEMPLATE: LeanNamespace.main_theorem"],
+    "definition_names": [],
+    "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  },
+  "palomar": {
+    "arxiv": ["TEMPLATE: official arXiv category such as math.NT"],
+    "msc2020": ["TEMPLATE: five-character MSC 2020 code"],
+    "sources": [
+      {
+        "title": "TEMPLATE: source title",
+        "authors": ["TEMPLATE: source author"],
+        "id": "TEMPLATE: DOI, MR number, arXiv id, or stable URL",
+        "type": "TEMPLATE: paper, book, formalization, original-proof, or other",
+        "location": "TEMPLATE: bibliographic location",
+        "relationship": "TEMPLATE: formalizes, adapts, independently-proves, background, or other",
+        "note": "TEMPLATE: exact relationship to this project",
+        "license": "TEMPLATE: source licence or unknown",
+        "author_endorsement": "TEMPLATE: participated, endorsed, no-response, not-contacted, declined, n/a, or other"
+      }
+    ],
+    "related_formalizations": [],
+    "status_scope": "TEMPLATE: exact proved scope and all material omissions",
+    "automation": {
+      "methods": [
+        {
+          "method": "agent",
+          "models": ["TEMPLATE: exact model names"],
+          "framework": "Codex",
+          "tool_setup": "TEMPLATE: human and agent responsibilities and verification tools",
+          "cost": {
+            "wall_time": "TEMPLATE: approximate elapsed effort",
+            "spend_usd": "TEMPLATE: amount, subscription-based, or not tracked",
+            "hardware": "TEMPLATE: local machine, API-only, or other"
+          },
+          "prompting_notes": "TEMPLATE: representative prompting and autonomy notes"
+        }
+      ],
+      "spend_usd": "TEMPLATE: total amount, subscription-based, or not tracked",
+      "notes": "TEMPLATE: overall human and automation workflow"
+    },
+    "fidelity_divergences": "TEMPLATE: all known divergences, or none known",
+    "review_status": "TEMPLATE: honest review status",
+    "reviewers": [],
+    "review_notes": "TEMPLATE: statement and mathematical review actually performed",
+    "alignment": [
+      {
+        "source": "TEMPLATE: source theorem or section",
+        "lean": "TEMPLATE: fully qualified Lean declaration",
+        "module": "TEMPLATE: Lean module",
+        "status": "TEMPLATE: proved, partial, adapted, or other",
+        "note": "TEMPLATE: exact correspondence and qualifications"
+      }
+    ],
+    "acknowledgements": "TEMPLATE: libraries, tools, sources, and people"
+  }
+}

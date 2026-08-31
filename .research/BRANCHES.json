@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "record_kind": "branches",
+  "branches": [
+    {
+      "branch_id": "BR-MAIN",
+      "title": "Direct source-faithful route",
+      "status": "active",
+      "target_node": "NODE-LIVE",
+      "entry_reason": "Start from the cited theorem and preserve its statement.",
+      "exit_condition": "A proved reduction, a counterexample, or an exact missing source theorem.",
+      "last_result": "not-started"
+    }
+  ]
+}

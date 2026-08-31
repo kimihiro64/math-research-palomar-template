@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "public_source": "public",
+  "public_allowlist": [
+    ".github/**",
+    ".gitattributes",
+    ".gitignore",
+    "Challenge.lean",
+    "CITATION.cff",
+    "CONTRIBUTING.md",
+    "Gemfile",
+    "Gemfile.lock",
+    "LICENSE",
+    "README.md",
+    "Solution.lean",
+    "PalomarTemplate.lean",
+    "PalomarTemplate/**",
+    "comparator.json",
+    "data/**",
+    "docbuild/**",
+    "formalization.yaml",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "paper/**",
+    "pyproject.toml",
+    "scripts/**",
+    "src/**",
+    "test/**"
+  ],
+  "public_export_exclude": [
+    ".lake/**",
+    ".mypy_cache/**",
+    ".pytest_cache/**",
+    ".ruff_cache/**",
+    "**/__pycache__/**",
+    "**/*.pyc",
+    "docbuild/.lake/**",
+    "paper/build/**"
+  ],
+  "private_seed_paths": [
+    {
+      "source": ".research/CHILD_AGENTS.md",
+      "destination": "AGENTS.md"
+    },
+    {
+      "source": ".research/PLANS.md",
+      "destination": "PLANS.md"
+    },
+    {
+      "source": ".agents",
+      "destination": ".agents"
+    },
+    {
+      "source": ".research",
+      "destination": ".research"
+    }
+  ],
+  "child_private_denylist": [
+    ".agents",
+    ".research",
+    ".codex",
+    "AGENTS.md",
+    "PLANS.md",
+    "AI_HANDOFF.md",
+    "ACTIVE_PROOF_STATE.md"
+  ],
+  "child_required_ignore_patterns": [
+    "/.agents/",
+    "/.research/",
+    "/.codex/",
+    "/AGENTS.md",
+    "/PLANS.md",
+    "/AI_HANDOFF.md",
+    "/ACTIVE_PROOF_STATE.md"
+  ],
+  "public_size_limit_bytes": 524288000
+}

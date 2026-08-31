@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lean Formalization"
+  short_description: "Develop focused kernel-checked Lean proofs"
+  default_prompt: "Use $lean-formalization to formalize the current live obligation in Lean."

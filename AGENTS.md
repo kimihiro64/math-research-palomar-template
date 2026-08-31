@@ -109,6 +109,11 @@ After recurrence, every shell invocation with more than one external verifier
 must check `$LASTEXITCODE` immediately after each verifier and exit on nonzero;
 otherwise use one tool call per verifier. A later command's success is never
 evidence that an earlier check passed.
+Before claiming local/CI parity, enumerate every required CI command and map it
+to the local fail-fast orchestrator. Language-specific suites such as Ruby
+metadata tests may not be omitted merely because the validator itself ran.
+Repository lifecycle validation must be content-based; owner-specific routing
+assertions are prohibited once the workflow supports research-mode children.
 
 Lean toolchain selection is a hard preflight. Before generating, upgrading,
 building, linting, or validating the template or a child, read every governed

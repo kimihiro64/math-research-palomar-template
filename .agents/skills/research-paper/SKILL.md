@@ -21,3 +21,13 @@ status.
 Build the PDF reproducibly, fail on undefined references/citations, render and
 inspect it, and cross-check the final abstract and main theorem against the
 submission metadata before calling the paper complete.
+
+Keep the project-authored paper source and rendered PDF explicitly
+dual-licensed as `Apache-2.0 OR CC-BY-4.0`: retain SPDX comments in the source
+and a visible copyright and licence-choice notice in the rendered paper. This
+does not change the repository's Apache-2.0 default.
+
+The public template source is not itself a render target while replacement
+tokens remain. Generate an audited disposable child, require zero unresolved
+tokens in its paper source, and build and inspect that instantiated PDF when
+validating template paper changes.

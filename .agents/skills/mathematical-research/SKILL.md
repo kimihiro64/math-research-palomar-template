@@ -25,3 +25,10 @@ silently weaken the theorem. Record numerics as evidence only.
 Advance the proof graph only for a verified theorem edge or discharged live
 hypothesis. If the next step needs genuinely new mathematics, stop with the
 exact missing fact rather than producing wrappers or infrastructure.
+
+When a published intermediate estimate appears too large for the advertised
+theorem, stop before replacing the proof route. Trace every earlier case split,
+range restriction, and “may suppose” reduction in the source, record the full
+inherited hypothesis set beside the formal obligation, and separate any omitted
+outer case into its own node. An isolated displayed inequality is never an
+unrestricted theorem interface unless the source explicitly says so.

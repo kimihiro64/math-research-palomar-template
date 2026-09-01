@@ -165,3 +165,9 @@ other mode. It is prohibited to rely on NTFS permissions, the parent index, or
 an explicit Bash invocation as the mode-preservation mechanism. The generator
 must stage the audited export, apply `git update-index --chmod=+x` to every
 exported shell script, and keep a regression test against the generated index.
+
+Generated smoke-test cleanup must prove containment. The trigger is any
+recursive deletion in a generated test or reusable script. Resolve the system
+temporary root and run-specific target, require a strict descendant with the
+expected unique name prefix, and hard-stop on any mismatch. It is prohibited
+to recursively remove a concatenated, unresolved, or broadly named path.

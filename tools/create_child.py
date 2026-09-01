@@ -46,6 +46,7 @@ __all__ = [
 
 TEXT_SUFFIXES: Final[set[str]] = {
     ".cff",
+    ".html",
     ".json",
     ".lean",
     ".lock",

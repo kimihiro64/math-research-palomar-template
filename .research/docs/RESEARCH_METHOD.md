@@ -14,6 +14,12 @@ For an existing source, read the theorem, definitions, proof dependencies, and
 nearby qualifications. Do not infer a result from an abstract, filename, search
 snippet, or secondary paraphrase when the primary source is available.
 
+If an intermediate displayed estimate appears incompatible with the final
+theorem, trace backward through every case reduction, range restriction, and
+“may suppose” step before changing routes. Record inherited hypotheses beside
+the formal obligation and model any omitted outer case as a separate proof
+node; never generalize an isolated display beyond its source range.
+
 ## Brainstorming
 
 Generate genuinely different proof mechanisms, not cosmetic rewrites. For each

@@ -19,6 +19,13 @@ Run the public release profile, complete Lean build, documentation/paper build,
 Comparator, and NanoDa replay on supported infrastructure. Compare every
 advertised declaration against its informal account and cited source.
 
+Require exactly one conventional root licence file, Apache-2.0 metadata
+alignment, the public licensing-scope statement, paper dual-licence notice,
+and prepared third-party notices in generated documentation. The official
+release must consume same-run paper, Lean-build, and documentation artifacts,
+include licensing inside the two archives, verify exactly three uploaded
+assets, and publish only after every gate succeeds.
+
 Do not claim that green mechanical checks establish novelty, significance,
 source fidelity, or expert review. Submission and registration are distinct
 external actions; obtain the user's explicit authorization immediately before

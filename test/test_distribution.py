@@ -216,6 +216,26 @@ def test_generated_child_has_fresh_public_index(tmp_path: Path) -> None:
     assert "ExampleTheorem/Helpers/ResearchMode.lean" in tracked
     assert "ExampleTheorem/Proof/ResearchMode.lean" in tracked
     assert "ExampleTheorem/Assembly/ResearchMode.lean" in tracked
+    release_paths = {
+        "LICENSING.md",
+        "RELEASE_VERSION",
+        "assets/api-documentation-index.html",
+        "scripts/prepare-api-docs.ps1",
+        "scripts/prepare-release-licensing.ps1",
+        "test/release_licensing_test.ps1",
+    }
+    assert release_paths <= tracked
+    assert (child / "RELEASE_VERSION").read_text(encoding="utf-8").strip() == "0.1.0"
+    for relative in release_paths - {"RELEASE_VERSION"}:
+        text = (child / relative).read_text(encoding="utf-8")
+        assert "__PROJECT_" not in text
+        assert "__LEAN_NAMESPACE__" not in text
+    conventional_licences = {
+        path.name
+        for path in child.iterdir()
+        if path.is_file() and path.name.startswith(("LICENSE", "LICENCE", "COPYING", "NOTICE"))
+    }
+    assert conventional_licences == {"LICENSE"}
     assert "AGENTS.md" not in tracked
     assert not any(path.startswith(".agents/") for path in tracked)
     assert not any(path.startswith(".research/") for path in tracked)

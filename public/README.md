@@ -35,6 +35,8 @@ The release state is visible mechanically:
   candidate modules behind a mechanically enforced one-way import boundary.
 - `MATHLIB_PORTING.md` — proposed upstream paths and readiness for reusable
   candidate modules.
+- `SIBLING_CAPABILITIES.md` — declaration-level index of reusable results in
+  known sibling formalizations and the exact revisions reviewed.
 - `comparator.json` — exact Challenge/Solution declarations and axiom boundary.
 - `formalization.yaml` — Palomar/community metadata, sources, fidelity, and
   review disclosure.
@@ -45,6 +47,15 @@ The release state is visible mechanically:
 
 Local research context and AI working files are intentionally ignored and never
 part of the public repository history.
+
+## Reuse before reproof
+
+Before developing a general result that is absent from the pinned Mathlib,
+consult [`SIBLING_CAPABILITIES.md`](SIBLING_CAPABILITIES.md). It distinguishes
+complete headline theorems from independently proved leaves in active projects
+and names stable modules or declarations to inspect. Borrow only from an exact
+published commit after checking its licence, hypotheses, imports, placeholders,
+axiom surface, and toolchain; then record the source and attribution locally.
 
 ## Build and checks
 

@@ -30,6 +30,17 @@ branches, assembly, Challenge/Solution, or third-party project libraries. Run
 the architecture audit and build each candidate before its first project
 consumer.
 
+## Sibling reuse
+
+Before reproving a general lemma that is absent from the pinned Mathlib, check
+`SIBLING_CAPABILITIES.md`. Treat it as a discovery index, not a proof or
+compatibility guarantee. Open the named declaration at an exact published
+commit; audit its statement, licence, toolchain, direct and transitive imports,
+placeholders, and axioms; and record the repository, full SHA, original name,
+renaming, and attribution in this project. Prefer an existing sibling Mathlib
+candidate. Otherwise extract only the minimum project-independent closure into
+this project's candidate layer or pin the sibling dependency explicitly.
+
 ## Python and experiments
 
 Public Python must be reproducible, typed, formatted, lint-clean, and tested.

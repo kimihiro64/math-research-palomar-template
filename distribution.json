@@ -15,6 +15,7 @@
     "MATHLIB_PORTING.md",
     "README.md",
     "RELEASE_VERSION",
+    "SIBLING_CAPABILITIES.md",
     "Solution.lean",
     "PalomarTemplate.lean",
     "PalomarTemplate/**",

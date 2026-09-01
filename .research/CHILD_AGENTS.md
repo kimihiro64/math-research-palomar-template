@@ -45,6 +45,14 @@ The candidate layer may depend only on narrow Mathlib/Core imports and other
 candidate modules; the public architecture audit hard-fails on project or
 third-party dependencies flowing inward.
 
+Before proving a general result that is absent from the pinned Mathlib, read
+`SIBLING_CAPABILITIES.md` and inspect any named declaration at an exact
+published commit. The catalog is discovery metadata, not proof: verify the
+statement, licence, toolchain, imports, placeholders, and axiom surface. Never
+borrow from an uncommitted worktree. Prefer an existing sibling candidate;
+otherwise record the source SHA and attribution while extracting only the
+minimum project-independent closure or pinning the dependency explicitly.
+
 Public Python must pass Ruff format/lint, strict MyPy, and Pytest. Numerical
 scripts record the tested statement, full parameter domain, worst case, and
 revision.

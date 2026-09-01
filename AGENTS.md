@@ -58,6 +58,12 @@ surface is authoritative only after Palomar activation.
   modules or sibling candidates; they may never import project definitions,
   proof code, assembly, statement surfaces, or third-party project libraries.
   Write candidate declarations directly in their eventual upstream namespace.
+- Maintain `public/SIBLING_CAPABILITIES.md` as the declaration-level inventory
+  of every known direct public child. Each entry needs a public repository,
+  exact reviewed commit, toolchain, honest headline status, stable modules or
+  declarations, and reuse caveats. Never include private obligations or dirty
+  worktree results. New children must consult it before rebuilding a general
+  result absent from Mathlib, then independently verify any borrowed source.
 - No project-local `axiom`, `admit`, `native_decide`, bodyless `constant`, or
   `opaque` proof shortcuts.
 - `sorry` is permitted only in the deliberate public Challenge sentinel; it is
@@ -88,6 +94,26 @@ preflight, prohibited action, and corrected action before resuming. If it
 recurs, add a mechanical regression check. General rules belong here or in
 `.research/docs/MISTAKE_PREVENTION.md`; project-specific rules belong in the
 child’s ignored `CURRENT_WORK.json`.
+
+When adding a negative content assertion, first search the intended artifact
+for the proposed forbidden token and classify every occurrence. It is
+prohibited to ban an ordinary governance word that the document must use to
+state the rule. Target concrete secret formats, absolute local-path prefixes,
+private field names, or structural violations instead, and run the focused
+test before the broader verifier.
+
+When inspecting an exact Git commit across multiple repositories, map every
+SHA to its owning repository and run `git cat-file -e <sha>^{commit}` there
+before `show`, `grep`, or `diff`. It is prohibited to resolve a sibling's
+object from the current repository merely because both worktrees are local.
+Use an explicit repository path for every object command and hard-stop on a
+failed ownership preflight.
+
+After editing a Python source or test, run Ruff's formatter check on that exact
+file before any broad verification command. It is prohibited to use the full
+orchestrator as the first formatting probe. If the focused check reports drift,
+format only the edited file, rerun its focused test, and then resume the
+fail-fast verifier from its first gate.
 
 A Lean toolchain upgrade or Comparator failure triggers a direct diff against
 the current known-good Robin1984 Palomar verifier before any new compatibility

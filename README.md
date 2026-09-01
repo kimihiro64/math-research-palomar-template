@@ -101,6 +101,12 @@ Throughout research, project-independent Lean results live in the generated
 free of project and third-party dependencies so its modules can be prepared for
 Mathlib review without first untangling the completed proof.
 
+Every generated child also receives
+[`SIBLING_CAPABILITIES.md`](public/SIBLING_CAPABILITIES.md), a maintained index
+of known child repositories, reviewed revisions, theorem status, and reusable
+module families. It gives new projects a concrete place to look before
+rebuilding infrastructure that has not reached Mathlib yet.
+
 Palomar reviews an exact commit in a public GitHub repository. The private
 parent remains private permanently; children may be public from their first
 commit so GitHub CI is available throughout development.

@@ -219,12 +219,16 @@ def test_generated_child_has_fresh_public_index(tmp_path: Path) -> None:
     assert "ExampleTheorem/Proof/ResearchMode.lean" in tracked
     assert "ExampleTheorem/Assembly/ResearchMode.lean" in tracked
     assert "MATHLIB_PORTING.md" in tracked
+    assert "SIBLING_CAPABILITIES.md" in tracked
     candidate_facade = (child / "ExampleTheorem" / "Mathlib.lean").read_text(encoding="utf-8")
     candidate_manifest = (child / "MATHLIB_PORTING.md").read_text(encoding="utf-8")
+    sibling_catalog = (child / "SIBLING_CAPABILITIES.md").read_text(encoding="utf-8")
     assert "ExampleTheorem/Mathlib/" in candidate_facade
     assert "ExampleTheorem/Mathlib/" in candidate_manifest
     assert "PalomarTemplate" not in candidate_facade
     assert "PalomarTemplate" not in candidate_manifest
+    assert "https://github.com/kimihiro64/Robin1984" in sibling_catalog
+    assert "https://github.com/kimihiro64/bombieri-vinogradov" in sibling_catalog
     release_paths = {
         "LICENSING.md",
         "RELEASE_VERSION",
@@ -272,6 +276,20 @@ def test_generated_child_has_fresh_public_index(tmp_path: Path) -> None:
         text=True,
     )
     assert child_check.returncode == 0, child_check.stdout + child_check.stderr
+
+
+def test_sibling_catalog_indexes_reviewed_children_without_local_paths() -> None:
+    catalog = (template_root() / "public" / "SIBLING_CAPABILITIES.md").read_text(encoding="utf-8")
+    expected_markers = {
+        "bfa72aec0c25c8ee29cefe4449d778ff30412bee",
+        "a3e854cfb406150a07e56d85105215fe863fe240",
+        "Robin1984.FiniteSupport.primeLogCoeff_abel",
+        "BombieriVinogradov.VaughanIdentity.vaughanIdentity",
+        "BombieriVinogradov.LargeSieve.additiveLargeSieve",
+    }
+    assert all(marker in catalog for marker in expected_markers)
+    forbidden_private_paths = ("C:\\Code", "C:\\Users", "/home/")
+    assert not any(path in catalog for path in forbidden_private_paths)
 
 
 def test_python_modules_stay_below_hard_size_limit() -> None:

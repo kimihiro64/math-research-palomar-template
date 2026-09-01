@@ -31,6 +31,10 @@ The release state is visible mechanically:
 - `Challenge.lean` — small human-auditable statement surface.
 - `Solution.lean` — corresponding proved declarations.
 - `__LEAN_NAMESPACE__/` — proof development.
+- `__LEAN_NAMESPACE__/Mathlib/` — project-independent, Mathlib-oriented
+  candidate modules behind a mechanically enforced one-way import boundary.
+- `MATHLIB_PORTING.md` — proposed upstream paths and readiness for reusable
+  candidate modules.
 - `comparator.json` — exact Challenge/Solution declarations and axiom boundary.
 - `formalization.yaml` — Palomar/community metadata, sources, fidelity, and
   review disclosure.
@@ -51,7 +55,8 @@ python scripts/check.py --profile research
 ```
 
 That checks the public-file boundary, Lean source policy, Python formatting,
-lint, strict typing, tests, Palomar metadata mode, and the Lean build.
+lint, strict typing, tests, Palomar metadata mode, Mathlib-candidate isolation,
+and the Lean build.
 
 Before release, run:
 

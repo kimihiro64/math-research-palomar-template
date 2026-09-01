@@ -60,7 +60,10 @@ packages.
 
 The child’s first public commit contains only the Palomar/Lean project, paper,
 reproducible scripts, standard repository metadata, and optional relevant
-data. Its local working tree additionally contains ignored copies of:
+data. Every child also starts with an independently audited Mathlib candidate
+facade and `MATHLIB_PORTING.md`; reusable upstream-oriented work is maintained
+there rather than becoming entangled with the headline proof. Its local working
+tree additionally contains ignored copies of:
 
 - `AGENTS.md` and `PLANS.md`;
 - `.agents/skills/`;
@@ -92,6 +95,11 @@ against the ignored live-state records. When the headline theorems are proved,
 the local Palomar release skill
 updates the public Challenge/Solution, metadata, Comparator configuration,
 paper, and citation surface, then runs the release gates.
+
+Throughout research, project-independent Lean results live in the generated
+`<Namespace>/Mathlib/` layer. Automated architecture checks keep that layer
+free of project and third-party dependencies so its modules can be prepared for
+Mathlib review without first untangling the completed proof.
 
 Palomar reviews an exact commit in a public GitHub repository. The private
 parent remains private permanently; children may be public from their first

@@ -9,6 +9,14 @@ implicit arguments, and hypotheses for every nontrivial reused fact.
 Use narrow imports. Keep imports sorted, unique, resolvable, and nonredundant.
 Do not import an umbrella module merely to discover names or gain tactics.
 
+Before creating a project helper, ask whether its statement mentions any
+headline-project object. If not and it has general library value, maintain it
+as a Mathlib candidate under `<Namespace>/Mathlib/`. Candidate files mirror
+their proposed upstream paths, use upstream namespaces rather than the project
+namespace, carry Mathlib-style copyright/licence/author and module docs, and
+import only narrow Mathlib/Core modules or other candidates. Record every real
+candidate in `MATHLIB_PORTING.md`.
+
 ## Source policy
 
 - No project-local `axiom`, `admit`, `native_decide`, bodyless `constant`, or
@@ -32,7 +40,8 @@ bottleneck.
 ## Verification loop
 
 1. run the public Lean source policy scan;
-2. build the smallest changed module;
+2. build a changed Mathlib candidate independently, then the smallest consuming
+   project module;
 3. scan the changed dependency closure for forbidden placeholders and axioms;
 4. update the proof graph only after the build succeeds;
 5. run the full build before a checkpoint or release.

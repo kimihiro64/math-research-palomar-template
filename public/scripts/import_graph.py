@@ -15,6 +15,12 @@ if __package__ in {None, ""}:
     sys.path.insert(0, str(ROOT))
 
 from scripts.check import lean_imports, public_candidate_paths, strip_lean_comments  # noqa: E402
+from scripts.mathlib_candidates import (  # noqa: E402
+    MATHLIB_CANDIDATE_COMPONENT,
+    is_mathlib_candidate,
+    mathlib_candidate_failures,
+    mathlib_manifest_failures,
+)
 
 LEAN_RECOMMENDED_LINES: Final[int] = 500
 LEAN_MAX_LINES: Final[int] = 900
@@ -23,6 +29,7 @@ PYTHON_MAX_LINES: Final[int] = 450
 MAX_DIRECT_OWNED_IMPORTS: Final[int] = 12
 PROOF_IMPACT_WARNING: Final[int] = 12
 LAYERS: Final[dict[str, int]] = {
+    MATHLIB_CANDIDATE_COMPONENT: -1,
     "Definitions": 0,
     "Helpers": 1,
     "Proof": 2,
@@ -164,6 +171,23 @@ def audit_architecture(root: Path) -> dict[str, object]:
     modules, graph = owned_graph(root, namespace)
     failures: list[str] = []
     warnings: list[str] = []
+    candidate_modules = sorted(
+        module for module in modules if is_mathlib_candidate(module, namespace)
+    )
+    candidate_root = f"{namespace}.{MATHLIB_CANDIDATE_COMPONENT}"
+    if candidate_root not in modules:
+        failures.append(f"missing required Mathlib candidate facade: {namespace}/Mathlib.lean")
+    manifest_path = root / "MATHLIB_PORTING.md"
+    if not manifest_path.is_file():
+        failures.append("missing required Mathlib candidate inventory: MATHLIB_PORTING.md")
+    else:
+        failures.extend(
+            mathlib_manifest_failures(
+                candidate_modules,
+                namespace,
+                manifest_path.read_text(encoding="utf-8"),
+            )
+        )
 
     cycles = detect_cycles(graph)
     failures.extend("dependency cycle: " + " -> ".join(cycle) for cycle in cycles)
@@ -191,6 +215,18 @@ def audit_architecture(root: Path) -> dict[str, object]:
                 and importer_branch != dependency_branch
             ):
                 failures.append(f"sibling proof branch import: {importer} imports {dependency}")
+        source = modules[importer].read_text(encoding="utf-8")
+        code = strip_lean_comments(source)
+        failures.extend(
+            mathlib_candidate_failures(
+                importer,
+                source,
+                code,
+                lean_imports(code),
+                set(modules),
+                namespace,
+            )
+        )
 
     for module, path in modules.items():
         lines = line_count(path)
@@ -226,6 +262,7 @@ def audit_architecture(root: Path) -> dict[str, object]:
         "modules": len(modules),
         "edges": sum(len(dependencies) for dependencies in graph.values()),
         "warnings": warnings,
+        "mathlib_candidate_modules": candidate_modules,
         "transitive_dependents": {
             module: len(dependents) for module, dependents in sorted(impact.items())
         },
@@ -251,6 +288,8 @@ def main(arguments: Sequence[str] | None = None) -> int:
         print(json.dumps(report, indent=2, ensure_ascii=True))
     else:
         print(f"architecture: clean ({report['modules']} modules, {report['edges']} owned edges)")
+        candidate_modules = cast(list[str], report["mathlib_candidate_modules"])
+        print(f"Mathlib candidate layer: {len(candidate_modules)} modules")
         for warning in cast(list[str], report["warnings"]):
             print(f"warning: {warning}")
     return 0

@@ -6,6 +6,8 @@ Organize the project as a directed acyclic graph with stable, reusable modules
 inward and volatile theorem assembly outward:
 
 ```text
+Mathlib candidates
+    ↓
 Definitions
     ↓
 Helpers
@@ -17,6 +19,13 @@ Assembly
 public library root → Solution
 ```
 
+- `<Namespace>/Mathlib/` owns project-independent mathematics maintained for
+  eventual upstreaming. Removing the `<Namespace>/` prefix should leave the
+  proposed Mathlib path. Candidate modules import only narrow Mathlib/Core
+  modules or sibling candidates, use their eventual upstream namespaces, and
+  never depend on project definitions, helpers, proofs, assembly, statement
+  surfaces, or third-party project libraries. `<Namespace>/Mathlib.lean` is the
+  candidate facade; `MATHLIB_PORTING.md` records destination and readiness.
 - `Definitions/` owns mathematical objects, predicates, notation, and minimal
   structural facts. It imports no project helper or proof layer.
 - `Helpers/` owns reusable mathematics and code independent of one headline
@@ -37,7 +46,9 @@ Do not solve sharing by importing one volatile branch into another.
 
 Choose the owner before coding:
 
-- reusable or conceptually general theorem/function → `Helpers/`;
+- project-independent theorem/function suitable for a general library →
+  `<Namespace>/Mathlib/`;
+- reusable but project-specific theorem/function → `Helpers/`;
 - core definition or notation → `Definitions/`;
 - route-specific lemma → the smallest relevant `Proof/<Branch>/` module;
 - theorem that merely combines already proved branches → `Assembly/`;
@@ -74,3 +85,8 @@ Before editing a high-impact module, consider:
 
 After a dependency change, build leaf modules in topological order and confirm
 that no cycle or sibling-branch import was introduced.
+
+For a Mathlib candidate, build the candidate first and review it as if the
+project did not exist: verify the proposed destination, imports, namespace,
+generality, documentation, tests, naming, and licence header before building
+the consuming project layer.

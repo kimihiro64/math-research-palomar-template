@@ -48,8 +48,16 @@ surface is authoritative only after Palomar activation.
 ## Lean and Python
 
 - Use the `proof-architecture` skill before substantial module design. Keep
-  definitions and reusable helpers inward, independent proof branches isolated,
-  and final composition outward so volatile changes have limited blast radius.
+  Mathlib candidates innermost, definitions and project helpers inward,
+  independent proof branches isolated, and final composition outward so
+  volatile changes have limited blast radius.
+- Put every genuinely project-independent declaration intended for eventual
+  upstreaming under `<Namespace>/Mathlib/`, export it through
+  `<Namespace>/Mathlib.lean`, and track its proposed destination in
+  `MATHLIB_PORTING.md`. Candidate modules may import only narrow Mathlib/Core
+  modules or sibling candidates; they may never import project definitions,
+  proof code, assembly, statement surfaces, or third-party project libraries.
+  Write candidate declarations directly in their eventual upstream namespace.
 - No project-local `axiom`, `admit`, `native_decide`, bodyless `constant`, or
   `opaque` proof shortcuts.
 - `sorry` is permitted only in the deliberate public Challenge sentinel; it is
@@ -57,6 +65,14 @@ surface is authoritative only after Palomar activation.
 - Use narrow, sorted, nonredundant imports and focused modules.
 - Public scripts must pass Ruff format/lint, strict MyPy, and Pytest.
 - Core setup and audit scripts remain standard-library-only.
+
+When a Python audit returns a heterogeneous `dict[str, object]`, every field
+must be narrowed to its concrete type before `len`, iteration, indexing, or
+attribute access. The trigger is any new report field or report consumer; the
+required preflight is inspecting the producer annotation and adding a
+`TypedDict` or explicit checked `cast`. Passing an unrefined `object` to a
+collection operation is prohibited. Run strict MyPy before the full verifier,
+and hard-stop on any report-field type error.
 
 ## Palomar claims
 

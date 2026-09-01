@@ -15,6 +15,21 @@ reviewable.
   discovery commands out of committed proof modules.
 - Document the mathematical content and proof role of every owned module.
 
+## Mathlib candidates
+
+Put project-independent results with plausible upstream value under
+`<ProjectNamespace>/Mathlib/`, export them from
+`<ProjectNamespace>/Mathlib.lean`, and update `MATHLIB_PORTING.md`. Paths below
+that directory should mirror the proposed Mathlib destination. Candidate files
+use their eventual upstream namespace and Mathlib's source, documentation,
+naming, formatting, testing, and licence conventions.
+
+Candidate modules may import only narrow Mathlib/Core modules or other
+candidates. They may not import the project's definitions, helpers, proof
+branches, assembly, Challenge/Solution, or third-party project libraries. Run
+the architecture audit and build each candidate before its first project
+consumer.
+
 ## Python and experiments
 
 Public Python must be reproducible, typed, formatted, lint-clean, and tested.

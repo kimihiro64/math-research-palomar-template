@@ -11,19 +11,25 @@ report before changing module structure.
 Design dependencies inward to outward:
 
 ```text
-Definitions -> Helpers -> independent Proof branches -> Assembly -> public root
+Mathlib candidates -> Definitions -> Helpers -> independent Proof branches -> Assembly -> public root
 ```
 
-Stable definitions and reusable helpers must not import proof or assembly
-modules. Proof branches must not import sibling branches; shared facts move
-inward to `Helpers/`. Assembly modules compose branches but contain little new
-mathematics. `Challenge.lean` remains independent of project proof source.
+The `<Namespace>/Mathlib/` layer contains only project-independent declarations
+maintained for eventual upstreaming. It may import narrow Mathlib/Core modules
+or sibling candidates, never any project layer or third-party project library;
+its files use their intended upstream namespaces and mirror proposed Mathlib
+paths after the project prefix is removed. Stable definitions and reusable
+helpers must not import proof or assembly modules. Proof branches must not
+import sibling branches; shared facts move inward to `Helpers/`. Assembly
+modules compose branches but contain little new mathematics. `Challenge.lean`
+remains independent of project proof source.
 
-Before adding code, choose the declaration owner. Put a theorem/function in a
-helper module when it is reusable, conceptually independent of the current
-headline theorem, or already needed by more than one module. Keep route-specific
-lemmas with their proof branch. Do not place reusable utilities in the final
-assembly or public facade.
+Before adding code, choose the declaration owner. Put a theorem/function in the
+Mathlib candidate layer when it is independent of the project and suitable for
+an upstream library; record its proposed destination and readiness in
+`MATHLIB_PORTING.md`. Put project-reusable but headline-specific code in a
+helper module. Keep route-specific lemmas with their proof branch. Do not place
+reusable utilities in the final assembly or public facade.
 
 Aim below 500 lines per Lean module and 300 lines per Python module. The public
 architecture check hard-fails at 900 Lean lines and 450 Python lines. Split

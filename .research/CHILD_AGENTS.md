@@ -37,6 +37,14 @@ file or rebuild frontier is growing. Read `.research/docs/LEAN_STYLE.md` before 
 deliberate Challenge statement surface. Use narrow imports, focused modules,
 small batches, and the smallest decisive build before the full build.
 
+Before placing a reusable declaration in project `Definitions/` or `Helpers/`,
+decide whether it can be stated independently of the headline theorem. If so,
+place it under `<Namespace>/Mathlib/`, use its intended upstream namespace,
+export it from `<Namespace>/Mathlib.lean`, and update `MATHLIB_PORTING.md`.
+The candidate layer may depend only on narrow Mathlib/Core imports and other
+candidate modules; the public architecture audit hard-fails on project or
+third-party dependencies flowing inward.
+
 Public Python must pass Ruff format/lint, strict MyPy, and Pytest. Numerical
 scripts record the tested statement, full parameter domain, worst case, and
 revision.

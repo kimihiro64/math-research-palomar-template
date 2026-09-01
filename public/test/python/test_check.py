@@ -11,7 +11,16 @@ from scripts.check import (
     strip_lean_comments,
     tracked_public_size,
 )
-from scripts.import_graph import detect_cycles, transitive_dependents
+from scripts.import_graph import (
+    detect_cycles,
+    module_layer,
+    transitive_dependents,
+)
+from scripts.mathlib_candidates import (
+    is_mathlib_candidate,
+    mathlib_candidate_failures,
+    mathlib_manifest_failures,
+)
 
 
 def test_private_path_boundary_is_component_aware() -> None:
@@ -45,6 +54,70 @@ def test_transitive_blast_radius() -> None:
     impact = transitive_dependents(graph)
     assert impact["A"] == {"B", "C", "D"}
     assert impact["B"] == {"C"}
+
+
+def test_mathlib_candidate_layer_is_innermost_and_extractable() -> None:
+    namespace = "ExampleTheorem"
+    candidate = "ExampleTheorem.Mathlib.NumberTheory.Helper"
+    owned = {
+        "ExampleTheorem.Mathlib",
+        candidate,
+        "ExampleTheorem.Definitions.Core",
+    }
+    assert is_mathlib_candidate(candidate, namespace)
+    assert module_layer(candidate, namespace) == -1
+    source = """/-
+Copyright (c) 2026 Ada Example. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ada Example
+-/
+import Mathlib.Data.Nat.Basic
+
+/-! Candidate module. -/
+namespace Nat
+end Nat
+"""
+    allowed = mathlib_candidate_failures(
+        candidate,
+        source,
+        strip_lean_comments(source),
+        ["Mathlib.Data.Nat.Basic"],
+        owned,
+        namespace,
+    )
+    assert allowed == []
+
+
+def test_mathlib_candidate_rejects_project_and_third_party_dependencies() -> None:
+    namespace = "ExampleTheorem"
+    candidate = "ExampleTheorem.Mathlib.NumberTheory.Helper"
+    owned = {candidate, "ExampleTheorem.Definitions.Core"}
+    failures = mathlib_candidate_failures(
+        candidate,
+        "namespace ExampleTheorem\nend ExampleTheorem\n",
+        "namespace ExampleTheorem\nend ExampleTheorem\n",
+        ["ExampleTheorem.Definitions.Core", "PrimeGapsLib.Basic"],
+        owned,
+        namespace,
+    )
+    assert any("imports project module" in failure for failure in failures)
+    assert any("imports non-Mathlib dependency" in failure for failure in failures)
+    assert any("references project namespace" in failure for failure in failures)
+
+
+def test_mathlib_candidate_manifest_requires_destination_and_readiness() -> None:
+    namespace = "ExampleTheorem"
+    candidate = "ExampleTheorem.Mathlib.NumberTheory.Helper"
+    valid = (
+        "| `ExampleTheorem.Mathlib.NumberTheory.Helper` | "
+        "`Mathlib/NumberTheory/Helper.lean` | mathlib-ready | None |"
+    )
+    assert mathlib_manifest_failures([f"{namespace}.Mathlib", candidate], namespace, valid) == []
+    failures = mathlib_manifest_failures(
+        [candidate], namespace, f"| `{candidate}` | Not assigned | unknown | None |"
+    )
+    assert any("proposed Mathlib path" in failure for failure in failures)
+    assert any("recognized readiness" in failure for failure in failures)
 
 
 def test_ignored_artifact_does_not_affect_tracked_size(tmp_path: Path) -> None:

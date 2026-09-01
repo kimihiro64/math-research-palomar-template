@@ -13,6 +13,13 @@ declaration's exact owner, signature, namespace, and hypotheses. Prefer a new
 focused module for a hard theorem or helper cluster. Use narrow, sorted,
 nonredundant imports.
 
+Classify every new reusable declaration before editing. If it is independent
+of the project's headline objects and plausible Mathlib material, place it in
+`<Namespace>/Mathlib/`, write it in its eventual upstream namespace, add it to
+the candidate facade and `MATHLIB_PORTING.md`, and build that candidate module
+before any consuming project module. Do not let a candidate import project or
+third-party source merely to simplify the current proof.
+
 Do not add project-local axioms, `admit`, `native_decide`, bodyless constants,
 opaque proof shortcuts, or `sorry` outside the deliberate Challenge statement
 surface. Keep discovery commands and tactic suggestions in disposable probes.

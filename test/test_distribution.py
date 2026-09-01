@@ -4,6 +4,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
@@ -212,10 +213,18 @@ def test_generated_child_has_fresh_public_index(tmp_path: Path) -> None:
     )
     tracked = set(result.stdout.splitlines())
     assert "ExampleTheorem.lean" in tracked
+    assert "ExampleTheorem/Mathlib.lean" in tracked
     assert "ExampleTheorem/Definitions/ResearchMode.lean" in tracked
     assert "ExampleTheorem/Helpers/ResearchMode.lean" in tracked
     assert "ExampleTheorem/Proof/ResearchMode.lean" in tracked
     assert "ExampleTheorem/Assembly/ResearchMode.lean" in tracked
+    assert "MATHLIB_PORTING.md" in tracked
+    candidate_facade = (child / "ExampleTheorem" / "Mathlib.lean").read_text(encoding="utf-8")
+    candidate_manifest = (child / "MATHLIB_PORTING.md").read_text(encoding="utf-8")
+    assert "ExampleTheorem/Mathlib/" in candidate_facade
+    assert "ExampleTheorem/Mathlib/" in candidate_manifest
+    assert "PalomarTemplate" not in candidate_facade
+    assert "PalomarTemplate" not in candidate_manifest
     release_paths = {
         "LICENSING.md",
         "RELEASE_VERSION",
@@ -255,6 +264,14 @@ def test_generated_child_has_fresh_public_index(tmp_path: Path) -> None:
     }
     assert shell_modes
     assert set(shell_modes.values()) == {"100755"}
+    child_check = subprocess.run(
+        [sys.executable, "scripts/check.py", "--profile", "fast"],
+        cwd=child,
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    assert child_check.returncode == 0, child_check.stdout + child_check.stderr
 
 
 def test_python_modules_stay_below_hard_size_limit() -> None:

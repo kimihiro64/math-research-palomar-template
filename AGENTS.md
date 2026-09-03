@@ -180,6 +180,15 @@ implicit flat-layout discovery in a repository containing Lean, paper, data,
 or documentation directories; declare the build backend and package set
 explicitly, then require lint, typing, and tests to run from that environment.
 
+Skill-validator environments require dependency preflight. The trigger is any
+invocation of a skill validator or generator that imports third-party Python
+packages. Before invocation, inspect its imports and prove the selected single
+Python executable provides them, for example through `python -m pip show`.
+It is prohibited to infer dependency availability from the runtime path or
+workspace bundle alone. Use the repository environment or an isolated
+dependency installation, and hard-stop before validation when an import is
+missing.
+
 Persistent repository location is a hard boundary. Before creating or moving a
 template or child, resolve the path and require its parent to be `C:\Code` on
 Windows. Do not create long-lived repositories in Codex `outputs`, `work`, or

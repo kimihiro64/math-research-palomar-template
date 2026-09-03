@@ -11,12 +11,33 @@ literature ledger, and Palomar alignment records.
 Build the narrative from proved nodes. Mark conjectures, proposed lemmas, and
 computational evidence explicitly. Map every public theorem to a Lean
 declaration and every borrowed mathematical ingredient to a precise source.
+Before final prose, prepare the theorem-status ledger required by the writing
+guide: identify project-local proofs, imported results, compatibility wrappers,
+standard facts, project-original arguments, and exact certificates. Never
+infer this classification from filenames or keywords.
+
+Write primarily as a mathematics paper. Keep implementation discussion in one
+formalization and reproducibility section unless the subject itself requires a
+different structure. Give the hardest mathematical steps enough intermediate
+equations and logical detail that a specialist can assess the argument without
+reading Lean. An outline of module names is not a substitute for exposition.
 
 Keep notation, quantifiers, hypotheses, endpoints, strictness, exceptional
 ranges, and multiplicity conventions synchronized across the paper, Challenge,
 and source definitions. Disclose reconstruction, adaptation, original work,
 automation, computation, finite certificates, known gaps, and actual review
 status.
+
+State the mathematical meaning of important library predicates such as a
+standard conjecture, and explain why that formal definition matches the
+conventional statement. For critical numerical arguments, print the rational
+bounds actually used. For certificate proofs, explain soundness and coverage,
+include at least one complete representative record, and link the full data.
+
+Include the public repository URL and navigable links to the Challenge,
+Solution, principal proof modules, provenance ledger, and certificate or
+supplementary data. Use public URLs only; distinguish convenient branch links
+from immutable release or commit evidence.
 
 Build the PDF reproducibly, fail on undefined references/citations, render and
 inspect it, and cross-check the final abstract and main theorem against the

@@ -136,7 +136,9 @@ Build reproducibly with a fixed source date. Fail on undefined references,
 undefined citations, rerun warnings, missing output, or a nonpositive page
 count. Resolve overfull boxes and visually harmful underfull boxes. Render every
 page of the final PDF and inspect equations, tables, links, headers, footers,
-page breaks, and bibliography.
+page breaks, and bibliography. Extract text from each newly edited headline
+display and reject leaked LaTeX control words or missing mathematical symbols;
+a successful compiler exit is not sufficient evidence of correct rendering.
 
 Finally, compare the abstract and every headline theorem against Challenge,
 Solution, submission metadata, and the theorem-status ledger. Run a prose pass

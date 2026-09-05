@@ -1,16 +1,19 @@
 # frozen_string_literal: true
 
 require "minitest/autorun"
-require "open3"
 require "pathname"
-require "rbconfig"
+require "stringio"
 require "tempfile"
 
 require_relative "../scripts/validate-formalization"
 
 class ValidateFormalizationTest < Minitest::Test
   ROOT = Pathname(__dir__).parent
-  SCRIPT = ROOT / "scripts/validate-formalization.rb"
+  CliStatus = Struct.new(:exitstatus) do
+    def success?
+      exitstatus.zero?
+    end
+  end
 
   CUSTOMIZED_YAML = <<~YAML
     version: v0.4
@@ -38,7 +41,10 @@ class ValidateFormalizationTest < Minitest::Test
   end
 
   def cli(*arguments)
-    Open3.capture3(RbConfig.ruby, SCRIPT.to_s, *arguments)
+    output = StringIO.new
+    errors = StringIO.new
+    exitstatus = FormalizationTemplate.run_cli(arguments.dup, output: output, errors: errors)
+    [output.string, errors.string, CliStatus.new(exitstatus)]
   end
 
   def test_accepts_customized_yaml

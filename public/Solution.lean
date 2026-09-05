@@ -1,5 +1,7 @@
 import PalomarTemplate
 
+set_option autoImplicit false
+
 /-!
 # Proved solution
 
@@ -8,5 +10,5 @@ declaration below has exactly the same statement as its counterpart in
 `Challenge.lean` and uses only the permitted axioms.
 -/
 
-theorem PalomarTemplate.research_placeholder : PalomarTemplate.FormalizationTargetPending := by
+theorem PalomarTemplate.research_placeholder : True := by
   exact PalomarTemplate.assembledResearchPlaceholder

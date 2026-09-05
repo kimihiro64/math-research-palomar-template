@@ -3,7 +3,7 @@
 This catalog is copied into every generated child so a new formalization can
 check sibling repositories before reproving infrastructure that is not yet in
 Mathlib. It lists every direct public child known to the template maintainers
-as of 2026-09-01. Private research worktrees, experiments, and uncommitted
+as of 2026-09-05. Private research worktrees, experiments, and uncommitted
 changes are deliberately excluded.
 
 ## Borrowing protocol
@@ -33,11 +33,23 @@ complete headline theorem does not make every internal module portable.
 | Repository | Reviewed commit | Toolchain | Headline status | Reuse posture |
 | --- | --- | --- | --- | --- |
 | [Robin1984](https://github.com/kimihiro64/Robin1984) | `bfa72aec0c25c8ee29cefe4449d778ff30412bee` | Lean `v4.33.1` | Complete Robin equivalence; no RH proof claimed | Several proved analytic and finite modules; inspect transitive `PrimeNumberTheoremAnd` dependencies |
-| [bombieri-vinogradov](https://github.com/kimihiro64/bombieri-vinogradov) | `a3e854cfb406150a07e56d85105215fe863fe240` | Lean `v4.33.1` | Bombieri-Vinogradov headline theorem remains open | Multiple compiled leaf libraries are reusable, but no Mathlib candidate layer exists at this revision |
+| [PrimeNumberTheoremAnd fork](https://github.com/kimihiro64/PrimeNumberTheoremAnd) | `0f15a38c619298b5cd786d39a84dd4bb8997324c` | Lean `v4.33.1` | PNT development plus module-compatible analytic APIs | Use this reviewed fork when its added zero-shift or xi-divisor modules are required; pin the exact commit |
+| [bombieri-vinogradov](https://github.com/kimihiro64/bombieri-vinogradov) | `a72a3fdc028fec39229323d1ce4531e66edc8306` | Lean `v4.33.1` | Complete Bombieri-Vinogradov theorem with released Comparator/NanoDa evidence | Headline theorem and proved analytic, sieve, and conversion layers are reusable at the exact release commit |
 
-Both repositories license their project-authored Lean source under Apache-2.0.
+These repositories license their project-authored Lean source under Apache-2.0.
 Always inspect the source module and dependency notices for material derived
 from or imported through another repository.
+
+## PrimeNumberTheoremAnd fork capabilities
+
+| Capability | Stable module | Status at reviewed commit | Borrowing notes |
+| --- | --- | --- | --- |
+| Shifted zero-bound API needed by analytic consumers | `PrimeNumberTheoremAnd.StrongPNT.ShiftZeroBound` | Proved and used by Bombieri-Vinogradov | Public fork adaptation; inspect its exact imported StrongPNT surface |
+| Riemann-xi divisor-zero vocabulary | `PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannXiDivisorZeros` | Proved and used by Bombieri-Vinogradov | General analytic bridge maintained in the fork's Mathlib-style layer |
+
+The fork exists to expose APIs missing or unsuitable in the original PNT
+repository. Do not recreate those fixes in a new child or silently pin an older
+PNT revision when these declarations are required.
 
 ## Robin1984 capabilities
 
@@ -62,7 +74,9 @@ from or imported through another repository.
 | Dirichlet-character Abel integral and partial-sum control | `BombieriVinogradov.Helpers.DirichletCharacter.*`; `characterAbelIntegral_eq_LFunction_of_one_lt_re`; `characterPartialSum_isBigO_one` | Proved leaf family | Covers complete periods, endpoint decay, derivative majorants, and L-function agreement |
 | Normalized Cauchy coefficient estimate | `BombieriVinogradov.Helpers.ComplexAnalysis.CauchyTaylor`; `norm_taylorCoefficient_le` | Proved leaf | Small general complex-analysis helper and strong extraction candidate |
 | Explicit logarithmic Fourier cutoff | `BombieriVinogradov.Helpers.LogCutoff.*`; `logTrapezoid_fourier_inversion`; `integral_norm_fourier_integerLogCutoff_le_log` | Proved leaf family | Reusable Fourier cutoff with explicit `L1` estimates and integer indicator representation |
-| Vaughan mean-value and Siegel-Walfisz infrastructure | `BombieriVinogradov.Assembly.VaughanMeanValue.*` and `BombieriVinogradov.Proof.SiegelWalfisz.*` | Active assembled infrastructure | Inspect the exact leaf needed; do not treat the open Bombieri-Vinogradov endpoint as proved |
+| Vaughan mean-value and Siegel-Walfisz infrastructure | `BombieriVinogradov.Assembly.VaughanMeanValue.*` and `BombieriVinogradov.Proof.SiegelWalfisz.*` | Proved and consumed by the headline theorem | Inspect the exact leaf and its source-aligned quantifiers before reuse |
+| Weighted-to-prime-counting conversion | `BombieriVinogradov.PrimeCountingConversion.weighted_to_prime_counting` | Proved and consumed | Bridges the centered weighted estimate to the exact public prime-counting statement |
+| Bombieri-Vinogradov theorem | `BombieriVinogradov.bombieriVinogradov` | Proved and released | Public headline theorem; assumption audit reports only `propext`, `Classical.choice`, and `Quot.sound` |
 
 ## Maintenance rule
 

@@ -15,7 +15,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from research_state import StateFailure, validate_state  # noqa: E402
-from scripts.check import FORBIDDEN_LEAN, strip_lean_comments  # noqa: E402
+from scripts.lean_source import FORBIDDEN_LEAN, strip_lean_comments  # noqa: E402
 
 
 class SubmissionFailure(RuntimeError):  # noqa: N818

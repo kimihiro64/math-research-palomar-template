@@ -25,6 +25,9 @@ candidate in `MATHLIB_PORTING.md`.
   `#check`, `#print`, `#eval`, `#reduce`, `exact?`, `apply?`, `simp?`, `rw?`,
   `aesop?`, and `library_search` belong in disposable probes.
 - The only release-time `sorry`s are the deliberate Challenge statement holes.
+- Both Challenge and Solution set `autoImplicit` to false. Challenge imports
+  only exact Mathlib modules, and both advertised signatures use the same
+  public constants supplied by exact direct providers.
 - Prefer explicit types at coercion boundaries and explicit constructors for
   nested existentials, conjunctions, subtypes, and products.
 - Generated certificates require a mathematical finite-cutoff theorem, a
@@ -44,7 +47,9 @@ bottleneck.
    project module;
 3. scan the changed dependency closure for forbidden placeholders and axioms;
 4. update the proof graph only after the build succeeds;
-5. run the full build before a checkpoint or release.
+5. run the full build and `lake lint` before a checkpoint or release;
+6. run the pinned Comparator when a boundary declaration or type-affecting
+   import changed.
 
 A successful build does not prove statement fidelity, absence of assumptions in
 dependencies, or mathematical significance. Audit those separately.

@@ -7,18 +7,22 @@ import pytest
 
 from scripts.check import (
     CheckFailure,
-    check_lean_sources,
     check_submission_link,
     is_private_path,
-    lean_imports,
     public_candidate_paths,
-    strip_lean_comments,
     tracked_public_size,
 )
 from scripts.import_graph import (
     detect_cycles,
     module_layer,
     transitive_dependents,
+)
+from scripts.lean_source import (
+    LeanSourceError,
+    check_comparator_boundary,
+    check_lean_sources,
+    lean_imports,
+    strip_lean_comments,
 )
 from scripts.mathlib_candidates import (
     is_mathlib_candidate,
@@ -154,7 +158,66 @@ def test_ignored_private_lean_does_not_affect_public_policy(tmp_path: Path) -> N
     candidates = public_candidate_paths(tmp_path)
     assert ".research/Private.lean" not in candidates
     assert "Deleted.lean" not in candidates
-    check_lean_sources(tmp_path)
+    check_lean_sources(tmp_path, public_candidate_paths(tmp_path))
+
+
+def write_boundary_fixture(tmp_path: Path, challenge: str, solution: str) -> None:
+    (tmp_path / "Challenge.lean").write_text(challenge, encoding="utf-8")
+    (tmp_path / "Solution.lean").write_text(solution, encoding="utf-8")
+    subprocess.run(["git", "init", "--quiet"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "add", "Challenge.lean", "Solution.lean"], cwd=tmp_path, check=True)
+
+
+def test_boundary_sources_require_explicit_implicit_policy(tmp_path: Path) -> None:
+    write_boundary_fixture(
+        tmp_path,
+        "import Mathlib.Logic.Basic\ntheorem Example.result : True := by\n  sorry\n",
+        "import Mathlib.Logic.Basic\ntheorem Example.result : True := by\n  trivial\n",
+    )
+    with pytest.raises(LeanSourceError, match="must set_option autoImplicit false"):
+        check_lean_sources(tmp_path, public_candidate_paths(tmp_path))
+
+
+def test_challenge_rejects_project_imports(tmp_path: Path) -> None:
+    boundary = (
+        "import Mathlib.Logic.Basic\n"
+        "set_option autoImplicit false\n"
+        "theorem Example.result : True := by\n"
+    )
+    write_boundary_fixture(
+        tmp_path,
+        boundary.replace("import Mathlib.Logic.Basic\n", "import Example.Definitions\n")
+        + "  sorry\n",
+        boundary + "  trivial\n",
+    )
+    with pytest.raises(LeanSourceError, match="non-Mathlib direct imports"):
+        check_lean_sources(tmp_path, public_candidate_paths(tmp_path))
+
+
+def test_boundary_sources_accept_exact_mathlib_surface(tmp_path: Path) -> None:
+    boundary = (
+        "import Mathlib.Logic.Basic\n"
+        "set_option autoImplicit false\n"
+        "theorem Example.result : True := by\n"
+    )
+    write_boundary_fixture(tmp_path, boundary + "  sorry\n", boundary + "  trivial\n")
+    check_lean_sources(tmp_path, public_candidate_paths(tmp_path))
+
+
+def test_comparator_boundary_enumerates_every_theorem_pair(tmp_path: Path) -> None:
+    (tmp_path / "Challenge.lean").write_text(
+        "theorem Example.first : True := by\n  sorry\n", encoding="utf-8"
+    )
+    (tmp_path / "Solution.lean").write_text(
+        "theorem Example.first : True := by\n  trivial\n", encoding="utf-8"
+    )
+    (tmp_path / "comparator.json").write_text(
+        '{"challenge_module":"Challenge","solution_module":"Solution",'
+        '"theorem_names":["Example.first","Example.missing"]}\n',
+        encoding="utf-8",
+    )
+    with pytest.raises(LeanSourceError, match="Example.missing"):
+        check_comparator_boundary(tmp_path)
 
 
 def test_submission_link_accepts_current_form(tmp_path: Path) -> None:

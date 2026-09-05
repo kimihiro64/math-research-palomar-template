@@ -290,3 +290,54 @@ artifacts. Inferring archive contents from a staging-script success or accepting
 only nested project licence copies is prohibited. Copy the canonical project
 files into the build-tree root immediately before archiving and keep both a
 staging regression and an archive-level CI assertion.
+
+Palomar boundary declarations require exact elaboration controls. The trigger
+is any creation, edit, import pruning, or review of `Challenge.lean`,
+`Solution.lean`, or their Comparator declaration list. Before a build, parse
+both boundary files, require `set_option autoImplicit false` in each, require
+every Challenge import to be an exact `Mathlib.*` module, and enumerate every
+Challenge/Solution declaration pair from `comparator.json`. It is prohibited
+to import project or sibling modules from Challenge, rely on a transitive
+provider for a constant in an advertised type, or accept visually identical
+source text or a green Lean build as type-equality evidence. Import the exact
+Mathlib provider directly on both boundaries wherever the public type uses it,
+spell both declarations over the same public constants, run the fast boundary
+linter before the long build, and run the pinned Comparator/NanoDa check at the
+earliest point where both compiled boundary artifacts exist.
+
+Direct Python entrypoints must preserve package imports after module splits.
+The trigger is moving code from a script that is invoked both as
+`python scripts/name.py` and as `scripts.name`. Before accepting the split, run
+the exact documented direct command and import the module from the repository
+root. It is prohibited to assume direct script execution places the repository
+root on `sys.path`. When `__package__` is empty, add the resolved repository
+root before package imports, preserve normal package imports otherwise, and
+require tests for both entry modes.
+
+Generated token replacement must preserve source ordering invariants. The
+trigger is adding or sorting imports, keys, or declarations that mix fixed text
+with a namespace or identifier replaced during child generation. Before
+accepting the template order, generate a concrete child whose replacement
+sorts on the opposite side of the fixed token and run the public linter there.
+It is prohibited to assume an order valid for `PalomarTemplate` remains valid
+for every generated namespace. Avoid the mixed ordering dependency where
+possible; otherwise sort after replacement and require the generated-child
+regression to pass.
+
+Pure CLI unit tests must not depend on repeated nested runtime spawning. The
+trigger is a test suite receiving inconsistent child-process exit statuses for
+the same deterministic CLI case while isolated reruns pass. Before changing
+the product, rerun the exact case and inspect its captured error stream. It is
+prohibited to retain many subprocess assertions that hide their diagnostic and
+make platform process startup part of a pure parser test. Call the CLI entry
+function in-process with isolated argument arrays and captured output/error
+streams, assert its returned status, and reserve an external process for one
+separate entrypoint smoke test when needed.
+
+Lean lint claims require an executable Lake lint driver. The trigger is adding
+or retaining `lake lint` in a local or CI gate. Before treating that gate as
+coverage, inspect the root Lakefile for a compatible `lintDriver` and run the
+exact command under the pinned toolchain. It is prohibited to infer linting
+from a successful build or from a CI action default when Lake reports builtin
+linting disabled. Configure the reviewed `batteries/runLinter` driver and
+project lint options, then require both `lake build` and `lake lint` to succeed.

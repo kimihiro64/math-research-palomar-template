@@ -19,6 +19,19 @@ Run the public release profile, complete Lean build, documentation/paper build,
 Comparator, and NanoDa replay on supported infrastructure. Compare every
 advertised declaration against its informal account and cited source.
 
+Before the long build, enumerate every declaration named by `comparator.json`,
+run the source boundary audit, require `set_option autoImplicit false` on both
+sides, and require Challenge imports to be exact `Mathlib.*` modules. For every
+non-core constant in an advertised type, use the same public constant and its
+exact direct Mathlib provider on both sides. Run `lake lint` with the full build
+and run Comparator at the first stage where the two boundary artifacts exist;
+matching text or a green build alone is insufficient.
+
+Fetch verifier tools by exact commit with bounded shallow fetches and verify
+each checkout's `HEAD`. Run Landrun and its working paths on a native Linux
+filesystem. Reuse an immutable verified tool cache where available rather than
+rebuilding unchanged verifier revisions.
+
 Require exactly one conventional root licence file, Apache-2.0 metadata
 alignment, the public licensing-scope statement, paper dual-licence notice,
 and prepared third-party notices in generated documentation. The official

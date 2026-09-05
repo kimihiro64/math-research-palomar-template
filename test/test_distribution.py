@@ -292,10 +292,12 @@ def test_sibling_catalog_indexes_reviewed_children_without_local_paths() -> None
     catalog = (template_root() / "public" / "SIBLING_CAPABILITIES.md").read_text(encoding="utf-8")
     expected_markers = {
         "bfa72aec0c25c8ee29cefe4449d778ff30412bee",
-        "a3e854cfb406150a07e56d85105215fe863fe240",
+        "0f15a38c619298b5cd786d39a84dd4bb8997324c",
+        "a72a3fdc028fec39229323d1ce4531e66edc8306",
         "Robin1984.FiniteSupport.primeLogCoeff_abel",
         "BombieriVinogradov.VaughanIdentity.vaughanIdentity",
         "BombieriVinogradov.LargeSieve.additiveLargeSieve",
+        "BombieriVinogradov.PrimeCountingConversion.weighted_to_prime_counting",
     }
     assert all(marker in catalog for marker in expected_markers)
     forbidden_private_paths = ("C:\\Code", "C:\\Users", "/home/")

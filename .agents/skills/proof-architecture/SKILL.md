@@ -24,6 +24,14 @@ import sibling branches; shared facts move inward to `Helpers/`. Assembly
 modules compose branches but contain little new mathematics. `Challenge.lean`
 remains independent of project proof source.
 
+One public definition has one owner across the complete dependency graph.
+Before adding or importing a sibling repository, inventory overlapping fully
+qualified names and select the canonical provider. Consumers may keep proved
+compatibility theorems, but must not redeclare the owned definition. A narrow
+statement-vocabulary module is appropriate for internal consumers only when it
+does not violate the Palomar Challenge rule; Challenge itself must state its
+type directly over exact Mathlib constants.
+
 Before adding code, choose the declaration owner. Put a theorem/function in the
 Mathlib candidate layer when it is independent of the project and suitable for
 an upstream library; record its proposed destination and readiness in

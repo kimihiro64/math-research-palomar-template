@@ -22,10 +22,13 @@ not permission to ignore later changes.
 - Exactly one root Lakefile exists; `lean-toolchain` is supported and every Git
   dependency is pinned in the committed manifest.
 - Challenge and Solution are distinct modules inside the project.
+- Both boundary modules contain `set_option autoImplicit false`.
 - Challenge is under 100 KiB and 1,000 lines; aim below the 32 KiB/300-line
   warning threshold.
-- Challenge imports only the accepted statement trust surface. Proof-only
-  dependencies remain on the Solution side.
+- Challenge imports only exact `Mathlib.*` modules. Every non-core constant in
+  an advertised type has the same fully qualified spelling and an exact direct
+  Mathlib provider on both boundaries. Proof-only dependencies remain on the
+  Solution side.
 - `comparator.json` contains only the supported keys, a nonempty theorem list,
   optional definitions, and only permitted axioms.
 
@@ -45,12 +48,19 @@ not permission to ignore later changes.
 
 - clean clone/bootstrap succeeds;
 - public source lint and Python lint/types/tests pass;
-- full `lake build` succeeds from pinned dependencies;
+- the fast boundary audit enumerates every `comparator.json` theorem pair;
+- full `lake build` and `lake lint` succeed from pinned dependencies;
 - Challenge/Solution Comparator check succeeds;
 - NanoDa replay succeeds under the pinned verifier toolchain;
 - documentation and paper build without unresolved references;
 - private-path audit proves no ignored research or AI file is tracked;
 - worktree is clean and HEAD equals the commit to submit.
+
+Verifier repositories are fetched at exact reviewed commits with bounded
+shallow fetches, and each resulting `HEAD` is checked. Landrun executes from a
+native Linux filesystem. Comparator runs at the first stage where both exact
+boundary artifacts exist; neither matching theorem text nor the full Lean build
+is accepted as a replacement for export comparison.
 
 ## Authorization and submission
 

@@ -42,6 +42,20 @@ If two proof branches need the same declaration, move that declaration inward
 to `Helpers/` after verifying that its statement is genuinely route-independent.
 Do not solve sharing by importing one volatile branch into another.
 
+Across project dependencies, each fully qualified definition has one canonical
+owner. Before adding a sibling dependency, inventory collisions and decide
+which package owns each shared object. Remove duplicate local definitions and
+retain only narrow compatibility theorems when an older consumer API must be
+preserved. Do not make an umbrella facade the owner merely because it is a
+convenient import.
+
+An internal statement-vocabulary module may provide a small stable interface
+to several consumers. It must remain inward of proof branches and contain no
+proof implementation. It cannot be imported by a Palomar Challenge: the
+Challenge signature is written directly over exact Mathlib primitives, while
+Solution duplicates that exact public type and connects it to the project
+proof. Comparator, not source-text inspection, certifies the exported match.
+
 ## Declaration ownership
 
 Choose the owner before coding:

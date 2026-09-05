@@ -1,4 +1,6 @@
-import PalomarTemplate.Definitions.ResearchMode
+import Mathlib.Logic.Basic
+
+set_option autoImplicit false
 
 /-!
 # Research-mode Challenge placeholder
@@ -10,5 +12,5 @@ release.
 -/
 
 /-- Research placeholder for __PROBLEM_TITLE__; not an advertised result. -/
-theorem PalomarTemplate.research_placeholder : PalomarTemplate.FormalizationTargetPending := by
+theorem PalomarTemplate.research_placeholder : True := by
   sorry

@@ -1,6 +1,14 @@
 name = "PalomarTemplate"
 version = "0.1.0"
 defaultTargets = ["PalomarTemplate", "Challenge", "Solution"]
+lintDriver = "batteries/runLinter"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.flexible = true
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false
 
 [[require]]
 name = "mathlib"

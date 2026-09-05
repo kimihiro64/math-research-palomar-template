@@ -24,10 +24,18 @@ Do not add project-local axioms, `admit`, `native_decide`, bodyless constants,
 opaque proof shortcuts, or `sorry` outside the deliberate Challenge statement
 surface. Keep discovery commands and tactic suggestions in disposable probes.
 
+For every Palomar boundary edit, require `set_option autoImplicit false` in
+both `Challenge.lean` and `Solution.lean`. Challenge may import only exact
+`Mathlib.*` providers. Spell both advertised types over the same public
+constants; a project alias on one side and its unfolding on the other is not an
+acceptable match. Run the fast boundary linter before any long build and the
+pinned Comparator as soon as both compiled boundary artifacts exist.
+
 For new inequalities, require the mathematical-research numerical truth gate
 first. Implement one theorem-sized batch, run the public source-policy scan,
 then build the smallest exact module. Inspect every failure before another edit
-or build. Widen to the full build only after the focused target succeeds.
+or build. Widen to the full build and `lake lint` only after the focused target
+succeeds.
 
 Update the proof graph only after compilation and an assumption audit. Report
 the exact declaration as `proved`; keep refactors, import cleanup, and module

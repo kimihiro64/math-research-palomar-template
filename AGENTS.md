@@ -273,3 +273,10 @@ or caches. Use the Git index, bounded roots, `rg` exclusions, or a top-down walk
 whose candidate count already excludes those directories. Running
 `Get-ChildItem -Recurse` from the repository root and filtering excluded paths
 after enumeration is prohibited.
+
+Tracked Markdown policy scans must ignore setup artifacts. The trigger is any
+CI assertion over required or retired public-document links after dependency or
+tool setup. Enumerate Markdown only from the Git index, compare ASCII policy
+literals as bytes, and keep a regression containing an untracked non-UTF-8
+Markdown file. Ambient candidate scans and UTF-8 decoding of unrelated
+generated files are prohibited for this commit-policy check.

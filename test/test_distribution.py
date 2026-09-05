@@ -233,8 +233,10 @@ def test_generated_child_has_fresh_public_index(tmp_path: Path) -> None:
         "LICENSING.md",
         "RELEASE_VERSION",
         "assets/api-documentation-index.html",
+        "scripts/check_docbuild_manifest.py",
         "scripts/prepare-api-docs.ps1",
         "scripts/prepare-release-licensing.ps1",
+        "test/python/test_docbuild_manifest.py",
         "test/release_licensing_test.ps1",
     }
     assert release_paths <= tracked
@@ -276,6 +278,7 @@ def test_generated_child_has_fresh_public_index(tmp_path: Path) -> None:
         text=True,
     )
     assert child_check.returncode == 0, child_check.stdout + child_check.stderr
+    assert "submission link: current" in child_check.stdout
 
 
 def test_sibling_catalog_indexes_reviewed_children_without_local_paths() -> None:

@@ -222,3 +222,54 @@ recursive deletion in a generated test or reusable script. Resolve the system
 temporary root and run-specific target, require a strict descendant with the
 expected unique name prefix, and hard-stop on any mismatch. It is prohibited
 to recursively remove a concatenated, unresolved, or broadly named path.
+
+The doc-gen4 workspace must cover the generated project's dependency closure.
+The trigger is any public dependency change or documentation build. Before a
+long build, compare every root Git package identity and revision against
+`public/docbuild/lake-manifest.json` and require exactly one `../` path entry
+for the root project. Building the docs target from the repository root or
+shipping a stale auxiliary manifest is prohibited. Regenerate it from
+`docbuild`, run the fast closure linter, and build the docs target there.
+
+Reusable release PowerShell must state and test its runtime support. The
+trigger is any change to public release, documentation, licensing, or generator
+scripts. Run the focused smoke test under Windows PowerShell 5.1 and PowerShell
+7 when both are available. Do not use modern-only .NET overloads such as
+two-argument `String.Contains` in cross-version scripts; use a compatible API
+and require both producer and consumer paths to pass.
+
+Mathlib cache acquisition must be single-pass. The trigger is any workflow or
+script that runs both `lake update` and `lake exe cache get`. Require
+`MATHLIB_NO_CACHE_ON_UPDATE=1` on the update step, and prohibit an implicit
+Mathlib cache scan immediately followed by the explicit cache command. Keep
+the explicit cache acquisition as the one authoritative pass.
+
+Public-skeleton tests have `public/` as their repository root. The trigger is
+any focused invocation of a test under `public/test/` from the private template
+worktree. Inspect its imports and require the working directory to expose the
+public `scripts` package exactly as a generated child would. Running such a
+test from the private template root and treating an import failure as a product
+failure is prohibited. Run it from `public/` or from an audited disposable
+child, then run the template orchestrator for distribution-level coverage.
+
+Palomar submission routing must have local/CI parity. The trigger is any README
+or CI submission-link change. Before push, the public fast profile must require
+`https://submit.palomar-registry.org/` in README and reject the retired Palomar
+issue-form path across public Markdown. A workflow-only assertion is
+prohibited. Keep the same source-only check in generated children and require
+the final staged fast profile to pass.
+
+Git-backed checker tests require a repository fixture. The trigger is any unit
+test that invokes public candidate discovery or another Git-index-based policy
+check. Initialize the temporary directory as a Git repository and create the
+intended tracked, ignored, or untracked state first. Calling the checker on a
+plain temporary directory and treating Git's missing-repository error as
+product behavior is prohibited; build the minimal repository fixture and then
+assert the policy result.
+
+Repository-root recursive diagnostics must prune before descent. The trigger is
+any search across a worktree containing `.git`, `.lake`, virtual environments,
+or caches. Use the Git index, bounded roots, `rg` exclusions, or a top-down walk
+whose candidate count already excludes those directories. Running
+`Get-ChildItem -Recurse` from the repository root and filtering excluded paths
+after enumeration is prohibited.

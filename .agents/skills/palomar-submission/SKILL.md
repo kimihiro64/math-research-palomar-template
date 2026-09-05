@@ -26,6 +26,9 @@ non-core constant in an advertised type, use the same public constant and its
 exact direct Mathlib provider on both sides. Run `lake lint` with the full build
 and run Comparator at the first stage where the two boundary artifacts exist;
 matching text or a green build alone is insufficient.
+When the workflow owns that sequence explicitly, set both `build: false` and
+`lint: false` on every Lean Action setup invocation; `build: false` alone does
+not prevent the action from auto-running lint before project objects exist.
 
 Fetch verifier tools by exact commit with bounded shallow fetches and verify
 each checkout's `HEAD`. Run Landrun and its working paths on a native Linux

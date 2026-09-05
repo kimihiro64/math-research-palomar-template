@@ -50,6 +50,8 @@ not permission to ignore later changes.
 - public source lint and Python lint/types/tests pass;
 - the fast boundary audit enumerates every `comparator.json` theorem pair;
 - full `lake build` and `lake lint` succeed from pinned dependencies;
+- every Lean Action setup disables implicit build/lint, and the build job runs
+  explicit `lake build` before explicit `lake lint` after dependencies exist;
 - Challenge/Solution Comparator check succeeds;
 - NanoDa replay succeeds under the pinned verifier toolchain;
 - documentation and paper build without unresolved references;

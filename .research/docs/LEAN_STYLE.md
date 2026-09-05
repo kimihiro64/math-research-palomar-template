@@ -40,6 +40,23 @@ Do not grow a central or import-heavy file for exploratory work. If a proof
 needs several helpers, create the focused module before the file becomes a
 bottleneck.
 
+## Linter migration and CI ordering
+
+A new child starts with zero lint debt and should fix findings directly. When
+enabling Batteries linting on a mature child, classify every existing finding
+before accepting a declaration-level `scripts/nolints.json` migration baseline.
+Require nonempty two-string rows, unique linter/declaration pairs, and an
+explicitly reviewed linter-class set; never disable a useful linter globally.
+The pinned update driver writes the current module's baseline before reporting
+that module's findings as failure, so do not run update across multiple default
+targets and assume it aggregated later modules.
+
+Once `lintDriver` exists, Lean Action's auto-configuration may run `lake lint`
+even when `build: false`. Setup-only invocations must set both `build: false`
+and `lint: false`. The build job owns the fail-fast order: dependencies ready,
+boundary audit, complete `lake build`, then `lake lint`. A clean linter exit is
+admissible only for the intended project-owned modules.
+
 ## Verification loop
 
 1. run the public Lean source policy scan;

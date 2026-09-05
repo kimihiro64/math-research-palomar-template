@@ -95,6 +95,15 @@ recurs, add a mechanical regression check. General rules belong here or in
 `.research/docs/MISTAKE_PREVENTION.md`; project-specific rules belong in the
 child’s ignored `CURRENT_WORK.json`.
 
+When comparing delimiter-bearing command output in PowerShell, construct the
+delimiter with an explicit character value or a double-quoted escape and first
+require a sentinel to contain the intended code point. The trigger is any
+comparison against tab-, newline-, or carriage-return-delimited output. It is
+prohibited to encode PowerShell escapes such as `` `t `` inside single-quoted
+strings and treat them as control characters. Use `[char]9`, `[char]10`, or an
+equivalent verified double-quoted escape, assert the sentinel, and only then
+compare the external command output.
+
 When adding a negative content assertion, first search the intended artifact
 for the proposed forbidden token and classify every occurrence. It is
 prohibited to ban an ordinary governance word that the document must use to

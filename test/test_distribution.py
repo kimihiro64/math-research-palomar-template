@@ -313,7 +313,7 @@ def test_sibling_catalog_indexes_reviewed_children_without_local_paths() -> None
     expected_markers = {
         "bfa72aec0c25c8ee29cefe4449d778ff30412bee",
         "0f15a38c619298b5cd786d39a84dd4bb8997324c",
-        "a72a3fdc028fec39229323d1ce4531e66edc8306",
+        "7a1748306e026825ed6a5555516cc2f28989b2ac",
         "Robin1984.FiniteSupport.primeLogCoeff_abel",
         "BombieriVinogradov.VaughanIdentity.vaughanIdentity",
         "BombieriVinogradov.LargeSieve.additiveLargeSieve",

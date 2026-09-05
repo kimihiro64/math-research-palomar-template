@@ -34,7 +34,7 @@ complete headline theorem does not make every internal module portable.
 | --- | --- | --- | --- | --- |
 | [Robin1984](https://github.com/kimihiro64/Robin1984) | `bfa72aec0c25c8ee29cefe4449d778ff30412bee` | Lean `v4.33.1` | Complete Robin equivalence; no RH proof claimed | Several proved analytic and finite modules; inspect transitive `PrimeNumberTheoremAnd` dependencies |
 | [PrimeNumberTheoremAnd fork](https://github.com/kimihiro64/PrimeNumberTheoremAnd) | `0f15a38c619298b5cd786d39a84dd4bb8997324c` | Lean `v4.33.1` | PNT development plus module-compatible analytic APIs | Use this reviewed fork when its added zero-shift or xi-divisor modules are required; pin the exact commit |
-| [bombieri-vinogradov](https://github.com/kimihiro64/bombieri-vinogradov) | `a72a3fdc028fec39229323d1ce4531e66edc8306` | Lean `v4.33.1` | Complete Bombieri-Vinogradov theorem with released Comparator/NanoDa evidence | Headline theorem and proved analytic, sieve, and conversion layers are reusable at the exact release commit |
+| [bombieri-vinogradov](https://github.com/kimihiro64/bombieri-vinogradov) | `7a1748306e026825ed6a5555516cc2f28989b2ac` | Lean `v4.33.1` | Complete Bombieri-Vinogradov theorem with released Comparator/NanoDa evidence | Headline theorem and proved analytic, sieve, and conversion layers are reusable at the exact release commit |
 
 These repositories license their project-authored Lean source under Apache-2.0.
 Always inspect the source module and dependency notices for material derived

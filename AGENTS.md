@@ -359,3 +359,11 @@ trigger is any public workflow using `leanprover/lean-action` after a
 implicit build/lint order. Set `build: false` and `lint: false` everywhere,
 then run explicit `lake build` followed by explicit `lake lint` in the build
 job; keep a generated-child regression that checks all invocations and order.
+
+A sibling capability pin and its regression marker are one atomic update. The
+trigger is any change to a reviewed commit in `public/SIBLING_CAPABILITIES.md`.
+Before editing, search tracked template source and tests for the exact old SHA
+and classify every occurrence. It is prohibited to update only the catalog and
+wait for the template suite to discover a stale exact-SHA fixture. Replace the
+catalog row and its corresponding regression expectation in the same patch,
+run the focused test, and then run the full staged template verifier.

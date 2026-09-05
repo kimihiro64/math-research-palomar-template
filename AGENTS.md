@@ -280,3 +280,13 @@ tool setup. Enumerate Markdown only from the Git index, compare ASCII policy
 literals as bytes, and keep a regression containing an untracked non-UTF-8
 Markdown file. Ambient candidate scans and UTF-8 decoding of unrelated
 generated files are prohibited for this commit-policy check.
+
+Lean release archives require root licensing. The trigger is any generated
+child build archive or release-packaging change. Create the final compressed
+archive, normalize its listed entry paths after rejecting absolute paths and
+parent traversal, and require exactly one root `LICENSE`, one root
+`LICENSING.md`, the expected licensing bundle, and the advertised compiled
+artifacts. Inferring archive contents from a staging-script success or accepting
+only nested project licence copies is prohibited. Copy the canonical project
+files into the build-tree root immediately before archiving and keep both a
+staging regression and an archive-level CI assertion.

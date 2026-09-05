@@ -245,6 +245,13 @@ def test_generated_child_has_fresh_public_index(tmp_path: Path) -> None:
         text = (child / relative).read_text(encoding="utf-8")
         assert "__PROJECT_" not in text
         assert "__LEAN_NAMESPACE__" not in text
+    release_packager = (child / "scripts/prepare-release-licensing.ps1").read_text(encoding="utf-8")
+    assert "Join-Path $destination 'LICENSE'" in release_packager
+    assert "Join-Path $destination 'LICENSING.md'" in release_packager
+    release_workflow = (child / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    assert "mapfile -t build_entries" in release_workflow
+    assert "tar --use-compress-program=unzstd -tf" in release_workflow
+    assert "Lean archive contains $count copies of $required" in release_workflow
     conventional_licences = {
         path.name
         for path in child.iterdir()

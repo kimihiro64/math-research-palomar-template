@@ -341,3 +341,12 @@ exact command under the pinned toolchain. It is prohibited to infer linting
 from a successful build or from a CI action default when Lake reports builtin
 linting disabled. Configure the reviewed `batteries/runLinter` driver and
 project lint options, then require both `lake build` and `lake lint` to succeed.
+
+Lean Action setup must not auto-run lint before project objects exist. The
+trigger is any public workflow using `leanprover/lean-action` after a
+`lintDriver` is present. Before push, inspect the pinned action's independent
+`build` and `lint` inputs at every invocation. It is prohibited to assume
+`build: false` disables auto-configured linting or to let the action own an
+implicit build/lint order. Set `build: false` and `lint: false` everywhere,
+then run explicit `lake build` followed by explicit `lake lint` in the build
+job; keep a generated-child regression that checks all invocations and order.

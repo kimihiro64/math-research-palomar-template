@@ -249,6 +249,26 @@ def test_generated_child_has_fresh_public_index(tmp_path: Path) -> None:
     assert "Join-Path $destination 'LICENSE'" in release_packager
     assert "Join-Path $destination 'LICENSING.md'" in release_packager
     release_workflow = (child / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    workflow_lines = release_workflow.splitlines()
+    lean_action_indices = [
+        index
+        for index, line in enumerate(workflow_lines)
+        if "uses: leanprover/lean-action@" in line
+    ]
+    assert len(lean_action_indices) == 4
+    for index in lean_action_indices:
+        action_block = "\n".join(workflow_lines[index : index + 5])
+        assert "build: false" in action_block
+        assert "lint: false" in action_block
+    build_lines = [
+        index for index, line in enumerate(workflow_lines) if line.strip() == "run: lake build"
+    ]
+    lint_lines = [
+        index for index, line in enumerate(workflow_lines) if line.strip() == "run: lake lint"
+    ]
+    assert len(build_lines) == 1
+    assert len(lint_lines) == 1
+    assert build_lines[0] < lint_lines[0]
     assert "mapfile -t build_entries" in release_workflow
     assert "tar --use-compress-program=unzstd -tf" in release_workflow
     assert "Lean archive contains $count copies of $required" in release_workflow

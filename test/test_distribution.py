@@ -283,6 +283,7 @@ def test_generated_child_has_fresh_public_index(tmp_path: Path) -> None:
     assert not any(path.startswith(".research/") for path in tracked)
     assert (child / "AGENTS.md").is_file()
     assert (child / ".agents" / "skills").is_dir()
+    assert (child / ".agents" / "skills" / "lean-eval-submission" / "SKILL.md").is_file()
     assert (child / ".research" / "PROJECT.json").is_file()
     mode_result = subprocess.run(
         [git, "-C", str(child), "ls-files", "--stage", "--", "*.sh"],

@@ -1,0 +1,4 @@
+interface:
+  display_name: "LeanEval Submission"
+  short_description: "Package and validate LeanEval submissions"
+  default_prompt: "Use $lean-eval-submission to package and audit this proof for LeanEval."

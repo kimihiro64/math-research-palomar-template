@@ -51,6 +51,10 @@ surface is authoritative only after Palomar activation.
   Mathlib candidates innermost, definitions and project helpers inward,
   independent proof branches isolated, and final composition outward so
   volatile changes have limited blast radius.
+- Use the `finite-certificates` skill before designing or generating a bounded
+  certificate family. Compact row data with reusable non-generated assemblers
+  is the default architecture; per-witness files and repeated generated branch
+  trees require a measured prototype proving that row assembly is infeasible.
 - Put every genuinely project-independent declaration intended for eventual
   upstreaming under `<Namespace>/Mathlib/`, export it through
   `<Namespace>/Mathlib.lean`, and track its proposed destination in

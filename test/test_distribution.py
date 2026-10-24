@@ -337,11 +337,37 @@ def test_python_modules_stay_below_hard_size_limit() -> None:
     assert oversized == {}
 
 
-def test_comparator_uses_reviewed_robin1984_toolchains() -> None:
+def test_comparator_uses_current_stable_toolchain() -> None:
     script = (template_root() / "public" / "scripts" / "verify-comparator.sh").read_text(
         encoding="utf-8"
     )
-    assert "lean4export_commit=15f6055e299ad5b89345e533cc2192f4cc00f659" in script
-    assert '"$lean4export_toolchain" != "leanprover/lean4:v4.33.0"' in script
-    assert '"$project_toolchain" != "leanprover/lean4:v4.33.1"' in script
+    assert "lean4export_commit=076e8e57707e813375e8f9da8bf989799ace9680" in script
+    assert '"$lean4export_toolchain" != "leanprover/lean4:v4.34.0"' in script
+    assert '"$project_toolchain" != "leanprover/lean4:v4.34.0"' in script
     assert 'ELAN_TOOLCHAIN="$project_toolchain" lake build lean4export' in script
+
+
+def test_session_guard_status_accepts_unborn_staged_repository(tmp_path: Path) -> None:
+    research_tools = tmp_path / ".research" / "tools"
+    research_tools.mkdir(parents=True)
+    source_tools = template_root() / ".research" / "tools"
+    shutil.copy2(source_tools / "research_state.py", research_tools / "research_state.py")
+    shutil.copy2(source_tools / "session_guard.py", research_tools / "session_guard.py")
+    (tmp_path / ".gitignore").write_text("/.research/\n", encoding="utf-8")
+    public_file = tmp_path / "README.md"
+    public_file.write_text("staged bootstrap\n", encoding="utf-8")
+    subprocess.run(
+        ["git", "init", "--initial-branch=main"], cwd=tmp_path, check=True, capture_output=True
+    )
+    subprocess.run(["git", "add", "."], cwd=tmp_path, check=True, capture_output=True)
+
+    result = subprocess.run(
+        [sys.executable, str(research_tools / "session_guard.py"), "status"],
+        cwd=tmp_path,
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout) == {"active": False, "public_changes": []}

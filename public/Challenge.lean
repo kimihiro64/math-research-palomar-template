@@ -1,5 +1,3 @@
-import Mathlib.Logic.Basic
-
 set_option autoImplicit false
 
 /-!

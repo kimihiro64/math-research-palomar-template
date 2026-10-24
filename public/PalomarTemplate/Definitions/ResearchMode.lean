@@ -1,5 +1,3 @@
-import Mathlib.Logic.Basic
-
 /-!
 # Research-mode placeholder
 

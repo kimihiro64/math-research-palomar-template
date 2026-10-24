@@ -63,9 +63,37 @@ def file_hash(path: Path) -> str | None:
     return digest.hexdigest()
 
 
+def head_revision(root: Path) -> str | None:
+    """Return HEAD, or None for a valid repository with no first commit."""
+    executable = shutil.which("git")
+    if executable is None:
+        raise GuardFailure("Git was not found on PATH")
+    result = subprocess.run(
+        [executable, "rev-parse", "--verify", "HEAD"],
+        cwd=root,
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode == 0:
+        return result.stdout.strip()
+    if git(root, "rev-parse", "--is-inside-work-tree").strip() == "true":
+        return None
+    raise GuardFailure(result.stderr.strip() or "cannot resolve repository HEAD")
+
+
+def index_fingerprint(root: Path) -> str:
+    """Return a stable fingerprint of the staged bootstrap baseline."""
+    listing = git(root, "ls-files", "--stage", "-z")
+    return hashlib.sha256(listing.encode("utf-8")).hexdigest()
+
+
 def public_changes(root: Path) -> list[str]:
     """Return modified and untracked nonignored public paths."""
-    changed = git(root, "diff", "--name-only", "-z", "HEAD").split("\0")
+    if head_revision(root) is None:
+        changed = git(root, "diff", "--name-only", "-z").split("\0")
+    else:
+        changed = git(root, "diff", "--name-only", "-z", "HEAD").split("\0")
     untracked = git(root, "ls-files", "--others", "--exclude-standard", "-z").split("\0")
     return sorted({path.replace("\\", "/") for path in [*changed, *untracked] if path})
 
@@ -108,7 +136,8 @@ def start(root: Path) -> dict[str, Any]:
         "session_id": datetime.now(UTC).strftime("SESSION-%Y%m%dT%H%M%SZ"),
         "started_at": datetime.now(UTC).isoformat(),
         "branch": git(root, "branch", "--show-current").strip(),
-        "head": git(root, "rev-parse", "HEAD").strip(),
+        "head": head_revision(root),
+        "index_fingerprint": index_fingerprint(root),
         "goal_id": goal["goal_id"],
         "obligation_id": live["obligation_id"],
         "work_id": work["work_id"],
@@ -126,8 +155,11 @@ def verify(root: Path) -> dict[str, Any]:
     session = load_session(root)
     if git(root, "branch", "--show-current").strip() != session["branch"]:
         raise GuardFailure("Git branch changed during the session")
-    if git(root, "rev-parse", "HEAD").strip() != session["head"]:
+    current_head = head_revision(root)
+    if current_head != session["head"]:
         raise GuardFailure("HEAD changed during the session; close and restart after checkpointing")
+    if current_head is None and index_fingerprint(root) != session["index_fingerprint"]:
+        raise GuardFailure("Git index changed during the unborn-repository session")
     if state["GOAL.json"]["goal_id"] != session["goal_id"]:
         raise GuardFailure("permanent goal changed during the session")
     if state["LIVE_OBLIGATION.json"]["obligation_id"] != session["obligation_id"]:

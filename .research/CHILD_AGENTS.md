@@ -41,6 +41,12 @@ running a research session.
 
 ## Switching skills during a task
 
+- When the user wants the whole theorem, apply the
+  [full-proof check](../.agents/skills/mathematical-research/SKILL.md#cover-the-whole-claim)
+  before committing to any restricted case and when switching routes.
+  Use a uniform argument or cover the full domain with a concrete method
+  for every case and a proof of how they combine. Address any missing
+  route first. Keep a diagnostic separate from a proof contribution.
 - For “continue”, use research-progress to find the first unfinished step.
   Then read the guide for that step and resume it. A status-only request
   calls for a report, without starting new work.
@@ -105,7 +111,8 @@ resolve a mathematical obstacle.
   cases before formalizing a new inequality. Reject the
   disproved implication and reassess the remaining routes.
 - Do not add assumptions or wrappers to make the live obstruction disappear.
-- Update the proof graph only after the named verifier succeeds.
+- Record a case split as a plan. Mark a proof graph node as proved only
+  after the named verifier succeeds.
 - Report `proved`, `evidence`, `bookkeeping`, and `open` separately.
 
 ## Lean and Python

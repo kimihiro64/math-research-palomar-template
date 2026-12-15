@@ -28,6 +28,12 @@ shows the recorded dependencies. Inspect the actual declaration, definitions,
 implicit assumptions and use sites. The [proof review](../../.agents/skills/mathematical-research/references/proof-review.md)
 illustrates how to detect a circular argument and account for a real reduction.
 
+For a full proof use the [coverage check](../../.agents/skills/mathematical-research/SKILL.md#cover-the-whole-claim)
+before selecting a family. Keep the original domain in view and test
+the hardest missing step across it. If cases are needed, record how
+every branch will be handled and how to recover the conclusion.
+A special case by itself can test an idea without advancing the proof.
+
 ## Choose a contribution
 
 Use [research triage](../../.agents/skills/research-triage/SKILL.md) to

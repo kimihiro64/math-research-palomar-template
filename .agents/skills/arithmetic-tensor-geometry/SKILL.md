@@ -26,6 +26,13 @@ at one parameter need not recur at arbitrarily large scales. If taking tensor
 powers of one counterexample, prove that the cheap construction survives
 powering, with the required error and number of summands.
 
+Apply the [full-proof check](../mathematical-research/SKILL.md#cover-the-whole-claim)
+before specializing. If the estimate fixes a dimension or lets a
+parameter grow, account for varying dimension and bounded values in
+the original domain. A statement for each fixed dimension need not be
+uniform when dimension grows. Test that dependence before working on
+the fixed case.
+
 Draw two arrows before calculating any functional.
 
 - From a failure to a representation of a **specified target** with a proposed

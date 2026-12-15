@@ -26,6 +26,12 @@ actually exist. When the graph still contains a planned name, inspect the
 source before treating it as a compiled theorem. For a new estimate, use
 the [numerical truth check](../mathematical-research/SKILL.md) first.
 
+Before formalizing a restricted branch of a full proof, run the
+[full-proof check](../mathematical-research/SKILL.md#cover-the-whole-claim).
+Compare the actual Lean hypotheses of both cases with the proposed
+case distinction and identify the declaration that will combine them.
+If a legal input falls between them, address that gap first.
+
 ## Reuse external proofs responsibly
 
 For a library import, record the pinned package, module and declaration.

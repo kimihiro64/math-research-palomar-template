@@ -20,6 +20,20 @@ Recording a rule is governance, not mathematical progress.
 - **Corrected action:** Create a fresh repository from `public/`, inject private
   files as ignored local files, and refuse commit/push on any denylist hit.
 
+## Coverage before specializing a proof
+
+- **Trigger** — Selecting a restricted family for a full-proof request,
+  including after a checkpoint or a failed approach.
+- **Required preflight check** — Give a uniform implication or review
+  a condition and its complement, a route for each and the final proof
+  combining them. Check the actual hypotheses against the parent claim.
+- **Prohibited action** — Spend the effort excluding individual families
+  while the remaining domain has no method, or count such exclusions as
+  progress toward the full proof.
+- **Corrected action** — Test the weakest branch or the common implication
+  first. Keep useful diagnostic examples separate. Check recorded splits
+  with the state reader and review their mathematical content separately.
+
 ## Quantified numerical experiments
 
 - **Trigger:** Testing a theorem with a universal, existentially chosen, or

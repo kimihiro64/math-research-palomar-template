@@ -32,6 +32,49 @@ record may simply mean the graph needs updating. If two nodes depend on
 each other, find an independent argument for one direction before claiming
 either result.
 
+## Check a case split
+
+Suppose the claim is that every integer $n$ satisfies $n^2\ge n$.
+Checking $n\ge 2$ leaves every negative integer as well as 0 and 1.
+Adding more positive examples cannot repair the argument.
+
+A complete plan splits at $n\ge 1$. For $n\ge 1$, both $n$ and $n-1$
+are nonnegative. For $n<1$, integrality gives $n\le 0$, so both are
+nonpositive. In each case $n(n-1)\ge 0$ gives the desired conclusion.
+Test the two endpoints 0 and 1. Changing the domain to reals would
+invalidate the second step, as $n=1/2$ shows.
+
+For a proof by cases in a generated project, record the split on its
+parent node in `.research/PROOF_GRAPH.json`. The following is a fragment
+of that node. Use the project's own node IDs.
+
+```json
+{
+  "case_split": {
+    "condition": "n >= 1",
+    "when_true": "POSITIVE",
+    "when_false": "NONPOSITIVE",
+    "recombine": "Apply the two sign lemmas by cases on n >= 1 and expand n(n-1)."
+  }
+}
+```
+
+Each referenced node needs a `method` giving the argument, its precise
+obligation in its label and a `required-by` edge to the parent. For
+example the second method uses integrality to turn $n<1$ into $n\le 0$
+before multiplying two nonpositive factors. Use nested splits for more
+cases. Leave direct proofs unchanged. Keep planned edges and open nodes
+distinct from verified results.
+
+Set `action_class` in `.research/CURRENT_WORK.json` to `proof-by-cases`
+when planning the split. Run `python .research/tools/research_state.py target`.
+This action requires a split connected to the active target. The reader
+checks all declared splits for missing sides, blank methods and broken
+links. Review the actual declarations yourself. The checker cannot tell
+whether a condition is the right one, whether the second lemma covers
+its whole negation, or whether a proposed method works. If a branch
+would need an unproved assumption, test that gap first.
+
 ## Example — a positive margin
 
 Suppose a library proves that a positive margin implies a desired conclusion.

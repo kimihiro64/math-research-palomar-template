@@ -10,6 +10,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 from tools.audit_distribution import audit_child, template_root
 from tools.create_child import build_child, copy_private_seed, load_project
 from tools.validate_skills import validate_skill
@@ -153,6 +155,89 @@ def check_target_report(child: Path) -> None:
     assert failure.returncode == 1
     assert "circular required-by dependency" in failure.stderr
     graph_path.write_bytes(original)
+
+
+def test_case_coverage_in_generated_project(tmp_path: Path) -> None:
+    """A full proof needs a route for each side, even after resuming inside one."""
+    root = template_root()
+    project = load_project(root / "examples" / "cyclic-matches.json")
+    child = build_child(root, tmp_path / "case-review", project)
+    private = child / ".research"
+    reader = runpy.run_path(str(private / "tools" / "research_state.py"))
+    target = reader["target"]
+    failure = reader["StateFailure"]
+    assert target(child)["case_splits"] == []
+    work_path = private / "CURRENT_WORK.json"
+    work = json.loads(work_path.read_bytes())
+    work["action_class"] = "proof-by-cases"
+    work_path.write_text(json.dumps(work), encoding="utf-8")
+    with pytest.raises(failure, match="case_split connected to NODE-LIVE"):
+        target(child)
+    path = private / "PROOF_GRAPH.json"
+    graph = json.loads(path.read_bytes())
+    parent = next(node for node in graph["nodes"] if node["id"] == "NODE-LIVE")
+    split = {
+        "condition": "n >= 1",
+        "when_true": "POSITIVE",
+        "when_false": "NONPOSITIVE",
+        "recombine": "Split at 1 and expand the product.",
+    }
+    parent.update(label="For every integer n, n squared is at least n", case_split=split)
+    for name, label, method in (
+        ("POSITIVE", "n >= 1", "Multiply the nonnegative factors n and n-1."),
+        ("NONPOSITIVE", "n < 1", "Use integrality and multiply two nonpositive factors."),
+    ):
+        graph["nodes"].append({"id": name, "status": "open", "label": label, "method": method})
+        graph["edges"].append({"from": name, "to": "NODE-LIVE", "kind": "required-by"})
+
+    def save() -> None:
+        path.write_text(json.dumps(graph), encoding="utf-8")
+
+    save()
+    assert target(child)["inspect_in_dependency_order"] == ["POSITIVE", "NONPOSITIVE", "NODE-LIVE"]
+    branches = private / "BRANCHES.json"
+    state = json.loads(branches.read_bytes())
+    state["branches"][0]["target_node"] = "POSITIVE"
+    branches.write_text(json.dumps(state), encoding="utf-8")
+    report = target(child)
+    assert report["skill_paths"] == [".agents/skills/mathematical-research/SKILL.md"]
+    assert report["inspect_in_dependency_order"] == ["POSITIVE"]
+    (plan,) = report["case_splits"]
+    assert plan["parent"] == "NODE-LIVE"
+    assert plan["when_false"] == graph["nodes"][-1]
+    assert plan["recombine"] == split["recombine"]
+
+    graph["nodes"].append({"id": "UNRELATED", "status": "open"})
+    save()
+    state["branches"][0]["target_node"] = "UNRELATED"
+    branches.write_text(json.dumps(state), encoding="utf-8")
+    with pytest.raises(failure, match="case_split connected to UNRELATED"):
+        target(child)
+    state["branches"][0]["target_node"] = "POSITIVE"
+    branches.write_text(json.dumps(state), encoding="utf-8")
+    graph["nodes"].pop()
+    for field in ("when_true", "when_false", "condition", "recombine"):
+        old = split.pop(field)
+        save()
+        with pytest.raises(failure, match=field):
+            target(child)
+        split[field] = old
+    split["when_false"] = "POSITIVE"
+    save()
+    with pytest.raises(failure, match="distinct branches"):
+        target(child)
+    split["when_false"] = "NONPOSITIVE"
+    remaining = graph["nodes"][-1]
+    method = remaining["method"]
+    remaining["method"] = "  "
+    save()
+    with pytest.raises(failure, match="NONPOSITIVE.method"):
+        target(child)
+    remaining["method"] = method
+    graph["edges"].pop()
+    save()
+    with pytest.raises(failure, match="required-by edge from NONPOSITIVE"):
+        target(child)
 
 
 def test_only_tracked_starter_files_follow_a_checkout(tmp_path: Path) -> None:

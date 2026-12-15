@@ -10,6 +10,11 @@ needs. Preserve the quantifiers, support, endpoints, normalizations and
 direction. Name the free parameters and when they must be chosen. Write out
 the entire substitution into the conclusion before improving a component.
 
+If a proposed repair works only in one range, apply the
+[full-proof check](../mathematical-research/SKILL.md#cover-the-whole-claim).
+Name the argument on the complementary range and check that both
+bounds feed the same conclusion before improving either one.
+
 ## Locate the first loss
 
 1. Write the current end-to-end inequality. Mark each input as proved,

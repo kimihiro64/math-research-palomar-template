@@ -18,6 +18,14 @@ this project needs. A plan records decisions and grants no permissions.
 - Describe one change that would remove it or strictly reduce the gap.
 - Identify the smallest check that would distinguish success from a wrapper.
 
+## How does the argument cover the claim?
+
+Use a uniform argument when possible. For a proof by cases, state the
+condition and its complement under the full hypotheses. Give each
+branch's obligation, method and first decisive test. Explain how the
+branches cover every input and combine to imply the goal. If a branch
+has no method, address that gap before investing in the other one.
+
 ## What could falsify the approach?
 
 - Write the theorem quantifiers beside the test domain. Include endpoints,

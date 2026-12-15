@@ -8,6 +8,10 @@ description: Design or review Lean and Python module boundaries, dependency dire
 Read `.research/docs/PROOF_ARCHITECTURE.md` and run the public architecture
 report before changing module structure.
 
+For a proof by cases, apply the [full-proof check](../mathematical-research/SKILL.md#cover-the-whole-claim)
+before creating branch modules. Map the condition and its complement
+to the declarations that handle them and name their common consumer.
+
 Design dependencies inward to outward:
 
 ```text

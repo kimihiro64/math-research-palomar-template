@@ -30,6 +30,13 @@ keep enough detail in the ignored records to resume without the chat.
 On resumption, check for newer instructions and verify the saved evidence
 before continuing the first unfinished step.
 
+When resuming a proof by cases, repeat the [full-proof check](../mathematical-research/SKILL.md#cover-the-whole-claim).
+Restore the parent claim, the conditions covering it, the method and
+verification status on each side, and the step combining them. If the
+complement lost its route, address that gap first. Report exactly which
+obligation a proved branch discharged. Keep unrelated family exclusions
+out of the progress claim.
+
 ## Describe a blocker precisely
 
 Name the exact theorem and the failing step. Quote the smallest useful

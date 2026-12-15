@@ -283,7 +283,7 @@ explain how to recognize a real reduction.
 | Task | Guide |
 | --- | --- |
 | Check whether a proposed result is new, interesting and useful | [Research triage](.agents/skills/research-triage/SKILL.md) |
-| Find a falsifiable route to the current theorem | [Mathematical research](.agents/skills/mathematical-research/SKILL.md) |
+| Find a proof route or check that proposed cases cover the whole theorem | [Mathematical research](.agents/skills/mathematical-research/SKILL.md) |
 | Recover structure lost in an inequality | [Earlier, Together, Inside](.agents/skills/earlier-together-inside/SKILL.md) |
 | Turn shared arithmetic data into a cost comparison | [Arithmetic tensor geometry](.agents/skills/arithmetic-tensor-geometry/SKILL.md) |
 | Screen or coordinate a Left to Solve math assignment | [Left to Solve](.agents/skills/left-to-solve/SKILL.md) |

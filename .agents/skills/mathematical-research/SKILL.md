@@ -23,6 +23,33 @@ the actual sources. The report follows recorded dependencies. It cannot
 discover an assumption hidden in a definition. Outside the template, work
 directly from the theorem and its proof.
 
+## Cover the whole claim
+
+When the user wants a full proof, check coverage **before** choosing a
+restricted family, writing a helper or starting a long run. Repeat the
+check when a method fails or the work resumes.
+
+- Prefer one argument on the original domain. State the implication that
+  would settle the claim and how the proposed step supplies it.
+- If splitting, give the condition and its exact complement under the
+  original hypotheses. Explain why they cover every input, including
+  endpoints and exceptions. For each side state the obligation, a concrete
+  method and the first test that could refute it. Show how the conclusions
+  combine to prove the parent claim. Repeat for nested splits.
+- If a side has no route, work on that gap or the common argument first.
+  “All other cases” names a set without giving a method. Do not spend a
+  full-proof effort excluding isolated families, even infinite ones.
+  Test the least understood step before investing in the easier branch.
+- Keep a narrow example as a diagnostic only when it tests a proposed
+  general step. A counterexample to the original claim can settle it.
+  A separately requested special case or reduction has its own scope.
+
+Use the [worked case split](references/proof-review.md#check-a-case-split)
+to record and review the plan. In a generated project, record the split
+in the proof graph and set the current action class to `proof-by-cases`
+when planning the cases. Run the target check again after a branch change.
+Only verified branch arguments and their combination finish the proof.
+
 ## Record sources as you use them
 
 Follow the [literature workflow](../../../.research/docs/LITERATURE.md).

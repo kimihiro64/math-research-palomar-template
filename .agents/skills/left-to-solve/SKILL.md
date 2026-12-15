@@ -51,7 +51,10 @@ batches use the reviewed upstream workflow from the outset.
    theorem awaiting formalization, an open problem, a reduction, a single
    hypothesis of a reduction, and a statement request. For a step, draw the
    implication from its exact type to the parent and list remaining hypotheses.
-   A solved step earns only that claim.
+   A solved step earns only that claim. For a whole problem apply the
+   [full-proof check](../mathematical-research/SKILL.md#cover-the-whole-claim)
+   before committing. If the plan handles one family and leaves the
+   rest without a method, do not treat it as a feasible full solution.
 3. Read the brief, original sources, prior failures, relevant PR files and
    [wiki](https://wiki.lefttosolve.com/). Compare quantifiers and exceptions.
    For a purportedly open result already proved or refuted, record a stable URL

@@ -73,6 +73,67 @@ def load_state(root: Path) -> dict[str, dict[str, Any]]:
     return {filename: load_record(directory / filename, kind) for filename, kind in RECORDS.items()}
 
 
+def validate_case_splits(nodes: list[dict[str, Any]], edges: list[dict[str, Any]]) -> None:
+    """Check declared branches and their consumers, without inferring proof coverage."""
+    by_id = {node["id"]: node for node in nodes}
+    dependencies = {(e["from"], e["to"]) for e in edges if e.get("kind") == "required-by"}
+    for parent, node in by_id.items():
+        if "case_split" not in node:
+            continue
+        label = f"{parent}.case_split"
+        split = node["case_split"]
+        if not isinstance(split, dict):
+            raise StateFailure(f"{label} must be an object")
+        required_string(split, "condition", label)
+        required_string(split, "recombine", label)
+        yes = required_string(split, "when_true", label)
+        no = required_string(split, "when_false", label)
+        if len({parent, yes, no}) != 3:
+            raise StateFailure(f"{label} needs two distinct branches separate from the parent")
+        for child in (yes, no):
+            if child not in by_id or (child, parent) not in dependencies:
+                raise StateFailure(f"{label} needs a required-by edge from {child} to {parent}")
+            required_string(by_id[child], "label", child)
+            required_string(by_id[child], "method", child)
+
+
+def case_plans(graph: dict[str, Any], selected: str, *, required: bool) -> list[dict[str, Any]]:
+    """Keep the active node's prerequisites and its enclosing splits in view."""
+    inputs: dict[str, list[str]] = {}
+    outputs: dict[str, list[str]] = {}
+    for edge in graph.get("edges", []):
+        if edge.get("kind") == "required-by":
+            inputs.setdefault(edge["to"], []).append(edge["from"])
+            outputs.setdefault(edge["from"], []).append(edge["to"])
+
+    def reachable(links: dict[str, list[str]]) -> set[str]:
+        seen = {selected}
+        pending = [selected]
+        while pending:
+            for neighbor in links.get(pending.pop(), []):
+                if neighbor not in seen:
+                    seen.add(neighbor)
+                    pending.append(neighbor)
+        return seen
+
+    relevant = reachable(inputs) | reachable(outputs)
+    nodes = {node["id"]: node for node in graph["nodes"]}
+    plans = [
+        {
+            "parent": key,
+            "condition": split["condition"],
+            "when_true": nodes[split["when_true"]],
+            "when_false": nodes[split["when_false"]],
+            "recombine": split["recombine"],
+        }
+        for key, node in nodes.items()
+        if key in relevant and (split := node.get("case_split")) is not None
+    ]
+    if required and not plans:
+        raise StateFailure(f"proof-by-cases needs a case_split connected to {selected}")
+    return plans
+
+
 def validate_state(root: Path) -> dict[str, dict[str, Any]]:
     """Validate cross-record invariants and return the loaded state."""
     state = load_state(root)
@@ -111,13 +172,17 @@ def validate_state(root: Path) -> dict[str, dict[str, Any]]:
     node_ids = [required_string(node, "id", "PROOF_GRAPH.nodes[]") for node in nodes]
     if not node_ids or len(node_ids) != len(set(node_ids)):
         raise StateFailure("PROOF_GRAPH node ids must be nonempty and unique")
-    for edge in cast(list[dict[str, Any]], graph.get("edges", [])):
+    edges = cast(list[dict[str, Any]], graph.get("edges", []))
+    for edge in edges:
         if edge.get("from") not in node_ids or edge.get("to") not in node_ids:
             raise StateFailure("PROOF_GRAPH edge references an unknown node")
+    validate_case_splits(nodes, edges)
     branch_list = cast(list[dict[str, Any]], branches.get("branches", []))
     active = [branch for branch in branch_list if branch.get("status") == "active"]
     if len(active) != 1:
         raise StateFailure("BRANCHES must contain exactly one active branch")
+    if work.get("action_class") == "proof-by-cases":
+        case_plans(graph, required_string(active[0], "target_node", "active branch"), required=True)
     return state
 
 
@@ -125,6 +190,7 @@ def validate_state(root: Path) -> dict[str, dict[str, Any]]:
 # cover task changes, including a blocker encountered during an ongoing proof.
 ACTION_SKILLS: Final[dict[str, tuple[str, ...]]] = {
     "source-study": ("mathematical-research",),
+    "proof-by-cases": ("mathematical-research",),
     "counterexample-search": ("mathematical-research",),
     "prove-source-lemma": ("mathematical-research", "lean-formalization"),
     "discharge-hypothesis": ("mathematical-research", "lean-formalization"),
@@ -231,6 +297,7 @@ def target(root: Path) -> dict[str, object]:
         "scope": "Recorded dependencies only. Inspect the actual declarations and proof evidence.",
         "branch": branch["branch_id"],
         "active_target": selected,
+        "case_splits": case_plans(graph, selected, required=False),
         "live_statement": live["authoritative_statement"],
         "quantifiers": live["quantifier_signature"],
         "missing_fact": live["open_mathematics"],

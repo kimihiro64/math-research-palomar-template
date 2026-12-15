@@ -10,6 +10,12 @@ a record, finding a useful intermediate result and formalizing a known proof
 are distinct objectives. If the user fixed a target, preserve it. Assess
 routes to that target without silently changing the question.
 
+For a full solution, apply the [full-proof check](../mathematical-research/SKILL.md#cover-the-whole-claim)
+before recommending a route. A method that covers one infinite family
+needs a concrete argument for the remaining inputs. If that is missing,
+investigate the gap before committing to the family. Respect a request
+that explicitly targets only a special case or a reduction.
+
 ## Establish the baseline
 
 - Find the original statement, its current status and the strongest primary

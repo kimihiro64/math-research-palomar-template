@@ -74,7 +74,7 @@ def render(entries: Sequence[dict[str, Any]]) -> str:
         "# Sanitized template feedback",
         "",
         "This packet contains workflow lessons only. Human review is required before",
-        "any change is applied or sent to the private parent template.",
+        "any change is applied or sent to the research template.",
         "",
     ]
     for entry in entries:

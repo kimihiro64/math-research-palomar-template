@@ -39,6 +39,9 @@ def validate_skill(path: Path) -> list[str]:
             dict[str, Any], yaml.safe_load(interface_path.read_text(encoding="utf-8"))
         )
         interface = cast(dict[str, Any], interface_data.get("interface", {}))
+        policy = interface_data.get("policy")
+        if not isinstance(policy, dict) or policy.get("allow_implicit_invocation") is not True:
+            failures.append(f"{path.name}: explicitly enable implicit invocation in the template")
         prompt = interface.get("default_prompt")
         short = interface.get("short_description")
         if not isinstance(prompt, str) or f"${path.name}" not in prompt:
@@ -49,7 +52,7 @@ def validate_skill(path: Path) -> list[str]:
 
 
 def main() -> int:
-    """Validate all private parent skills."""
+    """Validate all research skills."""
     root = Path(__file__).resolve().parent.parent
     skills = root / ".agents" / "skills"
     failures = [

@@ -9,3 +9,4 @@ __pycache__/
 .research/PROJECT.json
 .research/runtime/
 .research/generated/
+.research/literature/

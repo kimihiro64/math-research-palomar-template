@@ -1,7 +1,7 @@
 [project]
-name = "private-math-research-template-tools"
+name = "math-research-template-tools"
 version = "0.1.0"
-description = "Private generator and distribution guards for mathematical research repositories"
+description = "Research workflows and a Lean project generator with isolated local notes"
 requires-python = ">=3.11"
 dependencies = []
 

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Research Triage"
+  short_description: "Choose a worthwhile problem and test a route"
+  default_prompt: "Use $research-triage to compare the live problems against the stated success criterion."
+
+policy:
+  allow_implicit_invocation: true

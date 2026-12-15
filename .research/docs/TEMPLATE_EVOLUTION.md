@@ -1,4 +1,4 @@
-# Feeding child lessons back to the private template
+# Feeding child lessons back to the research template
 
 Promote a lesson only after it has appeared in real work and is useful beyond
 one theorem. A feedback entry must name:
@@ -14,5 +14,5 @@ The exporter rejects entries containing absolute paths, credentials, source
 paper excerpts, theorem statements from the child, or unapproved repository
 URLs. It produces a local packet; it never contacts the parent automatically.
 
-Human review decides whether to apply the packet to the private parent. After
+Human review decides whether to apply the packet to the public template. After
 application, test by generating a fresh child and auditing its public index.

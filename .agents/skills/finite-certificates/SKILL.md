@@ -8,6 +8,22 @@ description: Design, generate, and replay large bounded Lean certificates using 
 Read the live obligation, the exact consumer theorem, and the project's Lean
 style and proof-architecture guidance before designing certificate output.
 
+## Establish the finite domain first
+
+Give the proof that every unresolved case lies in the proposed finite set.
+Name the cutoff theorem, its endpoint conventions and the argument covering
+the complement. For a statement already quantified over a finite set, identify
+that set and prove that the enumeration covers it. Connect this reduction
+to the exact consumer before designing a certificate format, generating
+rows or timing an assembler.
+
+For example, if the analytic theorem covers every integer $n>N$ and the
+claim starts at $n=2$, the remaining set is $2\le n\le N$. The endpoint
+$N$ still needs coverage when $N\ge2$. A search with a configured limit of
+$N$ supplies no such reduction. If the cutoff is missing, return to the
+[mathematical argument](../mathematical-research/SKILL.md). Preserve a
+useful diagnostic separately.
+
 ## Required architecture
 
 Build the non-generated certificate interface before generating data. Define a

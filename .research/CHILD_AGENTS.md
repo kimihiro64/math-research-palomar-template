@@ -1,21 +1,81 @@
-# Mathematical research agent contract
+# Research project instructions
 
-This public repository has an intentionally ignored local research layer. The
-files in `.research/` are authoritative for the active mathematical objective;
-they must never be staged or published.
+Work from the generated project root. Keep the live records under
+`.research/` local. Confirm the intended worktree and preserve unrelated edits.
 
-## First move
+## Select skills automatically
 
-Before research, proof edits, numerical work, or progress claims:
+At the start of a task and whenever its mathematical purpose changes, choose
+the relevant skills from the table below. **Open the linked SKILL.md and follow
+it before doing that work**, even when the request never names a skill.
+Use the project copy. If the client does not list it, read the linked file
+directly. Respect explicit user preferences and any disabled skills.
+Do not ask the user to choose a skill. Read only the relevant guides and
+the references needed for this step.
 
-1. run `python .research/tools/research_state.py snapshot`;
-2. read `.research/GOAL.json`, `.research/LIVE_OBLIGATION.json`, and
-   `.research/CURRENT_WORK.json` in that order;
-3. run `python .research/tools/session_guard.py status`;
-4. load the narrow repository skill matching the task.
+For ongoing work, the `skill_paths` in the research snapshot give the starting
+guides for the saved action. Use the latest request and actual task to resolve
+a change of direction. A saved action never authorizes work outside the agreed
+scope. For a new request unrelated to the saved action, use the matching row
+directly. If the saved action has no matching paths, use the same table.
+If a file is missing, identify it and check the installation. Never claim
+to have used a missing guide. For a simple question, answer it without
+running a research session.
 
-If state validation fails, repair only the inconsistent private record before
-mathematical work.
+| Work at hand | Read and apply |
+| --- | --- |
+| Choosing a problem, testing novelty or comparing possible contributions | [research-triage](../.agents/skills/research-triage/SKILL.md) |
+| Studying a source, finding the first unproved input, deriving a bound or looking for counterexamples | [mathematical-research](../.agents/skills/mathematical-research/SKILL.md) |
+| A signed estimate stalls or separate bounds lose cancellation | [earlier-together-inside](../.agents/skills/earlier-together-inside/SKILL.md) |
+| Encoding shared arithmetic indices, comparing wire costs or transferring tensor estimates across places | [arithmetic-tensor-geometry](../.agents/skills/arithmetic-tensor-geometry/SKILL.md) |
+| Designing modules, moving definitions, planning imports or diagnosing a costly rebuild | [proof-architecture](../.agents/skills/proof-architecture/SKILL.md) |
+| Writing, repairing or auditing Lean proofs and checking their callers | [lean-formalization](../.agents/skills/lean-formalization/SKILL.md) |
+| Designing a certificate for a proved finite domain, generating rows or replaying coverage | [finite-certificates](../.agents/skills/finite-certificates/SKILL.md) |
+| Resuming, reconciling state, reporting progress or handing off after a verified change | [research-progress](../.agents/skills/research-progress/SKILL.md) |
+| Writing a manuscript or checking claims against verified declarations | [research-paper](../.agents/skills/research-paper/SKILL.md) |
+| Screening or coordinating a Left to Solve math assignment | [left-to-solve](../.agents/skills/left-to-solve/SKILL.md) |
+| Preparing or reviewing a LeanEval entry | [lean-eval-submission](../.agents/skills/lean-eval-submission/SKILL.md) |
+| Preparing a Palomar release or auditing submission readiness | [palomar-submission](../.agents/skills/palomar-submission/SKILL.md) |
+| Creating a project from the template or inspecting its initial distribution | [research-bootstrap](../.agents/skills/research-bootstrap/SKILL.md) |
+| Extracting a reusable, sanitized lesson for the template | [template-feedback](../.agents/skills/template-feedback/SKILL.md) |
+
+## Switching skills during a task
+
+- For “continue”, use research-progress to find the first unfinished step.
+  Then read the guide for that step and resume it. A status-only request
+  calls for a report, without starting new work.
+- If an estimate fails, combine mathematical-research with
+  earlier-together-inside. Return to the original bound before trying a
+  different estimate. If the argument depends on shared indices, also check
+  the tensor guide. A numerical scan alone does not justify finite certificates.
+- Before adding a new proof module, use proof-architecture, then
+  lean-formalization. Use finite-certificates alongside Lean only once the
+  reduction to a finite domain is established. After verifying a new result,
+  use research-progress to update the checkpoint and continue as authorized.
+- A paper, service or release workflow applies only to its own task. Merely
+  mentioning a conjecture, a website or a release tool does not start that
+  workflow. Keep external checkouts and lease data separate. A skill never
+  authorizes external writes, claims, publication or submission.
+
+## Start or resume research
+
+1. Run `python .research/tools/research_state.py snapshot` from the project
+   root. Use `python3` if that is the Python 3.11+ executable on this system.
+2. Read `.research/GOAL.json`, `.research/LIVE_OBLIGATION.json` and
+   `.research/CURRENT_WORK.json` in that order.
+3. Run `python .research/tools/session_guard.py status`. Check the allowed
+   files and distinguish an existing session from a new one.
+4. Apply the relevant guides above. When reporting a decision, name the
+   skill and the step it informed so the user can check the choice.
+
+Before a substantial proof edit, run
+`python .research/tools/research_state.py target`. Compare the highlighted
+inputs with the real declarations. Name the first assumption still needed
+and how the proposed change reduces it. A recorded edge may still be a plan.
+
+If validation fails, correct only the inconsistent record within scope.
+Use the project's existing checks. Do not add new process controls to
+resolve a mathematical obstacle.
 
 ## Mathematical honesty
 
@@ -24,7 +84,8 @@ mathematical work.
 - A fixed example cannot certify an arbitrary parameter unless a theorem has
   reduced the remainder to a finite domain.
 - Numerics are evidence. Test boundary cases, transitions, and suspected worst
-  cases before formalizing a new inequality. Stop on a counterexample.
+  cases before formalizing a new inequality. Reject the
+  disproved implication and reassess the remaining routes.
 - Do not add assumptions or wrappers to make the live obstruction disappear.
 - Update the proof graph only after the named verifier succeeds.
 - Report `proved`, `evidence`, `bookkeeping`, and `open` separately.
@@ -65,9 +126,9 @@ Start autonomous work only from a clean public Git worktree with:
 python .research/tools/session_guard.py start
 ```
 
-The guard freezes HEAD, branch, goal, live obligation, public statement surface,
-dependency pins, and allowed public paths. Do not change protected files or
-paths outside `.research/CURRENT_WORK.json`.
+The guard records branch, revision, goal, obligation, allowed paths and
+selected file hashes. Work only within the scope of `.research/CURRENT_WORK.json`.
+Do not infer permission from a passing check.
 
 Never stage `.agents/`, `.research/`, `.codex/`, `AGENTS.md`, or `PLANS.md`.
 Run `python scripts/check.py --profile fast` before every public commit.
@@ -89,7 +150,7 @@ fidelity, significance, or expert review.
 ## Template feedback
 
 Record only sanitized, repository-agnostic workflow lessons. Export a reviewable
-packet and obtain human approval before sending anything to the private parent.
+packet and obtain human approval before sending anything to the public template.
 
 ## Mistake prevention
 

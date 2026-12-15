@@ -1,4 +1,7 @@
 interface:
   display_name: "Mathematical Research"
-  short_description: "Research, test, and refine proof routes"
-  default_prompt: "Use $mathematical-research to investigate the live obligation and record evidence honestly."
+  short_description: "Find and test the first missing implication"
+  default_prompt: "Use $mathematical-research to trace this claim to its first unproved input and design a test that could refute the proposed step."
+
+policy:
+  allow_implicit_invocation: true

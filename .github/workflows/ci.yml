@@ -1,4 +1,4 @@
-name: Private template CI
+name: Research template CI
 
 on:
   push:
@@ -39,7 +39,7 @@ jobs:
         run: python -m mypy
       - name: Validate repository skills
         run: python tools/validate_skills.py
-      - name: Test the private generator
+      - name: Test the project generator
         run: python -m pytest
       - name: Test the exported public tooling
         working-directory: public

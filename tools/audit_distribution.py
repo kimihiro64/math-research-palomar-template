@@ -1,4 +1,4 @@
-"""Audit the private-template/public-child distribution boundary."""
+"""Audit the boundary between template files and a generated project."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ class DistributionFailure(RuntimeError):  # noqa: N818
 
 
 def template_root() -> Path:
-    """Return the private template root."""
+    """Return the research template root."""
     return Path(__file__).resolve().parent.parent
 
 

@@ -45,8 +45,21 @@ The release state is visible mechanically:
   verification tools.
 - `data/` — only reasonably sized data that is relevant and reproducible.
 
-Local research context and AI working files are intentionally ignored and never
-part of the public repository history.
+## Working locally with Codex
+
+If you generated this project with the [Math Research Template](https://github.com/kimihiro64/math-research-template),
+open the generated folder as a Codex project and start a new chat there.
+Try asking “What is the first unproved step, and which theorem needs it?”
+The local project instructions direct Codex to read the relevant skills as
+the task changes. You can ask to resume, investigate a failed estimate or
+review a Lean proof without naming a skill.
+
+In the original generated workspace, run
+`python .research/tools/research_state.py snapshot` to see the saved action
+and suggested guides. Use `python3` if needed. The ignored instructions,
+skills and research records are absent from a public clone. They are optional
+for building and checking the published source. To resume private research
+on a different machine, restore your own local workspace from a trusted backup.
 
 ## Reuse before reproof
 

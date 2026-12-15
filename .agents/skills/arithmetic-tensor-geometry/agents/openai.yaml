@@ -1,0 +1,7 @@
+interface:
+  display_name: "Arithmetic Tensor Geometry"
+  short_description: "Test arithmetic problems with shared-index tensors"
+  default_prompt: "Use $arithmetic-tensor-geometry to translate this problem into a tensor comparison and audit both directions."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Earlier, Together, Inside"
+  short_description: "Recover cancellation in a stalled estimate"
+  default_prompt: "Use $earlier-together-inside to locate the first loss in this estimate and test a sharper joint bound."
+
+policy:
+  allow_implicit_invocation: true

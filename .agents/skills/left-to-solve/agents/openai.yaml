@@ -1,0 +1,7 @@
+interface:
+  display_name: "Left to Solve"
+  short_description: "Screen, coordinate and verify Lean desk work"
+  default_prompt: "Use $left-to-solve to screen this Left to Solve task and identify the next authorized action."
+
+policy:
+  allow_implicit_invocation: true

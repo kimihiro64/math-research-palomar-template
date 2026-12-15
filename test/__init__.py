@@ -1,1 +1,1 @@
-"""Tests for the private template generator."""
+"""Tests for the research template generator."""

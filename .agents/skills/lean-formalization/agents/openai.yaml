@@ -1,4 +1,7 @@
 interface:
   display_name: "Lean Formalization"
-  short_description: "Develop focused kernel-checked Lean proofs"
-  default_prompt: "Use $lean-formalization to formalize the current live obligation in Lean."
+  short_description: "Prove a missing input and audit the Lean change"
+  default_prompt: "Use $lean-formalization to prove the missing input, check the calling theorem and identify any assumptions that remain."
+
+policy:
+  allow_implicit_invocation: true

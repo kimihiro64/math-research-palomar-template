@@ -1,12 +1,17 @@
 ---
 name: research-bootstrap
-description: Initialize a public mathematical research child from the private template's standardized project description. Use for a new child, namespace/package setup, initial source intake, or validating the private/public export boundary; do not use for an already initialized proof session.
+description: Initialize a public mathematical research child from the research template's standardized project description. Use for a new child, namespace/package setup, initial source intake, or validating the private/public export boundary; do not use for an already initialized proof session.
 ---
 
 # Research Bootstrap
 
-Read `.research/PROJECT.json`, `distribution.json` in the private parent when
+Read `.research/PROJECT.json`, `distribution.json` in the template when
 available, and `.research/docs/RESEARCH_METHOD.md`.
+
+Use `.research/PROJECT.example.json` with top-level `sources` for research.
+For a planned Palomar release use `.research/PROJECT.palomar.example.json`
+with `palomar.sources`. Do not supply both. In a fresh clone the examples
+are tracked and the filled `PROJECT.json` is local.
 
 Before creation, require every `TEMPLATE:` value in the project description to
 be replaced. Check the Lean namespace and repository slug mechanically. Preserve
@@ -38,4 +43,4 @@ After generation:
 
 Publishing requires the user's explicit `--commit --publish owner/repository`
 choice after the initial-surface audit.
-Never expose private template URLs, local paths, literature, or research state.
+Never expose private URLs, local paths, literature, or research state.

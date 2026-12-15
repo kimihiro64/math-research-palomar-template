@@ -5,17 +5,43 @@ description: Validate research state, checkpoint a verified theorem frontier, an
 
 # Research Progress
 
-Read `.research/docs/REPORTING.md` and `.research/docs/AUTONOMY.md`.
+In a generated project, read `.research/docs/REPORTING.md` and
+`.research/docs/AUTONOMY.md`. Run the state validator and check session
+status. Elsewhere, use the project's existing records.
 
-Run the state validator and session guard. Reconcile the goal id, live
-obligation id, proof-graph nodes, branch status, and current work. Do not update
-a node to proved without the named build or audit evidence.
+## Write a handoff someone can resume
 
-After a verified proof-frontier change, append the factual decision, update the
-proof graph, and replace current work with one next action before more
-mathematical editing. Preserve failed routes and counterexamples.
+Match the goal and live obligation to the active branch and proof graph.
+Record the branch, revision, uncommitted changes, protected files, last
+verified module and one next action. Keep the four kinds of result separate.
 
-Report exactly four sections: `proved`, `evidence`, `bookkeeping`, and `open`.
-Include branch/HEAD, dirty paths, protected-surface status, last verified module,
-and the next single theorem or source question. The handoff must be resumable
-from ignored files alone.
+| Status | What to write |
+| --- | --- |
+| Proved | The exact declaration, what it establishes and which build and audit verified it |
+| Evidence | The tested statement, domain, command and worst case or counterexample |
+| Bookkeeping | Changes to files, infrastructure and records that leave the proof unchanged |
+| Open | The missing implication, its first use and the next decisive test |
+
+For a claimed improvement, compare the final quantity on the same domain
+before and after the change. Mark any missing estimates explicitly.
+After a verified change, update the decision record, graph and single next
+action. Preserve failed routes and counterexamples. In a generated project
+keep enough detail in the ignored records to resume without the chat.
+On resumption, check for newer instructions and verify the saved evidence
+before continuing the first unfinished step.
+
+## Describe a blocker precisely
+
+Name the exact theorem and the failing step. Quote the smallest useful
+diagnostic or give the missing implication with every hypothesis. Distinguish
+a syntax or elaboration error, a missing local lemma, an unavailable library
+result, a build or resource failure and a genuinely missing argument.
+For a missing structure field, say what follows from the fields already
+present and what additional mathematical fact would be needed.
+
+Compare the proof's inputs before and after the edit. If the same assertion
+has become a parameter, class field or external source, keep it open.
+Track staged, unstaged and new files. Record focused build, consumer build
+and axiom audit separately. A verified helper can reduce a problem without
+settling it. Reserve completion for the exact final theorem and all required
+checks. Continue any remaining authorized work after reporting progress.

@@ -2,3 +2,6 @@ interface:
   display_name: "Palomar Submission"
   short_description: "Audit and prepare a Palomar release"
   default_prompt: "Use $palomar-submission to audit this exact commit for Palomar readiness."
+
+policy:
+  allow_implicit_invocation: true

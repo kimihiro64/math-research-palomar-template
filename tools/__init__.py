@@ -1,1 +1,1 @@
-"""Private template generation and distribution tools."""
+"""Research template generation and distribution tools."""

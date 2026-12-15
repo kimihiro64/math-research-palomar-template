@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "record_kind": "project",
+  "project": {
+    "name": "Cyclic matches",
+    "slug": "cyclic-matches",
+    "namespace": "CyclicMatches",
+    "description": "A Lean exercise in counting translated triples in a finite cyclic group.",
+    "repository_url": "https://github.com/example/cyclic-matches",
+    "authors": [
+      {
+        "name": "Ada Example",
+        "given_names": "Ada",
+        "family_names": "Example"
+      }
+    ],
+    "responsible_maintainers": [
+      "Ada Example"
+    ]
+  },
+  "problem": {
+    "kind": "formalization",
+    "title": "Counting cyclic matches",
+    "informal_statement": "For every integer d at least 2 and every residue h modulo d, exactly d ordered triples (x, y, z) modulo d satisfy y = x + h and z = x + 2h.",
+    "significance": "This exercise illustrates how fixing a shift differs from summing over all shifts.",
+    "research_audience": "Readers learning finite combinatorics in Lean",
+    "source_alignment": "Illustrative exercise from the arithmetic tensor geometry guide",
+    "explicit_exclusions": [
+      "No novelty or optimal tensor bound is claimed."
+    ]
+  },
+  "lean": {
+    "theorem_names": [
+      "CyclicMatches.count_matches"
+    ],
+    "definition_names": [],
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Cyclic matching exercise",
+      "authors": [
+        "Ada Example"
+      ],
+      "id": "illustrative-example",
+      "relationship": "other"
+    }
+  ]
+}

@@ -12,10 +12,10 @@ Recording a rule is governance, not mathematical progress.
 
 ## Public distribution boundary
 
-- **Trigger:** Creating or staging a public child from the private template.
+- **Trigger:** Creating or staging a public child from the public template.
 - **Required preflight check:** Compare the copied tree and actual Git index
   against `distribution.json`'s allowlist and denylist.
-- **Prohibited action:** Never inherit the private parent history or rely on
+- **Prohibited action:** Never inherit the template history or rely on
   `.gitignore` to hide a file already tracked.
 - **Corrected action:** Create a fresh repository from `public/`, inject private
   files as ignored local files, and refuse commit/push on any denylist hit.

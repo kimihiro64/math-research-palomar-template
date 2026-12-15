@@ -7,7 +7,13 @@ description: Prepare and audit an exact public commit for Palomar submission, in
 
 Read `.research/docs/PALOMAR_CHECKLIST.md`. Refresh the current Palomar policy,
 canonical template, submission instructions, and `llms.txt` before an actual
-submission; do not rely only on the pinned baseline in the private parent.
+submission; do not rely only on the pinned baseline in the template.
+
+For a research-only project, first confirm that a release is in scope.
+Use `.research/PROJECT.palomar.example.json` to extend the existing project
+record, moving its sources into `palomar.sources`. Preserve the original
+statement and source history. Record release requirements separately if
+they were outside the original immutable proof goal.
 
 Require a clean public Git repository at one exact full SHA. Audit that no
 private path is tracked anywhere in the submitted tree. Check repository size,

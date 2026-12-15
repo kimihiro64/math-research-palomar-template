@@ -1,15 +1,59 @@
-# Private template agent contract
+# Math research template agent contract
 
-This repository generates public mathematical research repositories while
-keeping research methodology and AI working state private.
+The template publishes reusable methods and blank starter records. A generated
+project keeps the working copies of those records and skills local. Never
+commit live research, credentials, lease data or unpublished feedback here.
+
+## Choose skills from the task
+
+When someone asks to create or configure a research project here, read
+[research-bootstrap](.agents/skills/research-bootstrap/SKILL.md) automatically.
+For a problem-selection request use [research-triage](.agents/skills/research-triage/SKILL.md).
+For other mathematical tasks, use the task table in
+[the project instructions](.research/CHILD_AGENTS.md). Resolve skill links
+from the repository root. Follow the matching guide without waiting for a
+skill name. Reassess the choice when the work changes. Do not run a generated
+project's state commands against the template's blank records.
+
+For template maintenance, read the [skill index](README.md#choose-a-skill)
+and [contribution guide](CONTRIBUTING.md). Keep the table, skill metadata
+and generated project checks aligned. Skills do not authorize external actions.
 
 ## First move
 
-1. Validate `.research/PROJECT.json` if it exists; otherwise direct the user to
-   copy `.research/PROJECT.example.json`.
+1. For project generation validate the selected configuration. Default to
+   `.research/PROJECT.json` from `.research/PROJECT.example.json`. Use the
+   extended `.research/PROJECT.palomar.example.json` for a planned release.
+   Template maintenance itself needs no filled project record.
 2. Read `distribution.json` before changing export behavior.
 3. When creating a child, run the distribution audit before and after Git
    staging. A failed denylist check is a hard stop.
+
+## Research skill consolidation
+
+When consolidating practices, inventory relevant installed skills as well
+as repository skills, their references and helper scripts. Before calling
+the consolidation complete, match each source section to a destination
+and a check, or record why it is specific to the original project. Do not
+infer coverage from similar skill titles or valid metadata. Resolve any
+unmapped behavior and test a realistic request in a fresh project.
+
+## Fresh project plans
+
+When changing starter plans or local state, inspect what a fresh project
+actually receives. Never carry a previous project's assignments, permissions,
+release decisions or work queue into a new project. Seed a blank plan tied
+to the selected goal. Test the generated plan and state for inherited tasks
+before distributing changes.
+
+## Display math and sharp constants
+
+When editing a mathematical guide, verify the precise coefficient assumptions
+for each claimed extremum and test the limiting cases. Reject an exact loss
+inferred from signs alone when magnitudes also matter. Use explicit weights
+or state their allowed ranges. Before patching, use literal insertion and
+reject standalone single dollar signs or unmatched display delimiters.
+Repeat the display check on the saved guides before distribution.
 
 ## Distribution invariant
 
@@ -33,7 +77,8 @@ reject every denylisted path before a first commit or push.
 
 The private layer is authoritative for the live goal, obligation, terms,
 branches, decisions, sources, and current action. The public Challenge/Solution
-surface is authoritative only after Palomar activation.
+surface remains a placeholder until the advertised claims are installed
+and audited. Palomar registration is optional.
 
 - Preserve exact quantifiers and hypotheses.
 - Before numerical work, record the theorem’s quantifier signature beside the
@@ -258,10 +303,10 @@ Mathlib cache scan immediately followed by the explicit cache command. Keep
 the explicit cache acquisition as the one authoritative pass.
 
 Public-skeleton tests have `public/` as their repository root. The trigger is
-any focused invocation of a test under `public/test/` from the private template
+any focused invocation of a test under `public/test/` from the research template
 worktree. Inspect its imports and require the working directory to expose the
 public `scripts` package exactly as a generated child would. Running such a
-test from the private template root and treating an import failure as a product
+test from the research template root and treating an import failure as a product
 failure is prohibited. Run it from `public/` or from an audited disposable
 child, then run the template orchestrator for distribution-level coverage.
 

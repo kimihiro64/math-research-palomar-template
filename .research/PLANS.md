@@ -1,78 +1,34 @@
-# Research execution plan
+# Research plan for __PROJECT_NAME__
 
-## Objective
+Start from the goal and live obligation in `.research/`. Fill in only what
+this project needs. A plan records decisions and grants no permissions.
 
-Restate the exact goal and completion test from `GOAL.json`.
+## What would count as success?
 
-## Context
+- State the full claim, including ranges, exceptions and quantifier order.
+- Name the closest known result, the intended contribution and exclusions.
+- Identify the proof, statement comparison and other checks required to finish.
 
-- Live obligation:
-- Full quantifier signature:
-- Cited source theorem or original-result claim:
-- Downstream consumer:
-- Explicit exclusions:
+## Which implication is missing?
 
-## Baseline
+- Record the project root, owning module and exact declaration.
+- Follow the intended conclusion back to the first unproved input. Expand
+  any definitions or structure fields that could conceal the same input.
+- List the facts available without that input and the theorem that needs it.
+- Describe one change that would remove it or strictly reduce the gap.
+- Identify the smallest check that would distinguish success from a wrapper.
 
-- Git branch and HEAD:
-- Worktree clean:
-- Session id:
-- Protected public surface hashes:
-- Current verified proof frontier:
+## What could falsify the approach?
 
-## Plan
+- Write the theorem quantifiers beside the test domain. Include endpoints,
+  transitions, omitted cases and the justification for each omission.
+- For a signed estimate, give the complete expression before and after
+  cancellation. Record any surviving error and the scale required.
+- Give the reproduction command, worst case or counterexample, and limits.
 
-Each step must name a mathematical reduction, expected delta, permitted paths,
-and smallest decisive verification.
+## What changed?
 
-## Verification
-
-- Numerical truth gate, if applicable:
-- Focused Lean build:
-- Full build:
-- Python format/lint/types/tests:
-- State and public/private distribution audit:
-- Palomar checks, if release work:
-
-## Handoff
-
-- `proved`:
-- `evidence`:
-- `bookkeeping`:
-- `open`:
-
-End with one next theorem, expression, counterexample search, or source question.
-
-## Authorized pending infrastructure
-
-- **Gate disposition (2026-09-01):** The repository owner determined that the
-  remaining Robin1984 submission blocker is a Palomar-side bug, so it no longer
-  blocks committing template work or implementing this capability.
-- **Capability:** Add reusable GitHub Release automation and propagate it to
-  the active Bombieri-Vinogradov child.
-- **Required behavior:** The release job waits for every required verification
-  job; uses minimum `contents: write` permission; derives an appropriate
-  version/tag from repository state; avoids duplicate releases; attaches the
-  built research-paper PDF and a Linux archive of the completed Lean build
-  artifacts; and verifies both assets exist and are downloadable before the
-  capability is reported complete.
-- **Current status:** Authorized but not yet implemented.
-
-## Pending boundary-type hardening
-
-- **Trigger:** Robin1984 demonstrated that visually identical Challenge and
-  Solution source can elaborate differently when an import-pruned external
-  identifier is silently replaced by an `autoImplicit` parameter.
-- **Required safeguards:** Enforce `set_option autoImplicit false` in both
-  boundary modules; require exact direct imports for every external constant in
-  advertised theorem types; single-source narrow statement vocabulary or
-  signatures while keeping declarations distinct; audit every metadata-listed
-  Challenge/Solution pair's elaborated type dependencies before long builds;
-  run pinned Comparator as early as artifacts permit; and compare public
-  identifiers with the last known-good artifact whenever imports are pruned.
-- **Scheduling:** Preserve the active Bombieri-Vinogradov large-sieve source
-  audit. Implement and forward-test this hardening at the next infrastructure
-  checkpoint, then propagate it to that child.
-- **Release separation:** Boundary-type hardening and GitHub Release automation
-  remain separate implementation units even though the former external gate is
-  now lifted.
+Record the branch and revision, existing edits, scope, affected files and
+verification results. Separate proved declarations, experimental evidence,
+bookkeeping and open questions. Name the next unfinished step. Keep any
+submitted result or publication decision separate from proof status.

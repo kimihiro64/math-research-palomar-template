@@ -61,7 +61,6 @@ def load_project(path: Path, *, allow_template: bool = False) -> dict[str, Any]:
     project = require_mapping(data.get("project"), "project")
     problem = require_mapping(data.get("problem"), "problem")
     lean = require_mapping(data.get("lean"), "lean")
-    palomar = require_mapping(data.get("palomar"), "palomar")
     namespace = require_string(project, "namespace", "project")
     slug = require_string(project, "slug", "project")
     if not NAMESPACE.fullmatch(namespace):
@@ -79,9 +78,7 @@ def load_project(path: Path, *, allow_template: bool = False) -> dict[str, Any]:
         or not all(isinstance(item, str) and item.strip() for item in theorem_names)
     ):
         raise ProjectFailure("lean.theorem_names must be a nonempty string list")
-    sources = palomar.get("sources")
-    if not isinstance(sources, list) or not sources:
-        raise ProjectFailure("palomar.sources must be nonempty")
+    first_source(data)
     return data
 
 
@@ -115,10 +112,21 @@ def tex_escape(value: str) -> str:
 
 
 def first_source(project_data: Mapping[str, Any]) -> dict[str, Any]:
-    """Return the first Palomar source mapping."""
-    palomar = require_mapping(project_data["palomar"], "palomar")
-    sources = cast(list[object], palomar["sources"])
-    return require_mapping(sources[0], "palomar.sources[0]")
+    """Use one source list for both research and legacy release configurations."""
+    container = project_data
+    label = "sources"
+    if "palomar" in project_data:
+        if "sources" in project_data:
+            raise ProjectFailure("choose either sources or palomar.sources, never both")
+        container = require_mapping(project_data["palomar"], "palomar")
+        label = "palomar.sources"
+    sources = container.get("sources")
+    if not isinstance(sources, list) or not sources:
+        raise ProjectFailure(f"{label} must be a nonempty list")
+    source = require_mapping(sources[0], f"{label}[0]")
+    for key in ("title", "relationship"):
+        require_string(source, key, f"{label}[0]")
+    return source
 
 
 def replacements(project_data: Mapping[str, Any], *, latex: bool = False) -> dict[str, str]:

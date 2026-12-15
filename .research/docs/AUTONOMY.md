@@ -14,10 +14,18 @@ exposing private state.
   protected paths, and decisive checks.
 - Public/private distribution audit passes.
 
-The session guard hashes the goal, obligation, Challenge/Solution,
-`comparator.json`, toolchain, Lake manifests, and distribution rules. A change
-to a protected surface is a hard stop unless the current action explicitly
-authorizes that change class.
+Run `python .research/tools/session_guard.py start` in a generated project.
+The guard records the branch, revision, allowed paths, goal and obligation IDs.
+It hashes the goal, obligation, Challenge/Solution, `comparator.json`,
+`formalization.yaml`, `lean-toolchain`, `lakefile.toml` and `lake-manifest.json`.
+It compares protected-file changes against the recorded path permissions.
+Review the authorized scope independently. A passing check grants no authority.
+
+Use `status` to inspect a session, `verify` to check the working tree and
+`close` to save the final local report. Close the session before changing
+the revision or the live obligation ID. Keep other people's edits intact.
+A stale record, timeout or missing executable is an operational problem.
+Diagnose it separately from the mathematical result.
 
 ## Work loop
 
@@ -32,10 +40,11 @@ authorizes that change class.
 
 ## Stop conditions
 
-Stop and hand off when the route is false, the needed fact is not available,
-the next action changes scope, a protected surface changes unexpectedly, the
-worktree contains pre-existing changes, or the verification command cannot be
-made reliable without new authority.
+Stop using an invalid implication. Record the missing lemma or counterexample
+and continue authorized research on the original goal. A blocked route is
+different from a completed task. Stop the affected action when it changes scope,
+a protected surface changes unexpectedly, the worktree contains pre-existing
+changes, or verification requires new authority.
 
 The final handoff must make it possible to resume from files alone after context
 compaction. Assistant prose is never the only record of a theorem frontier.

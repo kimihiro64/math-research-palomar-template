@@ -21,6 +21,7 @@ from tools.audit_distribution import (
     DistributionFailure,
     audit_child,
     audit_parent,
+    git_paths,
     load_config,
     public_files,
     template_root,
@@ -110,18 +111,33 @@ def audit_initial_surface(child: Path) -> None:
 
 
 def copy_private_seed(root: Path, child: Path, config: Mapping[str, Any]) -> None:
-    """Copy private seed paths into ignored child locations."""
-    for entry in cast(list[dict[str, str]], config["private_seed_paths"]):
-        source = root / entry["source"]
-        destination = child / entry["destination"]
-        if source.is_dir():
-            shutil.copytree(
-                source,
-                destination,
-                dirs_exist_ok=True,
-                ignore=shutil.ignore_patterns("runtime", "generated", "PROJECT.json"),
-            )
-        else:
+    """Copy starter files, keeping local notes and runtime artifacts out of new projects."""
+    entries = cast(list[dict[str, str]], config["private_seed_paths"])
+    excluded = {"runtime", "generated", "literature", "__pycache__", "PROJECT.json"}
+    if not (root / ".git").exists():
+        # Source archives have no index. They must be clean extractions.
+        for entry in entries:
+            source = root / entry["source"]
+            destination = child / entry["destination"]
+            if source.is_dir():
+                shutil.copytree(source, destination, ignore=shutil.ignore_patterns(*excluded))
+            else:
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source, destination)
+        return
+
+    sources = [entry["source"] for entry in entries]
+    tracked = git_paths(root, ("ls-files", "-z", "--", *sources))
+    for entry in entries:
+        base = Path(entry["source"])
+        for name in tracked:
+            path = Path(name)
+            if not path.is_relative_to(base) or excluded.intersection(path.parts):
+                continue
+            source = root / path
+            if not source.is_file() or source.is_symlink() or source.resolve() != source:
+                raise ProjectFailure(f"invalid starter file: {name}")
+            destination = child / entry["destination"] / path.relative_to(base)
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, destination)
 
@@ -144,11 +160,27 @@ def replace_tokens(child: Path, project_data: Mapping[str, Any]) -> None:
         if path.suffix.lower() not in TEXT_SUFFIXES and path.name not in TEXT_NAMES:
             continue
         text = path.read_text(encoding="utf-8")
+        if path == child / "AGENTS.md":
+            # CHILD_AGENTS.md moves one directory up in a generated project.
+            text = text.replace("](../.agents/skills/", "](.agents/skills/")
         text = text.replace("PalomarTemplate", namespace)
         selected = latex if path.suffix.lower() == ".tex" else normal
         for token, value in selected.items():
+            if path.suffix.lower() in {".json", ".jsonl"}:
+                value = json.dumps(value, ensure_ascii=False)[1:-1]
             text = text.replace(token, value)
         path.write_text(text, encoding="utf-8", newline="\n")
+    if "palomar" not in project_data:
+        goal_path = child / ".research" / "GOAL.json"
+        goal = json.loads(goal_path.read_text(encoding="utf-8"))
+        goal["completion_requirements"] = [
+            row for row in goal["completion_requirements"] if row["id"] != "CR-PALOMAR"
+        ]
+        goal["completion_test"] = (
+            "The exact headline is kernel-checked, audited for axioms, "
+            "aligned with its sources, documented and independently replayed."
+        )
+        goal_path.write_text(json.dumps(goal, indent=2) + "\n", encoding="utf-8", newline="\n")
     project_path = child / ".research" / "PROJECT.json"
     project_path.write_text(
         json.dumps(project_data, indent=2, ensure_ascii=True) + "\n",

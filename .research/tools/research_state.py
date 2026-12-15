@@ -121,6 +121,41 @@ def validate_state(root: Path) -> dict[str, dict[str, Any]]:
     return state
 
 
+# These are starting points for the saved action. The project instructions
+# cover task changes, including a blocker encountered during an ongoing proof.
+ACTION_SKILLS: Final[dict[str, tuple[str, ...]]] = {
+    "source-study": ("mathematical-research",),
+    "counterexample-search": ("mathematical-research",),
+    "prove-source-lemma": ("mathematical-research", "lean-formalization"),
+    "discharge-hypothesis": ("mathematical-research", "lean-formalization"),
+    "compile-consumer-edge": ("lean-formalization",),
+    "select-problem": ("research-triage",),
+    "estimate-stalled": ("mathematical-research", "earlier-together-inside"),
+    "tensor-comparison": ("mathematical-research", "arithmetic-tensor-geometry"),
+    "design-module": ("proof-architecture", "lean-formalization"),
+    "finite-replay": ("finite-certificates", "lean-formalization"),
+    "checkpoint": ("research-progress",),
+    "write-paper": ("research-paper",),
+    "left-to-solve": ("left-to-solve",),
+    "lean-eval-submission": ("lean-eval-submission",),
+    "palomar-submission": ("palomar-submission",),
+    "template-feedback": ("template-feedback",),
+    "bootstrap": ("research-bootstrap",),
+}
+
+
+def skill_guidance(root: Path, work: dict[str, Any]) -> dict[str, object]:
+    """Resolve existing local guides without treating arbitrary state text as a path."""
+    action = work.get("action_class")
+    names = ACTION_SKILLS.get(action, ()) if isinstance(action, str) else ()
+    paths = [f".agents/skills/{name}/SKILL.md" for name in names]
+    return {
+        "action_class": action,
+        "skill_paths": paths,
+        "missing_skill_paths": [path for path in paths if not (root / path).is_file()],
+    }
+
+
 def snapshot(root: Path) -> dict[str, object]:
     """Return a compact, deterministic research snapshot."""
     state = validate_state(root)
@@ -143,14 +178,78 @@ def snapshot(root: Path) -> dict[str, object]:
         "quantifier_signature": cast(dict[str, Any], live["quantifier_signature"])["full"],
         "work_id": work["work_id"],
         "single_action": work["single_action"],
+        **skill_guidance(root, work),
         "proof_graph_status": counts,
+    }
+
+
+def target(root: Path) -> dict[str, object]:
+    """Show the active problem, its recorded dependencies and the immediate consumers."""
+    state = validate_state(root)
+    live = state["LIVE_OBLIGATION.json"]
+    branches = cast(list[dict[str, Any]], state["BRANCHES.json"]["branches"])
+    branch = next(row for row in branches if row.get("status") == "active")
+    selected = required_string(branch, "target_node", "active branch")
+    graph = state["PROOF_GRAPH.json"]
+    nodes = {row["id"]: row for row in cast(list[dict[str, Any]], graph["nodes"])}
+    if selected not in nodes:
+        raise StateFailure("active branch target_node is absent from PROOF_GRAPH")
+    edges = [
+        edge
+        for edge in cast(list[dict[str, Any]], graph.get("edges", []))
+        if edge.get("kind") == "required-by"
+    ]
+    inputs: dict[str, list[str]] = {key: [] for key in nodes}
+    for edge in edges:
+        inputs[edge["to"]].append(edge["from"])
+
+    # Follow only the active branch. Keep planned edges visible and distinguish
+    # missing verification records from an actual failed proof.
+    seen: set[str] = set()
+    visiting: set[str] = set()
+    order: list[str] = []
+
+    def visit(key: str) -> None:
+        if key in visiting:
+            raise StateFailure(f"circular required-by dependency at {key}")
+        if key in seen:
+            return
+        visiting.add(key)
+        for predecessor in inputs[key]:
+            visit(predecessor)
+        visiting.remove(key)
+        seen.add(key)
+        order.append(key)
+
+    visit(selected)
+    to_inspect = [
+        key
+        for key in order
+        if nodes[key].get("status") != "proved" or not nodes[key].get("verification")
+    ]
+    return {
+        "scope": "Recorded dependencies only. Inspect the actual declarations and proof evidence.",
+        "branch": branch["branch_id"],
+        "active_target": selected,
+        "live_statement": live["authoritative_statement"],
+        "quantifiers": live["quantifier_signature"],
+        "missing_fact": live["open_mathematics"],
+        "inspect_in_dependency_order": to_inspect,
+        "nodes": [nodes[key] for key in order],
+        "edges": [edge for edge in edges if edge["to"] in seen or edge["from"] == selected],
+        "consumers": [nodes[edge["to"]] for edge in edges if edge["from"] == selected],
+        "intended_use": live["compiled_consumer"],
+        "next_action": state["CURRENT_WORK.json"]["single_action"],
+        **skill_guidance(root, state["CURRENT_WORK.json"]),
     }
 
 
 def parse_arguments(arguments: Sequence[str] | None = None) -> argparse.Namespace:
     """Parse command-line arguments."""
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=("validate", "snapshot"), nargs="?", default="validate")
+    parser.add_argument(
+        "command", choices=("validate", "snapshot", "target"), nargs="?", default="validate"
+    )
     return parser.parse_args(arguments)
 
 
@@ -159,8 +258,9 @@ def main(arguments: Sequence[str] | None = None) -> int:
     options = parse_arguments(arguments)
     root = repository_root()
     try:
-        if options.command == "snapshot":
-            print(json.dumps(snapshot(root), indent=2, ensure_ascii=True))
+        if options.command in {"snapshot", "target"}:
+            report = snapshot(root) if options.command == "snapshot" else target(root)
+            print(json.dumps(report, indent=2, ensure_ascii=True))
         else:
             validate_state(root)
             print("research state: valid")

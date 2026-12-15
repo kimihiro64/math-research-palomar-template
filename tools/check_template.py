@@ -1,4 +1,4 @@
-"""Run private-template verification gates with strict fail-fast semantics."""
+"""Run research template verification gates with strict fail-fast semantics."""
 
 from __future__ import annotations
 
@@ -84,7 +84,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
     except VerificationError as error:
         print(error, file=sys.stderr)
         return 1
-    print("private template verification passed")
+    print("research template verification passed")
     return 0
 
 

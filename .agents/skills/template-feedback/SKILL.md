@@ -1,6 +1,6 @@
 ---
 name: template-feedback
-description: Convert demonstrated child-repository workflow lessons into sanitized, reviewable improvements for the private parent template. Use after repeated friction, a proven safeguard, or a reusable skill refinement; do not export private mathematics or transmit changes automatically.
+description: Convert demonstrated child-repository workflow lessons into sanitized, reviewable improvements for the public research template. Use after repeated friction, a proven safeguard, or a reusable skill refinement; do not export private mathematics or transmit changes automatically.
 ---
 
 # Template Feedback

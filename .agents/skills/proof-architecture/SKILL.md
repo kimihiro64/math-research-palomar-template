@@ -44,6 +44,17 @@ architecture check hard-fails at 900 Lean lines and 450 Python lines. Split
 earlier when a file mixes roles, imports unrelated branches, or makes focused
 builds expensive.
 
+Check the source size, role and import fan-out before a nontrivial edit.
+If a result is likely to need several helpers, isolate the cluster from the
+start. Avoid adding exploratory families to a central bridge. If an import
+cycle appears to require an exception, draw the cycle and look for a shared
+definition that can move inward. Never bypass the project's hard limits.
+
+If a focused build times out, inspect the failing phase, reduce the import
+closure or split the new proof further before adding more work. Keep
+recursive axiom inspection in a separate audit target. Where reproducibility
+matters, distinguish a cached run from a clean build.
+
 Use the dependency report to minimize transitive dependents of volatile proof
 modules. A high-fanout stable helper is acceptable only when its interface is
 small and deliberately stable. Record any necessary layer exception and add a

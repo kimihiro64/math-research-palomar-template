@@ -196,6 +196,59 @@ def test_initial_surface_rejects_generic_arithmetic_fixture(tmp_path: Path) -> N
         audit_initial_surface(tmp_path)
 
 
+def test_research_only_child(tmp_path: Path) -> None:
+    project = concrete_project()
+    project["sources"] = project.pop("palomar")["sources"]
+    statement = r'For all n, the set "S" satisfies n \in S.'
+    project["problem"]["informal_statement"] = statement
+    config = tmp_path / "project.json"
+    config.write_text(json.dumps(project), encoding="utf-8")
+    child = build_child(template_root(), tmp_path / "research", load_project(config))
+    private = child / ".research"
+    goal = json.loads((private / "GOAL.json").read_text(encoding="utf-8"))
+    assert {row["id"] for row in goal["completion_requirements"]} == {"CR-MAIN", "CR-ALIGNMENT"}
+    live = json.loads((private / "LIVE_OBLIGATION.json").read_text(encoding="utf-8"))
+    assert live["authoritative_statement"] == statement
+    assert "palomar" not in json.loads((private / "PROJECT.json").read_text(encoding="utf-8"))
+    subprocess.run(
+        [sys.executable, ".research/tools/research_state.py", "snapshot"],
+        cwd=child,
+        check=True,
+    )
+    metadata = child / "formalization.yaml"
+    original = metadata.read_bytes()
+    result = subprocess.run(
+        [sys.executable, ".research/tools/sync_submission.py", "--activate"],
+        cwd=child,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 1
+    assert "Research-only project" in result.stderr
+    assert metadata.read_bytes() == original
+    skills = child / ".agents" / "skills"
+    for name in ("earlier-together-inside", "arithmetic-tensor-geometry", "left-to-solve"):
+        assert (skills / name / "SKILL.md").is_file()
+        assert (skills / name / "agents" / "openai.yaml").is_file()
+    assert (skills / "arithmetic-tensor-geometry" / "references" / "costs.md").is_file()
+    assert (skills / "left-to-solve" / "references" / "desk.md").is_file()
+
+
+def test_source_list_must_be_unambiguous(tmp_path: Path) -> None:
+    project = concrete_project()
+    config = tmp_path / "project.json"
+    project["sources"] = project["palomar"]["sources"]
+    config.write_text(json.dumps(project), encoding="utf-8")
+    with pytest.raises(ProjectFailure, match="never both"):
+        load_project(config)
+    del project["palomar"]
+    project["sources"] = []
+    config.write_text(json.dumps(project), encoding="utf-8")
+    with pytest.raises(ProjectFailure, match="nonempty list"):
+        load_project(config)
+
+
 def test_generated_child_has_fresh_public_index(tmp_path: Path) -> None:
     child = build_child(
         template_root(),
@@ -285,6 +338,8 @@ def test_generated_child_has_fresh_public_index(tmp_path: Path) -> None:
     assert (child / ".agents" / "skills").is_dir()
     assert (child / ".agents" / "skills" / "lean-eval-submission" / "SKILL.md").is_file()
     assert (child / ".research" / "PROJECT.json").is_file()
+    goal = json.loads((child / ".research" / "GOAL.json").read_text(encoding="utf-8"))
+    assert "CR-PALOMAR" in {row["id"] for row in goal["completion_requirements"]}
     mode_result = subprocess.run(
         [git, "-C", str(child), "ls-files", "--stage", "--", "*.sh"],
         check=True,
@@ -337,7 +392,7 @@ def test_python_modules_stay_below_hard_size_limit() -> None:
     assert oversized == {}
 
 
-def test_comparator_uses_current_stable_toolchain() -> None:
+def test_comparator_uses_pinned_toolchain() -> None:
     script = (template_root() / "public" / "scripts" / "verify-comparator.sh").read_text(
         encoding="utf-8"
     )

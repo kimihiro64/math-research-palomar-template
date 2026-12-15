@@ -246,6 +246,11 @@ def main(arguments: Sequence[str] | None = None) -> int:
     try:
         state = validate_state(root)
         project_data = state["PROJECT.json"]
+        if "palomar" not in project_data:
+            raise SubmissionFailure(
+                "Research-only project. Complete PROJECT.palomar.example.json metadata "
+                "in PROJECT.json and move sources into palomar.sources before submission."
+            )
         lean = mapping(project_data["lean"], "lean")
         check_statement_surface(
             root,

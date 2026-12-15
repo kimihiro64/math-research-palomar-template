@@ -2,3 +2,6 @@ interface:
   display_name: "Research Progress"
   short_description: "Checkpoint progress and create honest handoffs"
   default_prompt: "Use $research-progress to validate state and write a precise research handoff."
+
+policy:
+  allow_implicit_invocation: true

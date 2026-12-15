@@ -2,3 +2,6 @@ interface:
   display_name: "Template Feedback"
   short_description: "Promote reusable lessons without research data"
   default_prompt: "Use $template-feedback to package a sanitized workflow lesson for the parent template."
+
+policy:
+  allow_implicit_invocation: true

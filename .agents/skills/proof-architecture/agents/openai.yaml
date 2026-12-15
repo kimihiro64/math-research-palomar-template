@@ -2,3 +2,6 @@ interface:
   display_name: "Proof Architecture"
   short_description: "Design modular proof and dependency structure"
   default_prompt: "Use $proof-architecture to design the module and dependency layout before implementing this proof."
+
+policy:
+  allow_implicit_invocation: true

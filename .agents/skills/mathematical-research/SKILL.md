@@ -23,6 +23,16 @@ the actual sources. The report follows recorded dependencies. It cannot
 discover an assumption hidden in a definition. Outside the template, work
 directly from the theorem and its proof.
 
+## Record sources as you use them
+
+Follow the [literature workflow](../../../.research/docs/LITERATURE.md).
+Record the author, stable identifier, version and exact theorem or page.
+State which step uses it and what you changed. Distinguish the original
+result from later expositions and implementations. Before copying text,
+code, figures or data, check the applicable license or permission and
+retain required notices. If reuse rights are unclear, cite the source
+without redistributing the material.
+
 ## Hard-theorem gate
 
 Before a proof edit, follow the desired conclusion back to the first

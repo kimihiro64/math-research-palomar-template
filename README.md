@@ -201,3 +201,14 @@ into the project. [Distribution rules](distribution.json) control the exported
 paths. The audit checks the index and staging area. Review file contents as
 well and back up ignored work separately. A fresh clone of the generated
 repository will not contain those local records.
+
+## License and attribution
+
+The original code, skills, and documentation in this template are licensed
+under the [Apache License 2.0](LICENSE), except where otherwise indicated.
+Third-party material retains its own terms and notices.
+
+Generated projects have their own [license](public/LICENSE) and
+[licensing guide](public/LICENSING.md), including the additional license
+choice for the project-authored paper. See the [literature workflow](.research/docs/LITERATURE.md)
+for how to cite sources and document reused material.

@@ -20,6 +20,16 @@ actually exist. When the graph still contains a planned name, inspect the
 source before treating it as a compiled theorem. For a new estimate, use
 the [numerical truth check](../mathematical-research/SKILL.md) first.
 
+## Reuse external proofs responsibly
+
+For a library import, record the pinned package, module and declaration.
+For copied or adapted code, also check the license at that revision,
+identify the upstream author and file, retain required notices and mark
+changes as required. Credit the underlying mathematical argument separately.
+If redistribution rights are uncertain, leave that code out and continue
+with an independent proof where possible. See the
+[literature workflow](../../../.research/docs/LITERATURE.md).
+
 ## Make one proof change
 
 Before editing, inspect the target file's size and role plus every reused

@@ -39,6 +39,14 @@ Solution, principal proof modules, provenance ledger, and certificate or
 supplementary data. Use public URLs only; distinguish convenient branch links
 from immutable release or commit evidence.
 
+Verify each citation against the actual edition, theorem or page used.
+Cite both the original result and any reconstruction you relied on.
+Check permissions and captions for borrowed figures, quotations and data
+using the [literature workflow](../../../.research/docs/LITERATURE.md).
+Identify material excluded from the paper's license grant. Check that
+`CITATION.cff` accurately credits the project and that the bibliography
+credits its external sources.
+
 Build the PDF reproducibly, fail on undefined references/citations, render and
 inspect it, and cross-check the final abstract and main theorem against the
 submission metadata before calling the paper complete.

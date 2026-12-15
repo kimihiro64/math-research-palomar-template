@@ -81,6 +81,16 @@ transcripts. A [feedback packet](.research/docs/TEMPLATE_EVOLUTION.md)
 requires human review before sharing. Generation and testing do not require
 publishing a project or contacting a problem desk.
 
+## Licensing contributions
+
+Submit only material you are authorized to contribute under the
+[Apache License 2.0](LICENSE). Identify any third-party material and its
+terms. For copied or adapted code, text, figures or data, provide the
+original source and revision, describe what changed, and retain applicable
+license texts, copyright notices and attribution. If permission to
+redistribute is unclear, cite or link to the source and leave the material
+out of the contribution.
+
 ## Origins and scope
 
 The workflow draws on the Robin projects' separation of goals, obligations

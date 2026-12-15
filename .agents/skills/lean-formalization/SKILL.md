@@ -5,6 +5,12 @@ description: Formalize a named live obligation in Lean with narrow imports, focu
 
 # Lean Formalization
 
+When `math_research` is connected, follow the [MCP build guide](../../../.research/docs/MCP.md#check-a-module-or-project).
+Use `project_status` to confirm the project. After the source and dependency
+checks below, prefer `lean_build_module` for a supported tracked module.
+Poll `job_status` until successful and inspect the artifact before checking
+a consumer. Use the project's normal driver for full builds and audits.
+
 ## Choose a target
 
 Use the [hard-theorem review](../mathematical-research/references/proof-review.md)

@@ -7,6 +7,7 @@ read and when to switch between them.
 
 [Try the example](#try-a-project) · [Start your own project](#start-your-own-project) ·
 [How skills work](#automatic-skill-selection) · [All 14 guides](#choose-a-skill) ·
+[Optional MCP tools](#optional-mcp-tools) · [Continuous LTS goal](#start-a-continuous-left-to-solve-pipeline) ·
 [Contributing](CONTRIBUTING.md)
 
 ## Try a project
@@ -156,6 +157,101 @@ distinct.
 See the official [Codex skills guide](https://developers.openai.com/codex/skills/)
 and [project instruction guide](https://developers.openai.com/codex/guides/agents-md/)
 for discovery and user settings.
+
+## Optional MCP tools
+
+Use the [MCP setup guide](.research/docs/MCP.md) to connect Codex to this
+template or a generated project. Start in the folder you want to use.
+Install the optional SDK in a project environment, run the server with
+`--print-config`, and merge the generated section into the local
+`.codex/config.toml`. Open that trusted folder in a new Codex session.
+
+Try **“Use math_research to show my Git branch and current research action.
+Leave the files unchanged.”** The default server exposes local status only.
+Enable supervised checks, pinned Lean builds, GitHub reads or Left to Solve
+math work as needed. For the desk, start with **“Check existing submissions
+and screen one known task. Do not claim it.”** A continuous session can
+resume a lease, check a proof, prepare an authorized PR and return to the
+queue. The server never takes assignments on a timer.
+
+Skills and the generator also work without MCP. To test the integration
+in this template with the SDK and development tools installed, run
+`python tools/check_template.py --mcp`. The suite uses a simulated desk
+and fork and a real local MCP connection. It needs no GitHub credential.
+
+## Start a continuous Left to Solve pipeline
+
+Use a [Codex goal](https://learn.chatgpt.com/docs/use-cases/follow-goals)
+to work through **one math assignment at a time**. Codex drives the loop.
+The MCP server keeps the assignment record between sessions. Starting the
+server alone never claims work or sends a heartbeat.
+
+### 1. Check the connection without taking a lease
+
+Open the trusted template or generated project in Codex. Follow the
+[setup guide](.research/docs/MCP.md#connect-one-project) and add
+`--owner LOGIN --oma /absolute/open-math-agents` to the `--print-config`
+command. Use a separate, reviewed checkout of
+[open-math-agents](https://github.com/lefttosolve2/open-math-agents) and
+the same private state directory for every client using that login.
+Start a fresh chat in the configured folder and try this prompt.
+
+> Use math_research and the Left to Solve skill. Show the current assignment,
+> the next recommended action and any open rejections. If the desk is clear,
+> screen one known math problem for duplicate work and report its exact ID.
+> Do not acquire a lease, post anything or change a proof.
+
+Expect `lts_status`, `lts_next` and `lts_queue` results. Resolve outstanding
+work first. A screening ticket gives you no lease.
+
+### 2. Enable the live tools
+
+Review the [current desk rules](https://lefttosolve.com/join.txt) and
+[tool options](.research/docs/MCP.md#enable-the-tools-a-task-needs).
+For the complete example below, keep the read options and add
+`--allow-build --allow-desk --model ACTUAL_MODEL_ID`,
+`--checker /absolute/tools/check.sh --checker-sha256 HEX` and
+`--allow-publish`. Supply the actual model and a reviewed, runnable checker
+with its SHA-256. Verify that your existing GitHub fork is writable.
+Replace the printed server section in the local config and start a new
+session. Confirm that `lts_acquire`, `lts_check`, `lts_preview` and
+`lts_publish` are available before taking a lease.
+
+### 3. Set a goal with a stopping condition
+
+**This example authorizes real desk messages, attempt uploads and public
+proof PRs.** Adjust those permissions and the limits before sending it.
+Paste the block as one message in Codex.
+
+```text
+/goal Run the Left to Solve math pipeline with math_research for up to
+three assignments or two hours, whichever comes first. Work on known
+math tasks only, one at a time. Reserve time to close the last assignment.
+
+Resume outstanding work first. Check rejections, pending submissions,
+the literature, prior attempts, upstream main, prerequisites and open PR
+files before every claim. Skip duplicates. I authorize exact leases,
+heartbeats, team notes, sanitized wiki attempt records and releases for
+this run. Work only in the configured math checkout and private state.
+
+Run the pinned checker, inspect the verdict and credits, and preview the
+exact proof. I authorize at most one single-file PR per assignment,
+only after an accepted local verdict and fresh file and upstream checks.
+Recover uncertain writes before retrying. Record the outcome, release
+the lease, check the queue and continue to the next eligible assignment.
+
+Stop on a desk STOP, an unresolved hold, missing authority or the run
+limit. Report IDs, checked hashes, PR links, hosted verdicts, open
+issues and any lease still needing attention. Never claim a merge or
+hosted acceptance from a local result.
+```
+
+Use `/goal` to inspect progress. Before a planned pause, ask Codex to finish
+or release the active lease and save a private handoff. Then use `/goal pause`
+and later `/goal resume`. After any interruption, check `lts_status` and
+`lts_next` before resuming work. A paused chat cannot maintain a lease.
+The [desk loop and recovery guide](.research/docs/MCP.md#run-the-math-desk-loop)
+covers deadlines, approval prompts, uncertain writes and checker failures.
 
 ## Choose a skill
 

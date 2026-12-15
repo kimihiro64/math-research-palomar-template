@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
 from collections.abc import Sequence
@@ -27,6 +28,7 @@ def parse_arguments(arguments: Sequence[str] | None = None) -> argparse.Namespac
     """Parse command-line arguments."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--full", action="store_true", help="include the public Lean build")
+    parser.add_argument("--mcp", action="store_true", help="also test the optional stdio server")
     return parser.parse_args(arguments)
 
 
@@ -78,6 +80,17 @@ def main(arguments: Sequence[str] | None = None) -> int:
             root / "public",
         ),
     ]
+    if options.mcp:
+        paths = (".research/research_mcp", "mcp_tests")
+        os.environ["MYPYPATH"] = str(root / ".research")
+        gates.extend(
+            [
+                ((python, "-m", "ruff", "format", "--check", *paths), root),
+                ((python, "-m", "ruff", "check", *paths), root),
+                ((python, "-m", "mypy", "--platform", "linux", "--strict", *paths), root),
+                ((python, "-m", "pytest", "mcp_tests"), root),
+            ]
+        )
     try:
         for command, cwd in gates:
             run(command, cwd)

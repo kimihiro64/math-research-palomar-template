@@ -57,9 +57,26 @@ running a research session.
   workflow. Keep external checkouts and lease data separate. A skill never
   authorizes external writes, claims, publication or submission.
 
+## Use configured research tools
+
+When the `math_research` MCP server is connected, prefer its matching tools
+after selecting the relevant skills. Read `.research/docs/MCP.md` on first
+use. Start with `project_status`. Use `project_check` for fast checks,
+`lean_build_module` for a focused pinned build and `github_status` for
+configured GitHub reads. Poll `job_status` until the exact job succeeds
+before building consumers. Keep full proof and release audits separate.
+
+For Left to Solve, read the desk skill and call `lts_status` and `lts_next`
+before selecting work. Follow the authorized loop and recheck scope at
+each assignment. Never infer permission to claim, post, send records or
+publish from tool availability. If a tool is absent, use the documented
+local or upstream procedure with the same checks. Do not bypass a hold,
+pending write or rate limit by switching clients.
+
 ## Start or resume research
 
-1. Run `python .research/tools/research_state.py snapshot` from the project
+1. Read the snapshot from `project_status` or run
+   `python .research/tools/research_state.py snapshot` from the project
    root. Use `python3` if that is the Python 3.11+ executable on this system.
 2. Read `.research/GOAL.json`, `.research/LIVE_OBLIGATION.json` and
    `.research/CURRENT_WORK.json` in that order.

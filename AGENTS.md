@@ -19,6 +19,16 @@ For template maintenance, read the [skill index](README.md#choose-a-skill)
 and [contribution guide](CONTRIBUTING.md). Keep the table, skill metadata
 and generated project checks aligned. Skills do not authorize external actions.
 
+## Optional project tools
+
+If `math_research` is connected, read [the MCP guide](.research/docs/MCP.md)
+when using it. Prefer `project_status` and supervised `project_check` for
+template checks. Use `github_status` for a configured repository. For desk
+work read the Left to Solve skill first and resume with `lts_status` and
+`lts_next`. A recommendation never authorizes a remote write. Keep local
+server settings and private desk state outside the distribution. Test server
+changes with `python tools/check_template.py --mcp` in the SDK environment.
+
 ## First move
 
 1. For project generation validate the selected configuration. Default to
@@ -416,3 +426,34 @@ and classify every occurrence. It is prohibited to update only the catalog and
 wait for the template suite to discover a stale exact-SHA fixture. Replace the
 catalog row and its corresponding regression expectation in the same patch,
 run the focused test, and then run the full staged template verifier.
+
+## Supervised commands
+
+When changing subprocess containment, test attachment on the target OS with
+a worker waiting for permission to start. Use a unique local Job Object
+name on Windows. Do not assume a binding accepts a null name or let a
+worker run after attachment fails. Verify both a normal exit and descendant
+cleanup on cancellation, timeout and server shutdown.
+When testing cancellation, inspect the explicit job status, confirmed process
+exit and a descendant-side signal. Do not infer success or cleanup from the
+numeric exit code alone. Windows job closure can yield exit code zero.
+
+## Math desk response shapes
+
+When screening an assignment, compare the current catalog and detail
+responses separately. Do not require list-only solved or pending flags on
+a detail response or silently treat an unknown response as clear. Require
+a recognized live target and identity, then check the independent pending,
+taken, upstream and pull-request evidence. Test both known shapes and reject
+incomplete evidence before requesting a lease.
+
+When editing a privacy filter, test both valid remote citations and the
+corresponding private path or credential before applying it to a submission.
+Do not match a Windows drive letter inside a URL scheme. Check the path
+boundary and replay the complete attempt record, including a public PR URL.
+
+When editing a formatted test or tool again, refresh the whole source and
+compare its SHA-256 with the current file before applying the next patch.
+Matching tail context cannot show whether an earlier test was added. Reject
+stale snapshots, regenerate from disk and verify the resulting hash and test
+inventory before further edits.

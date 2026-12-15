@@ -24,10 +24,22 @@ and generated project checks aligned. Skills do not authorize external actions.
 If `math_research` is connected, read [the MCP guide](.research/docs/MCP.md)
 when using it. Prefer `project_status` and supervised `project_check` for
 template checks. Use `github_status` for a configured repository. For desk
-work read the Left to Solve skill first and resume with `lts_status` and
+work read the Left to Solve skill first. Use the user's chosen GitHub
+connection. Resume with `lts_status` and
 `lts_next`. A recommendation never authorizes a remote write. Keep local
 server settings and private desk state outside the distribution. Test server
 changes with `python tools/check_template.py --mcp` in the SDK environment.
+
+When a change targets a public workflow, start with a clean checkout and
+a new user's prerequisites. Do not substitute a maintainer's local settings
+for a distributable feature. Document the ordinary setup in the README and
+verify the advertised tools from a fresh project without inherited credentials
+or config. Separate tool availability from authority to make a live change.
+
+When designing a public integration, check whether a user's existing
+client can provide the identity and perform the action. Never require
+a second login or copy a maintainer's credential provider into the public
+setup. Exercise the client handoff and direct-provider paths independently.
 
 ## First move
 

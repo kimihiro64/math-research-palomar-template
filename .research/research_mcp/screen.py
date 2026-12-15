@@ -134,6 +134,15 @@ class Screening:
         numbers = sorted(matches | cited)
         require(all(type(n) is int and n > 0 for n in numbers), "Invalid PR reference")
         require(len(numbers) <= 200, "Too many related PRs. Review the full list manually.")
+        if self.api.delegated:
+            # Public REST has no GraphQL credentials. Verify every file page directly.
+            for n in numbers:
+                detail = self.pull(n)
+                if detail["state"] != "open" or detail["base"] != "main":
+                    continue
+                paths = {f["filename"] for f in detail["files"] if f["status"] != "removed"}
+                require(f"proofs/{problem}.lean" not in paths, f"Competing proof in PR #{n}")
+            return numbers
         for start in range(0, len(numbers), 15):
             batch = numbers[start : start + 15]
             fields = " ".join(

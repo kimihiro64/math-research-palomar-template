@@ -18,7 +18,9 @@ async def run() -> None:
         default=Path(__file__).resolve().parents[1] / ".research/research_mcp/server.py",
     )
     parser.add_argument("--git", required=True)
-    parser.add_argument("--owner", required=True)
+    parser.add_argument("--github-auth", choices=("git", "gh", "env", "client"), default="git")
+    parser.add_argument("--token-env", default="GITHUB_TOKEN")
+    parser.add_argument("--profile-id", type=int, default=0)
     parser.add_argument("--github", required=True)
     parser.add_argument("--oma", required=True)
     parser.add_argument("--state-dir", required=True)
@@ -30,10 +32,13 @@ async def run() -> None:
         args=[
             "-I",
             str(args.server),
+            "--read-only",
             "--git",
             args.git,
-            "--owner",
-            args.owner,
+            "--github-auth",
+            args.github_auth,
+            "--token-env",
+            args.token_env,
             "--github",
             args.github,
             "--oma",
@@ -48,7 +53,7 @@ async def run() -> None:
         assert all(t.annotations and t.annotations.read_only_hint for t in tools)
         print("Read-only tools", sorted(t.name for t in tools), flush=True)
 
-        async def check(name: str, **kw: str) -> None:
+        async def check(name: str, **kw: str | int) -> None:
             r = await client.call_tool(name, kw)
             if r.is_error:
                 raise RuntimeError(str(r.content)[:220])
@@ -73,6 +78,7 @@ async def run() -> None:
                 print(name, sorted(d), flush=True)
 
         await check("project_status")
+        await check("github_connect", profile_id=args.profile_id)
         await check("github_status")
         await check("lts_status")
         await check("lts_queue")

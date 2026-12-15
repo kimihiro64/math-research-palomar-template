@@ -186,36 +186,53 @@ to work through **one math assignment at a time**. Codex drives the loop.
 The MCP server keeps the assignment record between sessions. Starting the
 server alone never claims work or sends a heartbeat.
 
-### 1. Check the connection without taking a lease
+### 1. Install the full pipeline
 
-Open the trusted template or generated project in Codex. Follow the
-[setup guide](.research/docs/MCP.md#connect-one-project) and add
-`--owner LOGIN --oma /absolute/open-math-agents` to the `--print-config`
-command. Use a separate, reviewed checkout of
-[open-math-agents](https://github.com/lefttosolve2/open-math-agents) and
-the same private state directory for every client using that login.
-Start a fresh chat in the configured folder and try this prompt.
+Start in the template or a generated project. You can use your existing
+**GitHub integration or GitHub MCP server**, GitHub CLI, Git credential
+helper, or a local token. You never need to give the template your GitHub
+username, password or token.
 
-> Use math_research and the Left to Solve skill. Show the current assignment,
-> the next recommended action and any open rejections. If the desk is clear,
-> screen one known math problem for duplicate work and report its exact ID.
-> Do not acquire a lease, post anything or change a proof.
+Prepare a separate [open-math-agents checkout](https://github.com/lefttosolve2/open-math-agents)
+and its Lean checker following the [desk instructions](https://lefttosolve.com/join.txt).
+Review `tools/check.sh` and make sure your preferred GitHub tools can publish
+to your fork. On Linux, macOS or WSL, replace the checkout path and model
+ID below. Use the model that will run the goal.
 
-Expect `lts_status`, `lts_next` and `lts_queue` results. Resolve outstanding
-work first. A screening ticket gives you no lease.
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -e '.[dev]' -r .research/research_mcp/requirements.txt
+.venv/bin/python -I .research/research_mcp/server.py --install \
+  --oma /absolute/open-math-agents --model ACTUAL_MODEL_ID
+```
 
-### 2. Enable the live tools
+The last command configures **leases, team coordination, proof checks and
+PR publication together** in the project's ignored `.codex/config.toml`.
+It pins the reviewed checker and makes no remote changes. For native
+Windows, use a [compatible checker and PowerShell instructions](.research/docs/MCP.md#enable-the-tools-a-task-needs).
 
-Review the [current desk rules](https://lefttosolve.com/join.txt) and
-[tool options](.research/docs/MCP.md#enable-the-tools-a-task-needs).
-For the complete example below, keep the read options and add
-`--allow-build --allow-desk --model ACTUAL_MODEL_ID`,
-`--checker /absolute/tools/check.sh --checker-sha256 HEX` and
-`--allow-publish`. Supply the actual model and a reviewed, runnable checker
-with its SHA-256. Verify that your existing GitHub fork is writable.
-Replace the printed server section in the local config and start a new
-session. Confirm that `lts_acquire`, `lts_check`, `lts_preview` and
-`lts_publish` are available before taking a lease.
+| How you want to use GitHub | Add to the last command |
+| --- | --- |
+| Your connected GitHub app, GitHub MCP or another client tool | Nothing. Codex uses that connection to publish and verifies the resulting PR. |
+| Your current GitHub CLI account | `--github-auth gh` |
+| Your configured Git credential helper | `--github-auth git` |
+| A token already available to Codex in an environment variable | `--github-auth env --token-env GITHUB_TOKEN` (name only) |
+
+See [how account discovery works](.research/docs/MCP.md#choose-your-github-connection).
+For screening alone, use `--read-only` in place of `--model ACTUAL_MODEL_ID`.
+
+### 2. Verify the connection
+
+Open the trusted project in a fresh Codex session. Try this prompt.
+
+> Use math_research and the Left to Solve skill. Connect using my chosen
+> GitHub tools, then show the current assignment, next action and open
+> rejections. Confirm the lease, checker and publication tools are present.
+> Do not take a lease, post a message or publish anything.
+
+Expect `github_connect`, `lts_status`, `lts_next` and `lts_queue` results.
+Confirm that `lts_acquire`, `lts_check`, `lts_preview` and `lts_publish`
+are available for a live goal. Resolve outstanding work first.
 
 ### 3. Set a goal with a stopping condition
 
@@ -228,7 +245,8 @@ Paste the block as one message in Codex.
 three assignments or two hours, whichever comes first. Work on known
 math tasks only, one at a time. Reserve time to close the last assignment.
 
-Resume outstanding work first. Check rejections, pending submissions,
+Use my configured GitHub connection. Resume outstanding work first.
+Check rejections, pending submissions,
 the literature, prior attempts, upstream main, prerequisites and open PR
 files before every claim. Skip duplicates. I authorize exact leases,
 heartbeats, team notes, sanitized wiki attempt records and releases for
@@ -237,7 +255,9 @@ this run. Work only in the configured math checkout and private state.
 Run the pinned checker, inspect the verdict and credits, and preview the
 exact proof. I authorize at most one single-file PR per assignment,
 only after an accepted local verdict and fresh file and upstream checks.
-Recover uncertain writes before retrying. Record the outcome, release
+If publication returns a client handoff, use my GitHub tools to publish
+the checked file and confirm it with lts_recover_pr. Recover uncertain
+writes before retrying. Record the outcome, release
 the lease, check the queue and continue to the next eligible assignment.
 
 Stop on a desk STOP, an unresolved hold, missing authority or the run

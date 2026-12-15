@@ -6,7 +6,6 @@ import importlib
 import json
 import os
 import re
-import subprocess
 import sys
 import tempfile
 import threading
@@ -19,7 +18,8 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
-from .jobs import Report, environment
+from .identity import local_token
+from .jobs import Report
 
 GITHUB = "https://api.github.com"
 SITE = "https://lefttosolve.com"
@@ -133,33 +133,34 @@ class Services:
         self.store = store
         self.git = git
         self._token = ""
+        self.profile_id = 0
         self.opener = urllib.request.build_opener(NoRedirect)
 
+    @property
+    def delegated(self) -> bool:
+        return self.profile_id > 0
+
+    def identify(self, provider: str, profile_id: int, variable: str) -> str:
+        if provider == "client":
+            require(profile_id > 0, "Use the connected GitHub user's numeric profile ID")
+            self.profile_id = profile_id
+            user = self.gh(f"/user/{profile_id}")
+            require(user.get("id") == profile_id, "GitHub profile mismatch")
+        else:
+            require(not profile_id, "Local providers resolve their own GitHub identity")
+            self._token = local_token(provider, self.git, variable)
+            user = self.gh("/user")
+        login = str(user.get("login", ""))
+        require(NAME.fullmatch(login), "Unknown GitHub identity")
+        return login
+
     def login(self) -> str:
+        if self.delegated:
+            return self.store.owner
         if not self._token:
-            owner = self.store.owner
-            raw = f"protocol=https\nhost=github.com\nusername={owner}\n\n"
-            env = environment()
-            env["PATH"] = str(Path(self.git).parent) + os.pathsep + env.get("PATH", "")
-            result = subprocess.run(
-                [self.git, "credential", "fill"],
-                input=raw,
-                capture_output=True,
-                text=True,
-                env=env,
-                cwd=self.store.root,
-                timeout=12,
-                check=False,
-            )
-            creds = dict(line.split("=", 1) for line in result.stdout.splitlines() if "=" in line)
-            require(
-                result.returncode == 0 and creds.get("password"), "Saved GitHub account unavailable"
-            )
-            self._token = creds["password"]
+            self._token = local_token("git", self.git, "", self.store.owner)
         user = self.gh("/user")
-        if user["login"].lower() != self.store.owner.lower():
-            self._token = ""
-            raise ValueError("Authenticated account mismatch")
+        require(user["login"].lower() == self.store.owner.lower(), "Authenticated account mismatch")
         return str(user["login"])
 
     def gh(
@@ -171,7 +172,12 @@ class Services:
         missing: bool = False,
         method: str = "GET",
     ) -> Any:
-        require(self._token, "Confirm GitHub identity first")
+        if self.delegated:
+            require(
+                method == "GET" and body is None, "Use the client's GitHub connection for writes"
+            )
+        else:
+            require(self._token, "Confirm GitHub identity first")
         try:
             return self.request(
                 GITHUB,
@@ -179,7 +185,7 @@ class Services:
                 query,
                 body,
                 method=method,
-                headers={"Authorization": "Bearer " + self._token},
+                headers=None if self.delegated else {"Authorization": "Bearer " + self._token},
             )
         except ServiceError as e:
             if e.status == 404 and missing:

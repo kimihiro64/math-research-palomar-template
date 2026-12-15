@@ -122,8 +122,21 @@ class Fake(Services):
                 "total_count": self.similar,
                 "items": [{"number": n + 1} for n in range(self.similar)],
             }
+        if self.delegated and path.startswith(API + "/pulls/") and "/999" not in path:
+            number = int(path.split("/pulls/")[1].split("/")[0])
+            if path.endswith("/files"):
+                name = PROOF if number == 201 and self.competitor else PROOF.replace("H1", "H10")
+                return [{"filename": name, "status": "added"}]
+            return {
+                "number": number,
+                "state": "open",
+                "merged": False,
+                "base": {"ref": "main"},
+                "head": {"sha": TIP},
+                "changed_files": 1,
+            }
         if path == "/graphql":
-            assert body
+            assert body and not self.delegated
             nums = re.findall(r"pullRequest\(number:(\d+)\)", body["query"])
             assert 0 < len(nums) <= 15
             prs = {}
@@ -210,9 +223,15 @@ def start(desk: Desk) -> None:
         desk.note("PLAN: inspect the exact identity first.")
 
 
-@pytest.mark.parametrize("timeout", [False, True])
-def test_full_cycle(context: tuple[Desk, Fake], timeout: bool) -> None:
+@pytest.mark.parametrize("mode", ["direct", "timeout", "client"])
+def test_full_cycle(context: tuple[Desk, Fake], mode: str) -> None:
     desk, api = context
+    if mode == "client":
+        api.profile_id = 77
+        api.competitor = True
+        with api.store.transaction(), pytest.raises(ValueError, match="Competing proof"):
+            desk.inspect(PROBLEM, "step")
+        api.competitor = False
     start(desk)
     root = desk.screen.root
     (root / PROOF).write_bytes(SOURCE)
@@ -237,7 +256,27 @@ def test_full_cycle(context: tuple[Desk, Fake], timeout: bool) -> None:
         with pytest.raises(ValueError, match="changed"):
             submit.publish(preview["sha256"], BASE)
         (root / PROOF).write_bytes(SOURCE)
-        if timeout:
+        if mode == "client":
+            before = api.sent.copy()
+            plan = submit.publish(preview["sha256"], BASE)
+            assert plan["stage"] == "awaiting-client" and api.sent == before
+            assert plan["parent"] == BASE and plan["blob"] == blob(SOURCE) and plan["path"] == PROOF
+            assert SECRET not in json.dumps(plan) and "Uses: #42" in plan["body"]
+            assert submit.recover()["stage"] == "no-branch"
+            with pytest.raises(ValueError, match="PR outcome"):
+                resumed.release("submitted")
+            api.head = TIP
+            api.pr = {
+                "number": 999,
+                "head": {"sha": TIP, "ref": plan["branch"], "repo": {"full_name": FORK}},
+                "base": {"ref": "main", "repo": {"full_name": UPSTREAM}},
+            }
+            api.changes[0]["sha"] = BASE
+            with pytest.raises(ValueError, match="verified proof"):
+                submit.recover()
+            api.changes[0]["sha"] = blob(SOURCE)
+            outcome = submit.recover()
+        elif mode == "timeout":
             api.timeout = True
             with pytest.raises(TimeoutError):
                 submit.publish(preview["sha256"], BASE)
@@ -246,7 +285,8 @@ def test_full_cycle(context: tuple[Desk, Fake], timeout: bool) -> None:
             outcome = submit.recover()
         else:
             outcome = submit.publish(preview["sha256"], BASE)
-        assert outcome["pr"]["head"] == TIP and api.sent.count(API + "/pulls") == 1
+        assert outcome["pr"]["head"] == TIP
+        assert api.sent.count(API + "/pulls") == (0 if mode == "client" else 1)
         assert next_step(resumed, runner)["next"] == "lts_record finish"
         resumed.record(
             "finish",

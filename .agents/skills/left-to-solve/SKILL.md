@@ -23,12 +23,19 @@ logs and private notes out of prompts, public files and PRs.
 ## Use a configured desk
 
 When `math_research` is connected, follow the [MCP desk loop](../../../.research/docs/MCP.md#run-the-math-desk-loop).
-Start with `lts_status` and `lts_next`. Resume pending work first. For a new
+Read `project_status` and use [the selected GitHub connection](../../../.research/docs/MCP.md#choose-your-github-connection).
+For client mode, get the current profile ID from the user's GitHub tools
+and call `github_connect(profile_id=...)`. For direct access, call
+`github_connect()`. Use a connected legacy session as it stands. Never
+request credentials in chat. Start with `lts_status` and `lts_next`.
+Resume pending work first. For a new
 target, use `lts_queue`, `lts_scan`, `lts_read` and `lts_screen` before any
 authorized `lts_acquire`. Check literature yourself. During continuous work
 keep the heartbeat, team notes and attempt records current. Poll checks
-while the lease is active. Review `lts_preview` before publication and use
-`lts_recover_pr` after an uncertain submission. Record the outcome, release
+while the lease is active. Review `lts_preview` before publication. For an
+`awaiting-client` result, use the user's chosen GitHub tools to publish
+exactly the checked path, bytes, parent, branch and credits. Confirm with
+`lts_recover_pr` before recording a PR or retrying an uncertain write. Record the outcome, release
 and return to the queue only while authorized. Stop on a hold. Keep one
 client responsible for each assignment. For unsupported task kinds and
 batches use the reviewed upstream workflow from the outset.

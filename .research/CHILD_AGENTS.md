@@ -66,7 +66,8 @@ use. Start with `project_status`. Use `project_check` for fast checks,
 configured GitHub reads. Poll `job_status` until the exact job succeeds
 before building consumers. Keep full proof and release audits separate.
 
-For Left to Solve, read the desk skill and call `lts_status` and `lts_next`
+For Left to Solve, read the desk skill, connect through the user's chosen
+GitHub provider and call `lts_status` and `lts_next`
 before selecting work. Follow the authorized loop and recheck scope at
 each assignment. Never infer permission to claim, post, send records or
 publish from tool availability. If a tool is absent, use the documented

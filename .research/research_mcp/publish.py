@@ -27,7 +27,7 @@ class Publication:
             data["fork"]
             and data["owner"]["login"] == self.owner
             and data["parent"]["full_name"] == UPSTREAM
-            and data["permissions"]["push"],
+            and (self.api.delegated or data["permissions"]["push"]),
             "Use an existing writable owner fork of open-math-agents",
         )
 
@@ -180,8 +180,28 @@ class Publication:
             "Upstream advanced. Inspect the new baseline before submitting.",
         )
         require(self.candidate(task) == raw, "Recheck the proof")
+        body = f"Lease: {task['lease'][:8]}\nAgent: codex\nModel: {task['model']}\n"
+        if preview["uses"]:
+            body += "Uses: " + ", ".join("#" + str(n) for n in preview["uses"]) + "\n"
+        body += f"\nProblem: {SITE}/p/{task['problem']}\nLocal proof check passed."
         self.desk.begin(task, "publish")
         branch = preview["branch"]
+        if self.api.delegated:
+            return {
+                "stage": "awaiting-client",
+                "remote": stage,
+                "fork": preview["fork"],
+                "branch": branch,
+                "parent": expected_main,
+                "path": preview["path"],
+                "sha256": expected_sha256,
+                "blob": preview["blob"],
+                "upstream": UPSTREAM,
+                "base": "main",
+                "title": task["problem"],
+                "body": body,
+                "next": "Use your connected GitHub tools, then verify with lts_recover_pr.",
+            }
         if stage["stage"] == "no-branch":
             self.api.gh(
                 self.fork + "/git/refs", body={"ref": "refs/heads/" + branch, "sha": expected_main}
@@ -206,10 +226,6 @@ class Publication:
             self.api.gh(API + "/git/ref/heads/main")["object"]["sha"] == expected_main,
             "Upstream changed before PR creation. Reconcile first.",
         )
-        body = f"Lease: {task['lease'][:8]}\nAgent: codex\nModel: {task['model']}\n"
-        if preview["uses"]:
-            body += "Uses: " + ", ".join("#" + str(n) for n in preview["uses"]) + "\n"
-        body += f"\nProblem: {SITE}/p/{task['problem']}\nLocal proof check passed."
         pr = self.api.gh(
             API + "/pulls",
             body={

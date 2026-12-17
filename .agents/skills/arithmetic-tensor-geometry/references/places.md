@@ -1,12 +1,53 @@
 # Transfer across places
 
-Use this when one algebraic array has different descriptions at different
-places. The [source's transfer section](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L5560-L6241)
+## Simultaneous height comparison
+
+Use [Simultaneous adelic comparison](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L124-L244)
+for a nonzero placed tensor $T$ with algebraic integer entries. Use **natural
+logs** here. The theorem supplies one geometric functional $H$ and one law
+on $(v,P_1)$ at each prime $p$ for all such tensors and all $\lambda>0$.
+On a number field $K$ the marginal at $v\mid p$ has weight
+$[K_v:\mathbb Q_p]/[K:\mathbb Q]$, with $|p|_v=p^{-1}$. For positions
+$\mathbf x$, the same draw gives
+
+$$
+P_\lambda(T;\mathbf x)=\lambda P_1(T;\mathbf x/\lambda),
+\qquad P_\lambda(c)=\lambda\log|c|_v .
+$$
+
+For every draw in the support $P_\lambda(T)\le H(T)$. The aggregate bound is
+
+$$
+\sum_p\mathbb E_p[H(T)-P_\lambda(T)]
+\le \lambda h_\infty(T),\qquad
+h_\infty(T)=\frac1{[K:\mathbb Q]}
+\sum_{\sigma:K\hookrightarrow\mathbb C}\log\|\sigma T\|_F .
+$$
+
+For a contradiction, lower-bound the total loss above the height budget.
+One can drop unselected primes since losses are nonnegative. Within a prime,
+keep the same draw for coupled tests. A favorable place needs its actual
+probability. Local decompositions may vary, but must describe the same
+global tensor in the same placement. Check integrality of maps including
+any inverse used. If clearing denominators, recompute both local prices
+and the height. A nonzero integral scalar saturates the bound by the
+product formula. A test that earns a strict gain on that input is wrong.
+
+For [a label already readable at sites](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L1878-L1902),
+let a nonzero sum carry copies of the same $q$-valued label at every
+site in nonempty $A$. Recording it also on $B$ adds at most
+$(W(A\cup B)-W(A))\log q$, with $W$ the planar half-perimeter. Exhibit
+the existing records first. A joint predicate on separate inputs
+requires its own construction.
+
+## Approximation and transfer
+
+The [source's transfer section](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L5560-L6241)
 contains several distinct impossibility theorems. This worksheet is for
 checking applicability. Consult its definitions and full hypotheses for a
 proof. Do not take a complex norm of a finite-place approximation.
 
-## Set up one common object
+### Set up one common object
 
 1. Choose a scale $J\to\infty$. In the cited section “polynomial” means in $J$
    with fixed data held fixed. Precision $P$ dominates all powers of $J$ but
@@ -30,7 +71,7 @@ proof. Do not take a complex norm of a finite-place approximation.
    Frobenius norm over the complex numbers and maximum entry norm at a finite
    place. For example, over the rationals $(1/6,5/6)$ has size $\log_2 6$.
 
-## Prove uniformity before estimating precision
+### Prove uniformity before estimating precision
 
 A certificate exhibits an integral polynomial tensor $\Phi$ and one assignment
 giving the desired array. Its value bound must hold for **all complex
@@ -66,7 +107,7 @@ The cited theorems exclude sequences satisfying their respective full
 hypotheses. A single favorable place without enough weight, missing sheets,
 or a precision estimate valid at only one $J$ leaves the transfer open.
 
-## If adapting the proof itself
+### If adapting the proof itself
 
 Write the proposed trace of a scalar multiple of a tensor power as a sum over
 embeddings, including the distinguished term. Budget the multiplier at *all*

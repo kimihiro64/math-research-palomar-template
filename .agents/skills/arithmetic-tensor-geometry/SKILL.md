@@ -1,6 +1,6 @@
 ---
 name: arithmetic-tensor-geometry
-description: "Use to apply arithmetic tensor geometry to a new mathematical problem, especially shared indices, local restrictions, wire costs, dyadic errors, or transfers across places. Excludes routine tensor programming and generic numerical linear algebra."
+description: "Use to study or formalize arithmetic tensor geometry, design and optimize tensor representations, or compare shared indices, local restrictions, wire costs, dyadic errors and adelic prices. Excludes routine tensor programming and generic numerical linear algebra."
 ---
 
 # Arithmetic Tensor Geometry
@@ -17,6 +17,12 @@ Read the actual theorem and standing conventions before citing a transfer.
 The examples here illustrate how to work with the method. They do not certify
 the preprint or any open problem. If the project requires an independent proof,
 trace every imported input and isolate any inadmissible comparison.
+
+For foundations, search or optimization, start with the
+[design and proof checks](references/design.md). Record what the construction
+must recover, which choices are shared and how an independent test could
+reject it. For a direct theorem, replace the failure implication below with
+the actual reduction.
 
 ## 1. Work backwards from failure
 
@@ -75,12 +81,14 @@ also contains every mixed word. They have different costs.
 2. If the cuts lose simultaneous sharing, place sites in a plane. Put expensive
    shared labels far apart while keeping the proposed implementation cheap.
    Try a segment and then a noncollinear triangle. Optimize the **difference**
-   of lower and upper costs for the same placement. Fix a scale such as
-   diameter one. Dilation alone cannot improve a ratio.
+   of lower and upper costs for the same placement. Normalize the
+   diameter to one only for a positive diameter and homogeneous costs of
+   the same degree. With valuations, audit the coefficient scale as well.
 3. For exact restrictions or simultaneous dyadic and norm errors, use the
    [cost and error worksheet](references/costs.md). For arithmetic information
    at different places, first read [transfer across places](references/places.md).
-   Do not import a modular theorem by simply changing the prime.
+   Choose between the simultaneous height inequality and the approximation
+   theorems by their hypotheses. Do not change the prime in a dyadic theorem.
 
 ## 4. Construct the cheap side explicitly
 
